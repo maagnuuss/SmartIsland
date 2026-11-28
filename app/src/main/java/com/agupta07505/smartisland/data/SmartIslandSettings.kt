@@ -19,10 +19,10 @@ import org.json.JSONObject
 data class SmartIslandSettings(
     val enabled: Boolean = false,
     val width: Float = 48f,
-    val height: Float = 34f,
+    val height: Float = 36f,
     val xOffset: Float = 0f,
     val yOffset: Float = 8f,
-    val cornerRadius: Float = 17f,
+    val cornerRadius: Float = 18f,
     val opacity: Float = 1f,
     val pillColor: Long = 0xFF000000L,
     val batteryColor: Long = 0xFF66E59AL,
@@ -780,7 +780,7 @@ data class SmartIslandSettings(
 
         const val MIN_CONTENT_PILL_PERCENT = 100f
         const val MAX_CONTENT_PILL_PERCENT = 500f
-        const val DEFAULT_CONTENT_PILL_PERCENT = 280f
+        const val DEFAULT_CONTENT_PILL_PERCENT = 315f
         const val MIN_WIDTH = 32f
         const val MAX_WIDTH = 180f
         const val MIN_HEIGHT = 24f

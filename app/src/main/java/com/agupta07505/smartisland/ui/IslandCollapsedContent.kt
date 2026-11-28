@@ -116,13 +116,13 @@ fun IslandCollapsedContent(
         cutoutCentreOffsetDp = cutoutOffsetDp,
         cutoutWidthDp = cameraArea?.widthDp ?: 18f
     ) else 0f
-    val clockTextWidthDp = (rightSlotDp - 6f).coerceAtLeast(0f)
+    val clockTextWidthDp = (rightSlotDp - 5f).coerceAtLeast(0f)
 
     Box(modifier = modifier.fillMaxSize()) {
         Box(
             modifier = Modifier
                 .align(Alignment.CenterStart)
-                .padding(start = LEFT_SLOT_PADDING_START_DP.dp)
+                .padding(start = (if (clockMode) 11 else LEFT_SLOT_PADDING_START_DP).dp)
                 .graphicsLayer {
                     translationX = if (clockMode) 0f else translationXLeft
                 },
@@ -245,7 +245,7 @@ fun IslandCollapsedContent(
             modifier = Modifier
                 .align(Alignment.CenterEnd)
                 .then(if (clockMode) Modifier.width(rightSlotDp.dp) else Modifier)
-                .padding(end = if (clockMode) 6.dp else RIGHT_SLOT_PADDING_END_DP.dp)
+                .padding(end = if (clockMode) 5.dp else RIGHT_SLOT_PADDING_END_DP.dp)
                 .graphicsLayer {
                     translationX = if (clockMode) 0f else translationXRight
                 },
@@ -883,7 +883,7 @@ internal fun TimerCollapsedGlyph(notification: IslandNotification?, settings: Sm
         imageVector = Icons.Rounded.HourglassBottom,
         contentDescription = uiText(R.string.ui_cards_e_83, "Timer"),
         tint = if (isPaused) timerColor.copy(alpha = 0.65f) else timerColor,
-        modifier = Modifier.size(19.dp)
+        modifier = Modifier.size(20.dp)
     )
 }
 
@@ -894,7 +894,7 @@ internal fun StopwatchCollapsedGlyph(notification: IslandNotification?, settings
         imageVector = Icons.Rounded.Timer,
         contentDescription = uiText(R.string.ui_cards_e_84, "Stopwatch"),
         tint = stopwatchColor,
-        modifier = Modifier.size(19.dp)
+        modifier = Modifier.size(20.dp)
     )
 }
 
@@ -909,7 +909,7 @@ internal fun cameraSafeClockRightRegionDp(
 ): Float {
     val rightEdgeOfCamera = pillWidthDp / 2f + cutoutCentreOffsetDp +
         cutoutWidthDp.coerceAtLeast(14f) / 2f
-    return (pillWidthDp - rightEdgeOfCamera - 6f).coerceIn(0f, pillWidthDp.coerceAtLeast(0f))
+    return (pillWidthDp - rightEdgeOfCamera - 4f).coerceIn(0f, pillWidthDp.coerceAtLeast(0f))
 }
 
 /** Automatically choose the largest clock font that fits entirely to the right of the selfie camera. */
@@ -920,33 +920,34 @@ private fun CameraSafeClockText(
     maxWidthDp: Float?
 ) {
     val style = androidx.compose.material3.LocalTextStyle.current.copy(
-        fontWeight = FontWeight.Medium,
-        fontFeatureSettings = "tnum"
+        fontWeight = FontWeight.SemiBold,
+        fontFeatureSettings = "tnum",
+        letterSpacing = (-0.25).sp
     )
     if (maxWidthDp == null) {
-        Text(text = time, color = color, fontSize = 14.sp,
-            fontWeight = FontWeight.Medium, style = style, maxLines = 1)
+        Text(text = time, color = color, fontSize = 16.sp,
+            fontWeight = FontWeight.SemiBold, style = style, maxLines = 1)
         return
     }
     if (maxWidthDp <= 1f) return
     val measurer = rememberTextMeasurer()
     val maxWidthPx = with(LocalDensity.current) { maxWidthDp.dp.roundToPx() }
     val fontSize = remember(time, maxWidthPx, style, measurer) {
-        (14 downTo 8).firstOrNull { size ->
+        (16 downTo 11).firstOrNull { size ->
             measurer.measure(
                 text = time,
                 style = style.copy(fontSize = size.sp),
                 softWrap = false,
                 maxLines = 1
             ).size.width <= maxWidthPx
-        } ?: 8
+        } ?: 11
     }
     Text(
         text = time,
         modifier = Modifier.width(maxWidthDp.dp),
         color = color,
         fontSize = fontSize.sp,
-        fontWeight = FontWeight.Medium,
+        fontWeight = FontWeight.SemiBold,
         style = style,
         maxLines = 1,
         softWrap = false,

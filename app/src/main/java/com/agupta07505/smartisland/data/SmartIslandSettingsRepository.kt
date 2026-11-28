@@ -258,6 +258,7 @@ class SmartIslandSettingsRepository(private val context: Context) {
         val HyperProfileV2 = booleanPreferencesKey("nova_hyper_profile_v2")
         val HyperCompactWidthV3 = booleanPreferencesKey("nova_hyper_compact_width_v3")
         val HyperGesturesV4 = booleanPreferencesKey("nova_hyper_gestures_v4")
+        val HyperClockBalanceV5 = booleanPreferencesKey("nova_hyper_clock_balance_v5")
     }
 
     private suspend fun migrateLandscapeShapeOnce() {
@@ -380,8 +381,32 @@ class SmartIslandSettingsRepository(private val context: Context) {
         }
     }
 
+    /**
+     * Balance only the previous stock HyperOS pill. Keep camera calibration
+     * and every width / height the user has adjusted manually.
+     */
+    private suspend fun migrateHyperClockBalanceOnce() {
+        editSafely { prefs ->
+            if (prefs[Keys.HyperClockBalanceV5] == true) return@editSafely
+            val oldStockIdle = prefs[Keys.Width] == 48f
+            if (oldStockIdle && prefs[Keys.ContentPillSameAsIdle] != true &&
+                prefs[Keys.ContentPillWidthPercent] == 280f
+            ) {
+                prefs[Keys.ContentPillWidthPercent] = SmartIslandSettings.DEFAULT_CONTENT_PILL_PERCENT
+            }
+            if (oldStockIdle && prefs[Keys.Height] == 34f) {
+                // Preserve the centre of the calibrated selfie-camera cover.
+                prefs[Keys.Height] = 36f
+                prefs[Keys.YOffset] = ((prefs[Keys.YOffset] ?: 8f) - 1f)
+                    .coerceIn(SmartIslandSettings.MIN_Y_OFFSET, SmartIslandSettings.MAX_Y_OFFSET)
+                if (prefs[Keys.CornerRadius] == 17f) prefs[Keys.CornerRadius] = 18f
+            }
+            prefs[Keys.HyperClockBalanceV5] = true
+        }
+    }
+
     val settings: Flow<SmartIslandSettings> = context.smartIslandDataStore.data
-        .onStart { migrateLandscapeShapeOnce(); applyHyperProfile(onlyOnce = true); migrateHyperCompactWidthOnce(); migrateHyperGesturesOnce() }
+        .onStart { migrateLandscapeShapeOnce(); applyHyperProfile(onlyOnce = true); migrateHyperCompactWidthOnce(); migrateHyperGesturesOnce(); migrateHyperClockBalanceOnce() }
         .catch { error ->
             if (error is IOException) {
                 Log.e(TAG, "Unable to read settings; using safe defaults", error)

@@ -40,25 +40,25 @@ class ContentPillWidthTest {
     fun hyperProfileUsesCompactIdleAndReadableActivityPill() {
         val defaults = SmartIslandSettings.Default
         assertEquals(48f, defaults.forOrientation(portrait, hasContent = false).width, 1e-3f)
-        assertEquals(134.4f, defaults.forOrientation(portrait, hasContent = true).width, 1e-3f)
-        assertEquals(34f, defaults.height, 1e-3f)
+        assertEquals(151.2f, defaults.forOrientation(portrait, hasContent = true).width, 1e-3f)
+        assertEquals(36f, defaults.height, 1e-3f)
         assertEquals(0xFF000000L, defaults.pillColor)
     }
 
     @Test
     fun compactClockNeverDrawsInsideTheCameraExclusionZone() {
-        val pillWidth = 134.4f
+        val pillWidth = 151.2f
         val cutoutWidth = 18f
         val rightSlot = cameraSafeClockRightRegionDp(pillWidth, 0f, cutoutWidth)
         val slotLeft = pillWidth - rightSlot
         val cameraRight = pillWidth / 2f + cutoutWidth / 2f
-        // A full text slot begins beyond the real hole, with a further 6dp safety gap.
-        assertTrue(slotLeft >= cameraRight + 6f - 0.001f)
+        // A full text slot begins beyond the real hole with a 4dp safety gap.
+        assertTrue(slotLeft >= cameraRight + 4f - 0.001f)
 
         // An off-center manual camera calibration must move the exclusion as well.
         val shiftedSlot = cameraSafeClockRightRegionDp(pillWidth, 7f, cutoutWidth)
         assertTrue(shiftedSlot < rightSlot)
-        assertTrue(pillWidth - shiftedSlot >= cameraRight + 7f + 6f - 0.001f)
+        assertTrue(pillWidth - shiftedSlot >= cameraRight + 7f + 4f - 0.001f)
     }
 
     @Test
