@@ -76,7 +76,10 @@ internal fun HiddenPillTouchTarget(
                                 if (change.changedToUpIgnoreConsumed()) {
                                     val tap = maxDistance < viewConfiguration.touchSlop
                                     val sideways = abs(deltaX) >= threshold && abs(deltaX) > abs(deltaY)
-                                    if (tap || sideways) {
+                                    // HyperIsland: once cards have been hidden with a side swipe,
+                                    // another left/right swipe reveals them. Neither a downward
+                                    // drag nor a long press (nor a simple tap) restores the card.
+                                    if (sideways || (tap && !cb.currentHasIdleStoredCards)) {
                                         change.consume()
                                         currentReveal.value()
                                     }
