@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.util
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -128,7 +131,7 @@ class WiredDeviceEventMonitor(
         post(
             key = KEY_USB,
             appName = "USB",
-            title = "Computer",
+            title = uiText(R.string.ui_demo_g_81, "Computer"),
             plugged = connected,
             category = if (connected) "usb_connected" else "usb_disconnected",
             event = event,
@@ -159,7 +162,7 @@ class WiredDeviceEventMonitor(
         if (isStartupReplay()) return
         val event = if (attached) IslandEvent.USB_CONNECTED else IslandEvent.USB_DISCONNECTED
         if (!settingsProvider().isEventEnabled(event.id)) return
-        val name = runCatching { device?.productName }.getOrNull()?.takeIf { it.isNotBlank() } ?: "USB device"
+        val name = runCatching { device?.productName }.getOrNull()?.takeIf { it.isNotBlank() } ?: uiText(R.string.ui_demo_g_82, "USB device")
         post(
             key = KEY_USB,
             appName = "USB",
@@ -180,10 +183,10 @@ class WiredDeviceEventMonitor(
         if (isStartupReplay()) return
         val event = if (plugged) IslandEvent.HEADPHONES_CONNECTED else IslandEvent.HEADPHONES_DISCONNECTED
         if (!settingsProvider().isEventEnabled(event.id)) return
-        val name = device.productName?.toString()?.takeIf { it.isNotBlank() && !isGenericName(it) } ?: "Wired Headphone"
+        val name = device.productName?.toString()?.takeIf { it.isNotBlank() && !isGenericName(it) } ?: uiText(R.string.ui_demo_g_83, "Wired Headphone")
         post(
             key = KEY_HEADPHONES,
-            appName = "Headphone",
+            appName = uiText(R.string.ui_demo_g_84, "Headphone"),
             title = name,
             plugged = plugged,
             category = if (plugged) "headphones_connected" else "headphones_disconnected",
@@ -213,7 +216,7 @@ class WiredDeviceEventMonitor(
                     packageName = "com.android.systemui",
                     appName = appName,
                     title = title,
-                    text = if (plugged) "Connected" else "Disconnected",
+                    text = if (plugged) uiText(R.string.ui_demo_g_85, "Connected") else uiText(R.string.ui_demo_g_86, "Disconnected"),
                     category = category,
                     mode = IslandMode.Bluetooth,
                     timeMillis = System.currentTimeMillis()

@@ -153,7 +153,7 @@ fun LandscapeLabSection(notificationRepository: INotificationRepository?) {
                         notificationRepository == null -> uiText(R.string.ui_bilingual_b_14, "The island is not ready yet. Open the app again.")
                         stages.isEmpty() -> uiText(R.string.ui_bilingual_b_15, "Nothing selected.")
                         progress.finished -> uiText(R.string.ui_bilingual_b_16, "Done. ${stages.size} layouts played.", stages.size)
-                        else -> "${stages.size} layout${if (stages.size == 1) "" else "s"}, about " +
+                        else -> uiText(R.string.ui_demo_g_98, "${stages.size} layouts, about ", stages.size) +
                             "${totalSeconds / 60} min ${totalSeconds % 60} s."
                     },
                     style = MaterialTheme.typography.bodySmall,

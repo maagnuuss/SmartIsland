@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.util
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -158,7 +161,7 @@ class ConnectivityEventMonitor(
                     packageName = "com.android.systemui",
                     appName = "Wi-Fi",
                     title = lostSsid ?: "Wi-Fi",
-                    text = "Disconnected",
+                    text = uiText(R.string.ui_demo_g_71, "Disconnected"),
                     category = "wifi_disconnected",
                     mode = IslandMode.Bluetooth,
                     timeMillis = System.currentTimeMillis()
@@ -177,7 +180,7 @@ class ConnectivityEventMonitor(
                 packageName = "com.android.systemui",
                 appName = "Wi-Fi",
                 title = ssid ?: "Wi-Fi",
-                text = if (ssid != null) "Connected" else "Wi-Fi connected",
+                text = if (ssid != null) uiText(R.string.ui_demo_g_72, "Connected") else uiText(R.string.ui_demo_g_73, "Wi-Fi connected"),
                 category = "wifi",
                 mode = IslandMode.Bluetooth,
                 timeMillis = System.currentTimeMillis()
@@ -274,8 +277,8 @@ class ConnectivityEventMonitor(
                     key = KEY_VPN_OFF,
                     packageName = "com.android.systemui",
                     appName = "VPN",
-                    title = "VPN disconnected",
-                    text = "Traffic is not protected",
+                    title = uiText(R.string.ui_demo_g_74, "VPN disconnected"),
+                    text = uiText(R.string.ui_demo_g_75, "Traffic is not protected"),
                     category = "vpn_disconnected",
                     mode = IslandMode.Bluetooth,
                     timeMillis = System.currentTimeMillis()
@@ -290,7 +293,7 @@ class ConnectivityEventMonitor(
     private fun showVpn(network: Network) {
         vpnJob?.cancel()
         vpnJob = scope.launch {
-            postVpn("VPN connected", if (settingsProvider().allowNetworkChecks) "Finding location…" else "Secure connection active")
+            postVpn(uiText(R.string.ui_demo_g_76, "VPN connected"), if (settingsProvider().allowNetworkChecks) uiText(R.string.ui_demo_g_78, "Finding location…") else uiText(R.string.ui_demo_g_79, "Secure connection active"))
             if (settingsProvider().allowNetworkChecks) {
                 // The tunnel needs a moment before traffic flows through it, so retry a few times.
                 var location: String? = null
@@ -302,7 +305,7 @@ class ConnectivityEventMonitor(
                 if (location == null) {
                     runCatching { AppLogRecorder.w(TAG, "VPN location lookup failed after $LOOKUP_ATTEMPTS attempts") }
                 }
-                postVpn(location ?: "VPN connected", if (location != null) "VPN connected" else "Secure connection active", autoExpand = false)
+                postVpn(location ?: uiText(R.string.ui_demo_g_77, "VPN connected"), if (location != null) uiText(R.string.ui_demo_g_77, "VPN connected") else uiText(R.string.ui_demo_g_80, "Secure connection active"), autoExpand = false)
             }
             delay(TRANSIENT_DISPLAY_MS)
             repository.removeNotification(KEY_VPN)

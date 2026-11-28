@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.util
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
@@ -107,7 +110,7 @@ object DemoEvents {
         val pi = noop(context)
         fun button(title: String) = IslandNotificationAction(title = title, pendingIntent = pi)
         fun battery(category: String, title: String, text: String) = IslandNotification(
-            key = key, packageName = "com.android.systemui", appName = "System",
+            key = key, packageName = "com.android.systemui", appName = uiText(R.string.ui_demo_g_1, "System"),
             title = title, text = text, category = category, mode = IslandMode.Battery, timeMillis = now
         )
         fun transfer(
@@ -120,146 +123,146 @@ object DemoEvents {
         )
 
         return when (event) {
-            IslandEvent.PLUGGED_IN -> battery("battery_plugged_in", "Plugged in", "78%")
-            IslandEvent.PLUGGED_OUT -> battery("battery_plugged_out", "Unplugged", "78%")
-            IslandEvent.FULLY_CHARGED -> battery("battery_full", "Fully charged", "100%")
-            IslandEvent.LOW_BATTERY -> battery("battery_low", "Low Battery", "15%")
-            IslandEvent.BATTERY_SAVER -> battery("battery_saver", "Battery Saver", "18%")
+            IslandEvent.PLUGGED_IN -> battery("battery_plugged_in", uiText(R.string.ui_demo_g_2, "Plugged in"), "78%")
+            IslandEvent.PLUGGED_OUT -> battery("battery_plugged_out", uiText(R.string.ui_demo_g_3, "Unplugged"), "78%")
+            IslandEvent.FULLY_CHARGED -> battery("battery_full", uiText(R.string.ui_demo_g_4, "Fully charged"), "100%")
+            IslandEvent.LOW_BATTERY -> battery("battery_low", uiText(R.string.ui_demo_g_5, "Low Battery"), "15%")
+            IslandEvent.BATTERY_SAVER -> battery("battery_saver", uiText(R.string.ui_demo_g_6, "Battery Saver"), "18%")
 
             IslandEvent.WIFI -> IslandNotification(
                 key = key, packageName = "com.android.systemui", appName = "Wi-Fi",
-                title = "Home Wi-Fi", text = "Connected", category = "wifi",
+                title = uiText(R.string.ui_demo_g_7, "Home Wi-Fi"), text = uiText(R.string.ui_demo_g_9, "Connected"), category = "wifi",
                 mode = IslandMode.Bluetooth, timeMillis = now
             )
             IslandEvent.VPN -> IslandNotification(
                 key = key, packageName = "com.android.systemui", appName = "VPN",
-                title = "VPN connected", text = "Frankfurt, Germany", category = "vpn",
+                title = uiText(R.string.ui_demo_g_15, "VPN connected"), text = uiText(R.string.ui_demo_g_16, "Frankfurt, Germany"), category = "vpn",
                 mode = IslandMode.Bluetooth, timeMillis = now
             )
             IslandEvent.WIFI_DISCONNECTED -> IslandNotification(
                 key = key, packageName = "com.android.systemui", appName = "Wi-Fi",
-                title = "Home Wi-Fi", text = "Disconnected", category = "wifi_disconnected",
+                title = uiText(R.string.ui_demo_g_8, "Home Wi-Fi"), text = uiText(R.string.ui_demo_g_12, "Disconnected"), category = "wifi_disconnected",
                 mode = IslandMode.Bluetooth, timeMillis = now
             )
             IslandEvent.VPN_DISCONNECTED -> IslandNotification(
                 key = key, packageName = "com.android.systemui", appName = "VPN",
-                title = "VPN disconnected", text = "Traffic is not protected", category = "vpn_disconnected",
+                title = uiText(R.string.ui_demo_g_17, "VPN disconnected"), text = uiText(R.string.ui_demo_g_18, "Traffic is not protected"), category = "vpn_disconnected",
                 mode = IslandMode.Bluetooth, timeMillis = now
             )
             IslandEvent.USB_CONNECTED -> IslandNotification(
                 key = key, packageName = "com.android.systemui", appName = "USB",
-                title = "USB device", text = "Connected", category = "usb_connected",
+                title = uiText(R.string.ui_demo_g_19, "USB device"), text = uiText(R.string.ui_demo_g_10, "Connected"), category = "usb_connected",
                 mode = IslandMode.Bluetooth, timeMillis = now
             )
             IslandEvent.USB_DISCONNECTED -> IslandNotification(
                 key = key, packageName = "com.android.systemui", appName = "USB",
-                title = "USB device", text = "Disconnected", category = "usb_disconnected",
+                title = uiText(R.string.ui_demo_g_20, "USB device"), text = uiText(R.string.ui_demo_g_13, "Disconnected"), category = "usb_disconnected",
                 mode = IslandMode.Bluetooth, timeMillis = now
             )
             IslandEvent.HEADPHONES_CONNECTED -> IslandNotification(
-                key = key, packageName = "com.android.systemui", appName = "Headphone",
-                title = "Wired Headphone", text = "Connected", category = "headphones_connected",
+                key = key, packageName = "com.android.systemui", appName = uiText(R.string.ui_demo_g_21, "Headphone"),
+                title = uiText(R.string.ui_demo_g_23, "Wired Headphone"), text = uiText(R.string.ui_demo_g_11, "Connected"), category = "headphones_connected",
                 mode = IslandMode.Bluetooth, timeMillis = now
             )
             IslandEvent.HEADPHONES_DISCONNECTED -> IslandNotification(
-                key = key, packageName = "com.android.systemui", appName = "Headphone",
-                title = "Wired Headphone", text = "Disconnected", category = "headphones_disconnected",
+                key = key, packageName = "com.android.systemui", appName = uiText(R.string.ui_demo_g_22, "Headphone"),
+                title = uiText(R.string.ui_demo_g_24, "Wired Headphone"), text = uiText(R.string.ui_demo_g_14, "Disconnected"), category = "headphones_disconnected",
                 mode = IslandMode.Bluetooth, timeMillis = now
             )
             IslandEvent.BLUETOOTH -> IslandNotification(
                 key = key, packageName = "com.android.bluetooth", appName = "Bluetooth",
-                title = "Wireless earbuds", text = "Connected • 82%", progress = 82, progressMax = 100,
+                title = uiText(R.string.ui_demo_g_25, "Wireless earbuds"), text = uiText(R.string.ui_demo_g_26, "Connected • 82%"), progress = 82, progressMax = 100,
                 mode = IslandMode.Bluetooth, timeMillis = now
             )
             IslandEvent.HOTSPOT -> IslandNotification(
-                key = key, packageName = "com.android.systemui", appName = "Hotspot",
+                key = key, packageName = "com.android.systemui", appName = uiText(R.string.ui_demo_g_27, "Hotspot"),
                 title = "Hotspot on", text = "2 devices connected",
                 actionIntents = listOf(button("Turn off")),
                 mode = IslandMode.Hotspot, timeMillis = now
             )
 
             IslandEvent.CALL -> IslandNotification(
-                key = key, packageName = "com.google.android.dialer", appName = "Phone",
+                key = key, packageName = "com.google.android.dialer", appName = uiText(R.string.ui_demo_g_28, "Phone"),
                 title = "Alex Morgan", text = "Incoming call",
                 actionIntents = listOf(button("Decline"), button("Answer")),
                 mode = IslandMode.IncomingCall, timeMillis = now
             )
             IslandEvent.MUSIC -> IslandNotification(
-                key = key, packageName = "com.spotify.music", appName = "Music",
+                key = key, packageName = "com.spotify.music", appName = uiText(R.string.ui_demo_g_29, "Music"),
                 title = "Midnight City", text = "M83",
                 actionIntents = listOf(button("Previous"), button("Pause"), button("Next")),
                 mediaPositionMs = 92_000L, mediaDurationMs = 243_000L, mediaIsPlaying = true,
                 mode = IslandMode.Music, timeMillis = now
             )
             IslandEvent.NOTIFICATION -> IslandNotification(
-                key = key, packageName = "com.google.android.apps.messaging", appName = "Messages",
-                title = "Sam", text = "Are we still on for tonight?",
-                bigText = "Are we still on for tonight? I booked the table for 8, let me know if that works.",
+                key = key, packageName = "com.google.android.apps.messaging", appName = uiText(R.string.ui_demo_g_30, "Messages"),
+                title = "Sam", text = uiText(R.string.ui_demo_g_31, "Are we still on for tonight?"),
+                bigText = uiText(R.string.ui_demo_g_32, "Are we still on for tonight? I booked the table for 8, let me know if that works."),
                 mode = IslandMode.Notification, timeMillis = now
             )
             IslandEvent.NAVIGATION -> IslandNotification(
                 key = key, packageName = "com.google.android.apps.maps", appName = "Maps",
-                title = "Turn left onto Main St", text = "250 m • 12 min • 4.2 km",
+                title = uiText(R.string.ui_demo_g_33, "Turn left onto Main St"), text = "250 m • 12 min • 4.2 km",
                 mode = IslandMode.Navigation, timeMillis = now
             )
             IslandEvent.LIVE_ACTIVITY -> IslandNotification(
-                key = key, packageName = "com.demo.delivery", appName = "Delivery",
-                title = "Order arriving", text = "Courier is 5 min away",
+                key = key, packageName = "com.demo.delivery", appName = uiText(R.string.ui_demo_g_34, "Delivery"),
+                title = uiText(R.string.ui_demo_g_35, "Order arriving"), text = uiText(R.string.ui_demo_g_36, "Courier is 5 min away"),
                 progress = 60, progressMax = 100,
                 mode = IslandMode.LiveActivity, timeMillis = now
             )
 
             IslandEvent.DOWNLOAD -> transfer(
                 TransferKind.DOWNLOAD, "com.android.chrome", "Chrome",
-                "holiday-video.mp4", "62% • 4.2 MB/s", 62, "4.2 MB/s • 3 min left"
+                "holiday-video.mp4", "62% • 4.2 MB/s", 62, uiText(R.string.ui_demo_g_39, "4.2 MB/s • 3 min left")
             )
             IslandEvent.UPLOAD -> transfer(
-                TransferKind.UPLOAD, "com.google.android.apps.photos", "Photos",
-                "Uploading 24 photos", "35% • 1.8 MB/s", 35, "1.8 MB/s • 6 min left"
+                TransferKind.UPLOAD, "com.google.android.apps.photos", uiText(R.string.ui_demo_g_37, "Photos"),
+                uiText(R.string.ui_demo_g_38, "Uploading 24 photos"), "35% • 1.8 MB/s", 35, uiText(R.string.ui_demo_g_40, "1.8 MB/s • 6 min left")
             )
             IslandEvent.BACKUP -> transfer(
                 TransferKind.BACKUP, "com.whatsapp", "WhatsApp",
-                "Backing up chats", "48%", 48, ""
+                uiText(R.string.ui_demo_g_41, "Backing up chats"), "48%", 48, ""
             )
             IslandEvent.FILE_COPY_MOVE -> transfer(
-                TransferKind.COPY_MOVE, "com.google.android.apps.nbu.files", "Files",
-                "Copying 12 items", "71%", 71, ""
+                TransferKind.COPY_MOVE, "com.google.android.apps.nbu.files", uiText(R.string.ui_demo_g_42, "Files"),
+                uiText(R.string.ui_demo_g_44, "Copying 12 items"), "71%", 71, ""
             )
             IslandEvent.FILE_DELETE -> transfer(
-                TransferKind.DELETE, "com.google.android.apps.nbu.files", "Files",
-                "Deleting 30 files", "Please wait", 0, ""
+                TransferKind.DELETE, "com.google.android.apps.nbu.files", uiText(R.string.ui_demo_g_43, "Files"),
+                uiText(R.string.ui_demo_g_45, "Deleting 30 files"), uiText(R.string.ui_demo_g_46, "Please wait"), 0, ""
             )
             IslandEvent.APP_INSTALL -> transfer(
                 TransferKind.INSTALL, "com.android.vending", "Play Store",
-                "Installing Maps", "55%", 55, ""
+                uiText(R.string.ui_demo_g_47, "Installing Maps"), "55%", 55, ""
             )
 
             IslandEvent.FLASHLIGHT -> IslandNotification(
-                key = key, packageName = "com.android.systemui", appName = "Flashlight",
-                title = "Flashlight ON", text = "Tap to turn off",
+                key = key, packageName = "com.android.systemui", appName = uiText(R.string.ui_demo_g_48, "Flashlight"),
+                title = uiText(R.string.ui_demo_g_49, "Flashlight ON"), text = uiText(R.string.ui_demo_g_50, "Tap to turn off"),
                 actionIntents = listOf(button("Turn Off")),
                 mode = IslandMode.Flashlight, timeMillis = now
             )
             IslandEvent.SCREEN_RECORDING -> IslandNotification(
-                key = key, packageName = "com.android.systemui", appName = "Screen recorder",
-                title = "Screen recording", text = "Recording • 00:12",
+                key = key, packageName = "com.android.systemui", appName = uiText(R.string.ui_demo_g_51, "Screen recorder"),
+                title = uiText(R.string.ui_demo_g_52, "Screen recording"), text = "Recording • 00:12",
                 actionIntents = listOf(button("Pause"), button("Stop")),
                 mode = IslandMode.ScreenRecording, timeMillis = now - 12_000L
             )
             IslandEvent.AUDIO_RECORDING -> IslandNotification(
-                key = key, packageName = "com.google.android.apps.recorder", appName = "Recorder",
-                title = "Voice recording", text = "Recording • 00:08",
+                key = key, packageName = "com.google.android.apps.recorder", appName = uiText(R.string.ui_demo_g_53, "Recorder"),
+                title = uiText(R.string.ui_demo_g_54, "Voice recording"), text = "Recording • 00:08",
                 actionIntents = listOf(button("Pause"), button("Stop")),
                 mode = IslandMode.AudioRecording, timeMillis = now - 8_000L
             )
             IslandEvent.TIMER -> IslandNotification(
-                key = key, packageName = "com.google.android.deskclock", appName = "Clock",
+                key = key, packageName = "com.google.android.deskclock", appName = uiText(R.string.ui_demo_g_55, "Clock"),
                 title = "Timer", text = "05:00",
                 actionIntents = listOf(button("Pause"), button("Stop")),
                 mode = IslandMode.Timer, timeMillis = now + 300_000L
             )
             IslandEvent.STOPWATCH -> IslandNotification(
-                key = key, packageName = "com.google.android.deskclock", appName = "Clock",
+                key = key, packageName = "com.google.android.deskclock", appName = uiText(R.string.ui_demo_g_56, "Clock"),
                 title = "Stopwatch", text = "Running",
                 actionIntents = listOf(button("Lap"), button("Pause"), button("Reset")),
                 mode = IslandMode.Stopwatch, timeMillis = now - 45_000L

@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.util
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
@@ -160,21 +163,21 @@ object LandscapeDemo {
         val pi = noop(context)
         fun button(title: String) = IslandNotificationAction(title = title, pendingIntent = pi)
         fun chat(title: String, text: String) = IslandNotification(
-            key = key, packageName = "com.demo.chat", appName = "Chat", title = title, text = text,
+            key = key, packageName = "com.demo.chat", appName = uiText(R.string.ui_demo_g_87, "Chat"), title = title, text = text,
             mode = IslandMode.Notification, timeMillis = now
         )
         return when (card) {
             LabCard.MUSIC -> IslandNotification(
-                key = key, packageName = "com.spotify.music", appName = "Music",
+                key = key, packageName = "com.spotify.music", appName = uiText(R.string.ui_demo_g_88, "Music"),
                 title = "Midnight City", text = "M83",
                 actionIntents = listOf(button("Previous"), button("Pause"), button("Next")),
                 mediaPositionMs = 92_000L, mediaDurationMs = 243_000L, mediaIsPlaying = true,
                 mode = IslandMode.Music, timeMillis = now
             )
             LabCard.MESSAGE -> IslandNotification(
-                key = key, packageName = "com.google.android.apps.messaging", appName = "Messages",
-                title = "Sam", text = "Are we still on for tonight?",
-                bigText = "Are we still on for tonight? I booked the table for 8.",
+                key = key, packageName = "com.google.android.apps.messaging", appName = uiText(R.string.ui_demo_g_89, "Messages"),
+                title = "Sam", text = uiText(R.string.ui_demo_g_90, "Are we still on for tonight?"),
+                bigText = uiText(R.string.ui_demo_g_91, "Are we still on for tonight? I booked the table for 8."),
                 mode = IslandMode.Notification, timeMillis = now
             )
             LabCard.DOWNLOAD -> IslandNotification(
@@ -183,18 +186,18 @@ object LandscapeDemo {
                 mode = IslandMode.DownloadUpload, transferKind = TransferKind.DOWNLOAD,
                 transferDetail = "4.2 MB/s • 3 min left", timeMillis = now
             )
-            LabCard.SIBLING_A -> chat("Ana", "Lunch tomorrow?")
-            LabCard.SIBLING_B -> chat("Ben", "Sent you the file")
-            LabCard.SIBLING_C -> chat("Cleo", "Call me when you can")
+            LabCard.SIBLING_A -> chat("Ana", uiText(R.string.ui_demo_g_92, "Lunch tomorrow?"))
+            LabCard.SIBLING_B -> chat("Ben", uiText(R.string.ui_demo_g_93, "Sent you the file"))
+            LabCard.SIBLING_C -> chat("Cleo", uiText(R.string.ui_demo_g_94, "Call me when you can"))
             LabCard.CALL -> IslandNotification(
-                key = key, packageName = "com.google.android.dialer", appName = "Phone",
+                key = key, packageName = "com.google.android.dialer", appName = uiText(R.string.ui_demo_g_95, "Phone"),
                 title = "Alex Morgan", text = "Incoming call",
                 actionIntents = listOf(button("Decline"), button("Answer")),
                 mode = IslandMode.IncomingCall, timeMillis = now
             )
             LabCard.PLUG -> IslandNotification(
-                key = key, packageName = "com.android.systemui", appName = "System",
-                title = "Plugged in", text = "78%", category = "battery_plugged_in",
+                key = key, packageName = "com.android.systemui", appName = uiText(R.string.ui_demo_g_96, "System"),
+                title = uiText(R.string.ui_demo_g_97, "Plugged in"), text = "78%", category = "battery_plugged_in",
                 mode = IslandMode.Battery, timeMillis = now
             )
         }
