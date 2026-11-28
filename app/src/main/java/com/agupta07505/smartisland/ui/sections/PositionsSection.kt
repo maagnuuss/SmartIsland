@@ -199,9 +199,9 @@ fun PositionsSection(
         }
 
         CollapsibleCard(
-            title = "Quick presets",
+            title = "Diseños preestablecidos",
             stateKey = "pos_presets_${if (settings.enableNotchMode) "notch" else "pill"}",
-            summary = "One-tap layouts for common camera cutouts",
+            summary = "Diseños rápidos para distintos tipos de cámara",
             initiallyExpanded = false,
             framed = false
         ) {
@@ -402,18 +402,18 @@ fun PositionsSection(
         }
 
         CollapsibleCard(
-            title = "Exempt apps",
+            title = "Aplicaciones excluidas",
             stateKey = "pos_exempt_apps",
-            summary = "Apps that switch the island totally off in portrait",
+            summary = "Aplicaciones que ocultan la isla por completo en vertical",
             initiallyExpanded = false
         ) {
             ExemptAppsCard(settings = settings, repository = repository, landscape = false)
         }
 
         CollapsibleCard(
-            title = "Size and position",
+            title = "Tamaño y posición",
             stateKey = "pos_tuning_${if (settings.enableNotchMode) "notch" else "pill"}",
-            summary = "Width, height, offsets and corner radius",
+            summary = "Ancho, alto, desplazamiento y radio de las esquinas",
             initiallyExpanded = false,
             framed = false
         ) {
@@ -641,9 +641,9 @@ fun PositionsSection(
         }
 
         CollapsibleCard(
-            title = "Shadow",
+            title = "Sombra",
             stateKey = "pos_look_${if (settings.enableNotchMode) "notch" else "pill"}",
-            summary = "Drop shadow under the island (opacity and colour are in Colors)",
+            summary = "Sombra de la isla (opacidad y color en Colores)",
             initiallyExpanded = false,
             framed = false
         ) {
@@ -807,7 +807,7 @@ internal fun PresetChipItem(
             if (isSelected) {
                 Icon(
                     imageVector = Icons.Rounded.CheckCircle,
-                    contentDescription = "Active",
+                    contentDescription = "Activo",
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(16.dp)
                 )

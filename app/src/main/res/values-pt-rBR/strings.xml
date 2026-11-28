@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Ilha Inteligente</string>
+    <string name="app_name">Nova Island</string>
     <string name="app_subtitle">Sobreposição dinâmica flutuante</string>
     <string name="app_description">Smart Island reimagina notificações Android com uma bela experiência flutuante, controles interativos e animações fluidas – mantendo tudo importante apenas um olhar de distância.</string>
     <string name="accessibility_service_label">Serviço de ilha inteligente</string>
@@ -12,7 +12,7 @@
     <string name="tab_settings">Configurações</string>
     <string name="tab_features">Características</string>
     <string name="tab_system">&amp; Sobre o Sistema</string>
-    <string name="master_switch_title">Ilha Inteligente</string>
+    <string name="master_switch_title">Nova Island</string>
     <string name="master_switch_active_desc">Activo</string>
     <string name="master_switch_ready_desc">Desligado — toque para iniciar</string>
     <string name="master_switch_missing_desc">Permissões necessárias</string>

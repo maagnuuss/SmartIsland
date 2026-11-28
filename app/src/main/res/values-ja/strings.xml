@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">スマートアイランド</string>
+    <string name="app_name">Nova Island</string>
     <string name="app_subtitle">フローティング・ダイナミック・オーバーレイ</string>
     <string name="app_description">スマートアイランドは、美しいフローティング体験、インタラクティブコントロール、および流体アニメーションでAndroidの通知を想像し、すべてを重要なものにします.</string>
     <string name="accessibility_service_label">スマートアイランドサービス</string>
@@ -12,7 +12,7 @@
     <string name="tab_settings">コンテンツ</string>
     <string name="tab_features">特徴:</string>
     <string name="tab_system">システムについて</string>
-    <string name="master_switch_title">スマートアイランド</string>
+    <string name="master_switch_title">Nova Island</string>
     <string name="master_switch_active_desc">アクティブ</string>
     <string name="master_switch_ready_desc">オフ — タップして開始</string>
     <string name="master_switch_missing_desc">必要な許可</string>

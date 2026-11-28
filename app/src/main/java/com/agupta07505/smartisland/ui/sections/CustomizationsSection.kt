@@ -83,32 +83,32 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 
 private val PRESET_COLORS = listOf(
-    0xFF10B981L to "Emerald",
-    0xFF38BDF8L to "Sky",
-    0xFF6366F1L to "Indigo",
-    0xFFFF6B9AL to "Pink",
+    0xFF10B981L to "Esmeralda",
+    0xFF38BDF8L to "Celeste",
+    0xFF6366F1L to "Índigo",
+    0xFFFF6B9AL to "Rosa",
     0xFFEF4444L to "Coral",
-    0xFFF59E0BL to "Amber",
-    0xFF8B5CF6L to "Purple"
+    0xFFF59E0BL to "Ámbar",
+    0xFF8B5CF6L to "Morado"
 )
 
 internal val GRADIENT_PRESET_COLORS = listOf(
-    0xFF2563EBL to "Blue",
-    0xFF7C3AEDL to "Purple",
-    0xFFDB2777L to "Pink",
-    0xFFEA580CL to "Orange",
-    0xFF10B981L to "Emerald",
-    0xFF38BDF8L to "Sky"
+    0xFF2563EBL to "Azul",
+    0xFF7C3AEDL to "Morado",
+    0xFFDB2777L to "Rosa",
+    0xFFEA580CL to "Naranja",
+    0xFF10B981L to "Esmeralda",
+    0xFF38BDF8L to "Celeste"
 )
 
 internal val PILL_PRESET_COLORS = listOf(
-    0xFF000000L to "Black",
-    0xFF1C1C1EL to "Slate",
-    0xFF0A192FL to "Navy",
-    0xFF1E1B4BL to "Violet",
-    0xFF18181BL to "Zinc",
-    0xFF10B981L to "Emerald",
-    0xFF38BDF8L to "Sky"
+    0xFF000000L to "Negro",
+    0xFF1C1C1EL to "Pizarra",
+    0xFF0A192FL to "Azul marino",
+    0xFF1E1B4BL to "Violeta",
+    0xFF18181BL to "Gris zinc",
+    0xFF10B981L to "Esmeralda",
+    0xFF38BDF8L to "Celeste"
 )
 
 private data class FeatureColorConfig(
@@ -577,7 +577,7 @@ internal fun ColorPresetRow(
                 if (isSelected) {
                     Icon(
                         imageVector = Icons.Rounded.Check,
-                        contentDescription = "Selected",
+                        contentDescription = "Seleccionado",
                         tint = Color.White,
                         modifier = Modifier.size(12.dp)
                     )
@@ -610,7 +610,7 @@ internal fun ColorPresetRow(
             if (isCustom) {
                 Icon(
                     imageVector = Icons.Rounded.Check,
-                    contentDescription = "Custom",
+                    contentDescription = "Personalizado",
                     tint = if (Color(selectedColor).red * 0.299 + Color(selectedColor).green * 0.587 + Color(selectedColor).blue * 0.114 > 0.5) Color.Black else Color.White,
                     modifier = Modifier.size(12.dp)
                 )

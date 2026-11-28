@@ -178,9 +178,14 @@ fun EventTogglesSection(
 
             val onCount = events.count { isOn(it) }
             CollapsibleCard(
-                title = group,
+                title = when (group) {
+                    "Power" -> "Energía"
+                    "Connectivity" -> "Conectividad"
+                    "Activities" -> "Actividades"
+                    else -> group
+                },
                 stateKey = "events_${if (landscape) "land" else "port"}_$group",
-                summary = "$onCount of ${events.size} on",
+                summary = "$onCount de ${events.size} activos",
                 icon = iconFor(events.first()),
                 initiallyExpanded = groupIndex == 0,
                 searchKeyPrefix = "event.$group.",
@@ -259,17 +264,17 @@ fun EventTogglesSection(
                         val needsLocation = event == IslandEvent.WIFI && !locationGranted
                         val needsLocationSwitch = event == IslandEvent.WIFI && locationGranted && !locationOn
                         val note = when {
-                            needsLocation -> "Wi-Fi: grant location permission to show the network name"
-                            needsLocationSwitch -> "Wi-Fi: turn on location services to show the network name"
-                            event == IslandEvent.VPN && !settings.allowNetworkChecks -> "VPN: location needs network checks turned on"
+                            needsLocation -> "Wi-Fi: concede el permiso de ubicación para mostrar el nombre de la red"
+                            needsLocationSwitch -> "Wi-Fi: activa la ubicación para mostrar el nombre de la red"
+                            event == IslandEvent.VPN && !settings.allowNetworkChecks -> "VPN: activa las consultas de red para mostrar la ubicación"
                             else -> null
                         }
                         if (note != null) {
                             EventNote(
                                 text = note,
                                 actionLabel = when {
-                                    needsLocation -> "Grant"
-                                    needsLocationSwitch -> "Turn on"
+                                    needsLocation -> "Conceder"
+                                    needsLocationSwitch -> "Activar"
                                     else -> null
                                 },
                                 onAction = {
@@ -363,7 +368,7 @@ private fun EventTile(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Settings,
-                    contentDescription = "$title settings",
+                    contentDescription = "Ajustes de $title",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (checked) 0.85f else 0.55f),
                     modifier = Modifier.size(16.dp)
                 )
