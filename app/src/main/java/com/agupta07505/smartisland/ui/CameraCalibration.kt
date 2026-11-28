@@ -24,9 +24,10 @@ internal fun CameraCalibrationGuide(settings: SmartIslandSettings, layout: Islan
     val area = CameraCalibration.area ?: return
     val diameter = minOf(area.widthDp, area.heightDp).coerceIn(4f, 32f)
     val extent = diameter + 4f
+    val screenCentre = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp / 2f
     Canvas(
         Modifier.size(extent.dp).graphicsLayer {
-            val originX = if (fullWidth) 0f else layout.groupCenter.value - (layout.mainCenter.value - layout.collapsedMainOffset.value)
+            val originX = if (fullWidth) 0f else layout.groupCenter.value - screenCentre
             translationX = (area.centreXDp - originX).dp.toPx()
             translationY = (area.topDp + area.heightDp / 2f - settings.yOffset - layout.topShift.value.coerceAtLeast(0f) - extent / 2f).dp.toPx()
         }

@@ -269,7 +269,10 @@ class SmartIslandSettingsRepository(private val context: Context) {
 
     /** Profile upgrade touches appearance and event switches only, never permissions, enablement or saved apps. */
     suspend fun applyHyperProfile(onlyOnce: Boolean = false) {
-        if (onlyOnce && context.smartIslandDataStore.data.first()[Keys.HyperProfileV1] == true) return
+        if (onlyOnce) {
+            val existing = runCatching { context.smartIslandDataStore.data.first() }.getOrNull() ?: return
+            if (existing[Keys.HyperProfileV1] == true) return
+        }
         val d = SmartIslandSettings.Default
         val detected = com.agupta07505.smartisland.util.CameraCutoutDetector.detect(context)
         val area = detected.rawArea?.takeIf { it.widthDp > 0f && it.heightDp > 0f }
@@ -295,6 +298,7 @@ class SmartIslandSettingsRepository(private val context: Context) {
             prefs[Keys.DisabledEventsLandscape] = d.disabledEventsLandscape
             prefs[Keys.NoAutoExpandEvents] = d.noAutoExpandEvents
             prefs[Keys.BatteryColor] = d.batteryColor
+            prefs[Keys.MusicVisualizerColor] = d.musicVisualizerColor
             prefs[Keys.TimerColor] = d.timerColor
             prefs[Keys.StopwatchColor] = d.stopwatchColor
             prefs[Keys.HideWhenIdle] = d.hideWhenIdle

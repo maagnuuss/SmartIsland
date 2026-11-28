@@ -18,7 +18,7 @@ import org.json.JSONObject
 
 data class SmartIslandSettings(
     val enabled: Boolean = false,
-    val width: Float = 108f,
+    val width: Float = 114f,
     val height: Float = 30f,
     val xOffset: Float = 0f,
     val yOffset: Float = 8f,
@@ -27,7 +27,7 @@ data class SmartIslandSettings(
     val pillColor: Long = 0xFF000000L,
     val batteryColor: Long = 0xFF66E59AL,
     val notificationDotColor: Long = 0xFF2563EBL,
-    val musicVisualizerColor: Long = 0xFFFF6B9AL,
+    val musicVisualizerColor: Long = 0xFFE4A4FFL,
     val hotspotColor: Long = 0xFFF59E0BL,
     val callColor: Long = 0xFF22C55EL,
     val liveActivityColor: Long = 0xFF8B5CF6L,
@@ -36,7 +36,7 @@ data class SmartIslandSettings(
     val bluetoothColor: Long = 0xFF2563EBL,
     val flashlightColor: Long = 0xFFF59E0BL,
     val screenRecordingColor: Long = 0xFFEF4444L,
-    val timerColor: Long = 0xFFFFB45BL,
+    val timerColor: Long = 0xFF4388FFL,
     val stopwatchColor: Long = 0xFFFFB45BL,
     val enableAppShortcuts: Boolean = false,
     /** Pinned quick-launch apps, in the order the island grid shows them. */

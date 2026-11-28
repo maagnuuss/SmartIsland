@@ -141,14 +141,14 @@ fun IslandCollapsedContent(
                             contentDescription = null,
                             filterQuality = androidx.compose.ui.graphics.FilterQuality.High,
                             modifier = Modifier
-                                .size(22.dp)
-                                .clip(CircleShape)
+                                .size(18.dp)
+                                .clip(RoundedCornerShape(4.dp))
                         )
                     } else {
                         Box(
                             modifier = Modifier
-                                .size(22.dp)
-                                .clip(CircleShape)
+                                .size(18.dp)
+                                .clip(RoundedCornerShape(4.dp))
                                 .background(Color(settings.musicVisualizerColor)),
                             contentAlignment = Alignment.Center
                         ) {
@@ -265,7 +265,7 @@ fun IslandCollapsedContent(
                 }
                 IslandMode.Battery -> {
                     val pctText = notification?.text ?: "49%"
-                    val textColor = batteryVisualColor(
+                    val textColor = if (notification?.category == "battery_plugged_in") Color.White else batteryVisualColor(
                         resolveBatteryVisual(
                             notification?.category,
                             notification?.title,
@@ -309,10 +309,10 @@ fun IslandCollapsedContent(
                     RecordingTimerText(notification = notification, color = Color(settings.screenRecordingColor))
                 }
                 IslandMode.Timer -> {
-                    TimerCountdown(notification = notification, color = Color(settings.timerColor))
+                    TimerCountdown(notification = notification, color = Color.White)
                 }
                 IslandMode.Stopwatch -> {
-                    StopwatchTimer(notification = notification, color = Color(settings.stopwatchColor))
+                    StopwatchTimer(notification = notification, color = Color.White)
                 }
                 IslandMode.Empty -> IdleWidgetSlot(idleWidget, right = true)
             }
@@ -448,11 +448,11 @@ private fun AudioVisualizer(
         horizontalArrangement = Arrangement.spacedBy(2.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        val infiniteTransition = rememberInfiniteTransition(label = "audio_visualizer")
-        val heights = listOf(0.3f to 0.9f, 0.5f to 1.0f, 0.2f to 0.7f)
+        val infiniteTransition = if (isPlaying) rememberInfiniteTransition(label = "audio_visualizer") else null
+        val heights = listOf(0.30f to 0.45f, 0.50f to 0.80f, 0.75f to 1.0f, 0.50f to 0.80f, 0.30f to 0.45f)
 
         heights.forEachIndexed { index, (min, max) ->
-            val heightFraction by infiniteTransition.animateFloat(
+            val heightFraction = if (infiniteTransition != null) infiniteTransition.animateFloat(
                 initialValue = min,
                 targetValue = if (isPlaying) max else min,
                 animationSpec = infiniteRepeatable(
@@ -460,11 +460,11 @@ private fun AudioVisualizer(
                     repeatMode = RepeatMode.Reverse
                 ),
                 label = "bar_$index"
-            )
+            ).value else min
 
             Box(
                 modifier = Modifier
-                    .size(width = 3.dp, height = 14.dp)
+                    .size(width = 2.dp, height = 15.dp)
                     .graphicsLayer {
                         scaleY = if (isPlaying) heightFraction else min
                         transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 0.5f)
@@ -863,7 +863,7 @@ internal fun TimerCollapsedGlyph(notification: IslandNotification?, settings: Sm
         }
     }
     Icon(
-        imageVector = Icons.Rounded.Timer,
+        imageVector = Icons.Rounded.HourglassBottom,
         contentDescription = uiText(R.string.ui_cards_e_83, "Timer"),
         tint = if (isPaused) timerColor.copy(alpha = 0.65f) else timerColor,
         modifier = Modifier.size(19.dp)
@@ -1002,8 +1002,10 @@ internal fun TimerCountdown(notification: IslandNotification?, color: Color) {
     Text(
         text = text,
         color = color,
-        fontSize = 11.sp,
-        fontWeight = FontWeight.Bold
+        fontSize = 15.sp,
+        fontWeight = FontWeight.Medium,
+        style = androidx.compose.material3.LocalTextStyle.current.copy(fontFeatureSettings = "tnum"),
+        maxLines = 1
     )
 }
 
@@ -1083,8 +1085,10 @@ internal fun StopwatchTimer(notification: IslandNotification?, color: Color) {
         Text(
             text = text,
             color = color,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Bold
+            fontSize = 15.sp,
+            fontWeight = FontWeight.Medium,
+            style = androidx.compose.material3.LocalTextStyle.current.copy(fontFeatureSettings = "tnum"),
+            maxLines = 1
         )
     } else {
         // Same clock as the expanded card: frozen while paused, never recomputed from the wall clock.
@@ -1092,9 +1096,10 @@ internal fun StopwatchTimer(notification: IslandNotification?, color: Color) {
         Text(
             text = com.agupta07505.smartisland.util.TimerStopwatchParser.formatTime(seconds),
             color = if (notification?.recordingFrozenMs != null) color.copy(alpha = 0.6f) else color,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.SemiBold,
-            style = androidx.compose.material3.LocalTextStyle.current.copy(fontFeatureSettings = "tnum")
+            fontSize = 15.sp,
+            fontWeight = FontWeight.Medium,
+            style = androidx.compose.material3.LocalTextStyle.current.copy(fontFeatureSettings = "tnum"),
+            maxLines = 1
         )
     }
 }
