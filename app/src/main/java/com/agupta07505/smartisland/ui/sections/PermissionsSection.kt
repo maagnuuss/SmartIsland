@@ -287,7 +287,7 @@ fun PermissionsSection(
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                 ) {
                     Text(
-                        text = if (isRepairingAccessibility) "Repairing Accessibility..." else "Repair Accessibility (Shizuku)",
+                        text = if (isRepairingAccessibility) "Reparando accesibilidad…" else "Reparar accesibilidad (Shizuku)",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -477,7 +477,7 @@ fun PermissionsSection(
                         }
                         Column {
                             Text(
-                                text = "Suppress System Overlay Warning",
+                                text = "Ocultar aviso de superposición",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -490,7 +490,7 @@ fun PermissionsSection(
                                         .padding(horizontal = 8.dp, vertical = 2.dp)
                                 ) {
                                     Text(
-                                        text = "Configured",
+                                        text = "Configurado",
                                         color = Color(0xFF0F9F6E),
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold
@@ -514,7 +514,7 @@ fun PermissionsSection(
                         shape = RoundedCornerShape(10.dp),
                         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
                     ) {
-                        Text(if (isOverlayWarningDisabled) "Open" else "Hide Alert", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        Text(if (isOverlayWarningDisabled) "Abrir" else "Ocultar aviso", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
                 Spacer(Modifier.height(10.dp))
@@ -566,7 +566,7 @@ fun PermissionsSection(
                         }
                         Column {
                             Text(
-                                text = "OEM Autostart & Kill Protection",
+                                text = "Inicio automático y protección del servicio",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -579,7 +579,7 @@ fun PermissionsSection(
                                         .padding(horizontal = 8.dp, vertical = 2.dp)
                                 ) {
                                     Text(
-                                        text = "Configured",
+                                        text = "Configurado",
                                         color = Color(0xFF0F9F6E),
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold
@@ -597,7 +597,7 @@ fun PermissionsSection(
                                         val result = ShizukuManager.grantOemAutostartAndKillProtection(context)
                                         result.onSuccess {
                                             isOemAutostartEnabled = true
-                                            Toast.makeText(context, "OEM autostart granted via Shizuku!", Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, "Inicio automático concedido mediante Shizuku", Toast.LENGTH_SHORT).show()
                                         }.onFailure { err ->
                                             Toast.makeText(context, "Error: ${err.localizedMessage}", Toast.LENGTH_SHORT).show()
                                         }
@@ -617,13 +617,13 @@ fun PermissionsSection(
                             shape = RoundedCornerShape(10.dp),
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
                         ) {
-                            Text("Fix Kills", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                            Text("Evitar cierres", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    text = "On Xiaomi/HyperOS, Samsung OneUI, OPPO ColorOS, and Vivo OriginOS, enable Autostart to prevent custom OEM task killers from terminating Smart Island.",
+                    text = "En Xiaomi/HyperOS, Samsung One UI, OPPO ColorOS y Vivo OriginOS, activa el inicio automático para evitar que el sistema detenga Nova Island.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     lineHeight = 16.sp

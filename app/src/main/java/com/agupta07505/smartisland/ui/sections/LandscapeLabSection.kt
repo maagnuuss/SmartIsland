@@ -79,25 +79,25 @@ fun LandscapeLabSection(notificationRepository: INotificationRepository?) {
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
-                text = "Landscape Lab",
+                text = "Laboratorio horizontal",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
-                text = "Plays every landscape animation on the real island: card arrives, expand, second and third app " +
-                    "(both merge styles), sibling picker, call, popup, exit, interrupted exit and the idle circle tap. " +
-                    "Rotation, camera and positions are simulated, so you can watch normal and reverse landscape without " +
-                    "turning the phone. Turn the phone to landscape and keep this tab open. Your settings are not changed.",
+                text = "Reproduce las animaciones horizontales en la isla real: llegada, expansión, segunda y tercera aplicación " +
+                    "(ambos estilos de unión), selector de tarjetas, llamada, aviso, salida, salida interrumpida y toque en reposo. " +
+                    "Simula la rotación, la cámara y las posiciones para ver la orientación horizontal normal e invertida sin " +
+                    "girar el teléfono. Colócalo en horizontal y deja esta pestaña abierta. No se modifican tus ajustes.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            ChipRow("Rotation", rotationName == "ALL", { rotationName = "ALL" }, LabRotation.entries.map { it.name to it.label },
+            ChipRow("Rotación", rotationName == "ALL", { rotationName = "ALL" }, LabRotation.entries.map { it.name to it.label },
                 rotationName) { rotationName = it }
-            ChipRow("Idle circle", idleName == "ALL", { idleName = "ALL" }, LabIdle.entries.map { it.name to it.label },
+            ChipRow("Burbuja en reposo", idleName == "ALL", { idleName = "ALL" }, LabIdle.entries.map { it.name to it.label },
                 idleName) { idleName = it }
-            ChipRow("Pill with a card", pillName == "ALL", { pillName = "ALL" }, LabPill.entries.map { it.name to it.label },
+            ChipRow("Cápsula con tarjeta", pillName == "ALL", { pillName = "ALL" }, LabPill.entries.map { it.name to it.label },
                 pillName) { pillName = it }
 
             Row(
@@ -106,7 +106,7 @@ fun LandscapeLabSection(notificationRepository: INotificationRepository?) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Quick run (entry, expand, exit only)",
+                    text = "Prueba rápida (entrada, expansión y salida)",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -119,10 +119,10 @@ fun LandscapeLabSection(notificationRepository: INotificationRepository?) {
                 val shown = progress.stage
                 Text(
                     text = when {
-                        progress.waitingForLandscape || !landscape -> "Waiting for landscape. Turn the phone."
+                        progress.waitingForLandscape || !landscape -> "Gira el teléfono para continuar."
                         shown != null -> "${progress.stageIndex + 1} / ${progress.stageCount}: ${shown.rotation.label}, " +
                             "${shown.idle.label.lowercase()}, ${shown.pill.label.lowercase()}"
-                        else -> "Starting"
+                        else -> "Iniciando"
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
@@ -142,14 +142,14 @@ fun LandscapeLabSection(notificationRepository: INotificationRepository?) {
                     )
                 }
                 OutlinedButton(onClick = { LandscapeDemo.stop(notificationRepository) }, modifier = Modifier.fillMaxWidth()) {
-                    Text("Stop")
+                    Text("Detener")
                 }
             } else {
                 Text(
                     text = when {
-                        notificationRepository == null -> "The island is not ready yet. Open the app again."
-                        stages.isEmpty() -> "Nothing selected."
-                        progress.finished -> "Done. ${stages.size} layouts played."
+                        notificationRepository == null -> "La isla aún no está lista. Vuelve a abrir la aplicación."
+                        stages.isEmpty() -> "No hay nada seleccionado."
+                        progress.finished -> "Listo. Se probaron ${stages.size} diseños."
                         else -> "${stages.size} layout${if (stages.size == 1) "" else "s"}, about " +
                             "${totalSeconds / 60} min ${totalSeconds % 60} s."
                     },
@@ -161,7 +161,7 @@ fun LandscapeLabSection(notificationRepository: INotificationRepository?) {
                     enabled = notificationRepository != null && stages.isNotEmpty(),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(if (landscape) "Play" else "Play (starts when you turn to landscape)")
+                    Text(if (landscape) "Reproducir" else "Reproducir (al girar a horizontal)")
                 }
             }
         }
@@ -187,7 +187,7 @@ private fun ChipRow(
             modifier = Modifier.horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            FilterChip(selected = allSelected, onClick = onAll, label = { Text("All") })
+            FilterChip(selected = allSelected, onClick = onAll, label = { Text("Todos") })
             options.forEach { (name, label) ->
                 FilterChip(selected = !allSelected && selected == name, onClick = { onPick(name) }, label = { Text(label) })
             }
