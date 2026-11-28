@@ -12,15 +12,18 @@ function Invoke-Checked {
 try {
     Write-Host '[1/5] Comprobando el repositorio...'
     if (!(Test-Path -LiteralPath 'gradlew.bat')) { throw 'Este archivo debe estar en la carpeta raiz del proyecto.' }
-    $branch = & git branch --show-current
+    $gitCommand = Get-Command git.exe -ErrorAction SilentlyContinue
+    $gitExe = if ($gitCommand) { $gitCommand.Source } else { Join-Path $env:ProgramFiles 'Git\cmd\git.exe' }
+    if (!(Test-Path -LiteralPath $gitExe)) { throw 'No se encontro Git para Windows.' }
+    $branch = & $gitExe branch --show-current
     if ($LASTEXITCODE -ne 0 -or $branch -ne 'main') { throw 'Abre la rama main antes de actualizar.' }
-    $changes = & git status --porcelain
+    $changes = & $gitExe status --porcelain
     if ($LASTEXITCODE -ne 0) { throw 'No se pudo consultar Git.' }
     if ($changes) { throw 'Hay cambios locales sin guardar. No se sobrescribieron archivos. Revisa Git en Android Studio.' }
 
     Write-Host '[2/5] Descargando cambios...'
-    Invoke-Checked 'git' @('pull','--ff-only','origin','main')
-    Invoke-Checked 'git' @('log','-1','--oneline')
+    Invoke-Checked $gitExe @('pull','--ff-only','origin','main')
+    Invoke-Checked $gitExe @('log','-1','--oneline')
 
     if (!$env:JAVA_HOME -or !(Test-Path (Join-Path $env:JAVA_HOME 'bin\java.exe'))) {
         $jbr = Join-Path $env:ProgramFiles 'Android\Android Studio\jbr'
