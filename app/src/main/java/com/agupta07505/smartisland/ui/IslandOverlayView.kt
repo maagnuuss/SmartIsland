@@ -467,6 +467,7 @@ fun IslandOverlayView(
                     fade = collapsedContentFade,
                     activeMode = activeMode,
                     settings = settings,
+                    cameraArea = cutoutArea,
                     ui = ui,
                     animSpeed = settings.animationSpeed(isLandscape),
                     idleSuppressed = idleWidgetsSuppressed || tickPillHold,
