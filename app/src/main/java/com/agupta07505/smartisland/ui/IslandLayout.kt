@@ -446,8 +446,8 @@ internal fun rememberIslandLayout(
         label = "islandSingleShadow"
     )
 
-    // A collapse that lands on a visible pill uses one shared motion in both orientations (width bounces a little,
-    // height / radius / vertical progress settle without overshoot).
+    // The width, height, radius and motion offsets share one critically damped close.
+    // A bouncing width beside a settled height produced a visible final-frame hiccup.
     val collapseOnPill = !isHiding || hidingAlphaState.value > 0.01f
     // The expand spring as it really runs (speed-scaled), which the expand fades are read off.
     val expandStiffness = animSpeed.stiffness(islandSpringStiffness(isLandscape))
@@ -515,7 +515,7 @@ internal fun rememberIslandLayout(
     }
     // Landscape only: lowers the collapsed cutouts inside a window that starts at the screen top.
     val collapsedTopShift = collapsedTopShiftDp(isLandscape, settings.enableNotchMode, settings.yOffset).dp
-    val topShiftState = transition.animateDp(transitionSpec = { if (initialState == targetState) settleOrSnap else sizeSpec }, label = "islandTopShift") {
+    val topShiftState = transition.animateDp(transitionSpec = { if (initialState == targetState) settleOrSnap else if (!targetState && collapseOnPill) collapseSettleSpec else sizeSpec }, label = "islandTopShift") {
         if (it) 0.dp else collapsedTopShift
     }
     val radiusState = transition.animateDp(transitionSpec = { if (initialState == targetState) settleOrSnap else if (!targetState && collapseOnPill) collapseSettleSpec else sizeSpec }, label = "islandRadius") {
@@ -533,8 +533,8 @@ internal fun rememberIslandLayout(
                     com.agupta07505.smartisland.model.ExpandMotion.pillOutMs(expandStiffness, expandDamping),
                     easing = FastOutSlowInEasing
                 )
-                // The pill's own content waits until the width is almost home, so the width dip does not
-                // squeeze it. Landscape's idle-circle close (the pill leaves at once) and a hidden landing keep their own timing.
+                // The pill content comes in during the final part of the monotonic collapse;
+                // do not leave it invisible until every spring has already settled.
                 collapseOnPill && !idlePressClose -> tween(
                     durationMillis = com.agupta07505.smartisland.model.CollapseMotion.pillContentInMs(alphaMs),
                     // From how far the island is open right now, not always from full size.
@@ -591,14 +591,14 @@ internal fun rememberIslandLayout(
     }
 
     val contentScaleState = transition.animateFloat(
-        transitionSpec = { sizeSpecFloat },
+        transitionSpec = { if (!targetState && collapseOnPill) collapseSettleSpecFloat else sizeSpecFloat },
         label = "contentScale"
     ) {
         if (it) 1f else 0.95f
     }
 
     val contentSlideYState = transition.animateDp(
-        transitionSpec = { sizeSpec },
+        transitionSpec = { if (!targetState && collapseOnPill) collapseSettleSpec else sizeSpec },
         label = "contentSlideY"
     ) {
         if (it) 0.dp else (-6).dp
