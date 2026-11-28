@@ -1002,8 +1002,8 @@ internal fun TimerCountdown(notification: IslandNotification?, color: Color) {
     Text(
         text = text,
         color = color,
-        fontSize = 15.sp,
-        fontWeight = FontWeight.Medium,
+        fontSize = 17.sp,
+        fontWeight = FontWeight.SemiBold,
         style = androidx.compose.material3.LocalTextStyle.current.copy(fontFeatureSettings = "tnum"),
         maxLines = 1
     )
@@ -1213,5 +1213,5 @@ fun BluetoothCollapsedRight(
 }
 
 private val COLLAPSED_TRANSLATION_MAX_DP = 32.dp
-private const val LEFT_SLOT_PADDING_START_DP = 8
-private const val RIGHT_SLOT_PADDING_END_DP = 12
+private const val LEFT_SLOT_PADDING_START_DP = 12
+private const val RIGHT_SLOT_PADDING_END_DP = 14
