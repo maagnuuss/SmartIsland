@@ -998,6 +998,15 @@ class IslandViewModel(
             }
         }
         viewModelScope.launch {
+            runSuspendCatchingLogged(TAG, "Auto-open clock timer collector failed") {
+                // The expanded-state observer can run before a notification marks its
+                // opening as automatic. Arm the timeout when the marker arrives.
+                autoExpanded.distinctUntilChanged().collect { automatic ->
+                    if (automatic && expanded.value && !isInputActive.value) startAutoCollapseTimer()
+                }
+            }
+        }
+        viewModelScope.launch {
             runSuspendCatchingLogged(TAG, "Timer-reset collector failed") {
                 notificationRepo.resetTimerEvent.collect {
                     resetAutoCollapseTimer()
