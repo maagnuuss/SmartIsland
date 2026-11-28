@@ -255,6 +255,7 @@ class SmartIslandSettingsRepository(private val context: Context) {
         /** Set once the landscape shape was moved to the top-middle pill. */
         val LandscapePillMigrated = booleanPreferencesKey("landscape_pill_migrated_l2")
         val HyperProfileV1 = booleanPreferencesKey("nova_hyper_profile_v1")
+        val HyperProfileV2 = booleanPreferencesKey("nova_hyper_profile_v2")
     }
 
     private suspend fun migrateLandscapeShapeOnce() {
@@ -271,13 +272,13 @@ class SmartIslandSettingsRepository(private val context: Context) {
     suspend fun applyHyperProfile(onlyOnce: Boolean = false) {
         if (onlyOnce) {
             val existing = runCatching { context.smartIslandDataStore.data.first() }.getOrNull() ?: return
-            if (existing[Keys.HyperProfileV1] == true) return
+            if (existing[Keys.HyperProfileV2] == true) return
         }
         val d = SmartIslandSettings.Default
         val detected = com.agupta07505.smartisland.util.CameraCutoutDetector.detect(context)
         val area = detected.rawArea?.takeIf { it.widthDp > 0f && it.heightDp > 0f }
         editSafely { prefs ->
-            if (onlyOnce && prefs[Keys.HyperProfileV1] == true) return@editSafely
+            if (onlyOnce && prefs[Keys.HyperProfileV2] == true) return@editSafely
             prefs[Keys.EnableAppShortcuts] = d.enableAppShortcuts
             prefs[Keys.HideFromNotificationShade] = d.hideFromNotificationShade
             prefs[Keys.AutoExpandOnNotification] = d.autoExpandOnNotification
@@ -293,6 +294,7 @@ class SmartIslandSettingsRepository(private val context: Context) {
             prefs[Keys.FingerprintAnimationEnabled] = d.fingerprintAnimationEnabled
             prefs[Keys.IslandFont] = d.islandFont
             prefs[Keys.ContentPillSameAsIdle] = d.contentPillSameAsIdle
+            prefs[Keys.ContentPillWidthPercent] = d.contentPillWidthPercent
             prefs[Keys.NotificationsEnabled] = d.notificationsEnabled
             prefs[Keys.DisabledEvents] = d.disabledEvents
             prefs[Keys.DisabledEventsLandscape] = d.disabledEventsLandscape
@@ -321,6 +323,7 @@ class SmartIslandSettingsRepository(private val context: Context) {
             prefs[Keys.YOffset] = (cy - d.height / 2f).coerceIn(SmartIslandSettings.MIN_Y_OFFSET, SmartIslandSettings.MAX_Y_OFFSET)
             prefs[Keys.AutoHidePill] = false
             prefs[Keys.HyperProfileV1] = true
+            prefs[Keys.HyperProfileV2] = true
         }
     }
 
