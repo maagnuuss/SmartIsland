@@ -198,8 +198,10 @@ internal fun CollapsedContentLayer(
                 this.layout(w, h) { placeable.place(0, 0) }
             }
             .graphicsLayer {
-                val slide = ui.pillContentDragX + ui.pillEnter.value
-                translationX = slide
+                // Clock digits never pass through the physical camera cutout, even
+                // during a new-card arrival or collapse animation.
+                val stableClock = shownMode == IslandMode.Stopwatch || shownMode == IslandMode.Timer
+                translationX = if (stableClock) 0f else ui.pillContentDragX + ui.pillEnter.value
                 // The card that just arrived eases in (a short slide and a light fade-up) instead of popping in at full strength
                 // off to one side. The old content leaving is the swap itself; it is never faded.
                 val enterShare = if (maxSlidePx > 0f) {
