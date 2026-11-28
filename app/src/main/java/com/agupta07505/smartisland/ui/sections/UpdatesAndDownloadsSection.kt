@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.ui.sections
 
+import com.agupta07505.smartisland.util.uiText
+
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -196,7 +198,7 @@ fun UpdatesAndDownloadsSection(
                 val intent = Intent(Intent.ACTION_VIEW, Uri.parse(apkUrl))
                 runCatchingLogged("UpdatesAndDownloads", "Failed to open APK URL") {
                     context.startActivity(intent)
-                } ?: Toast.makeText(context, "No se puede abrir el enlace de descarga", Toast.LENGTH_SHORT).show()
+                } ?: Toast.makeText(context, uiText(R.string.ui_extra_d_5, "Cannot open download link"), Toast.LENGTH_SHORT).show()
             }
         )
 
@@ -289,7 +291,7 @@ private fun AppUpdateCheckerCard(
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f))
                 ) {
                     Text(
-                        text = "Instalada",
+                        text = uiText(R.string.ui_extra_d_6, "Installed"),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Bold,
@@ -307,14 +309,14 @@ private fun AppUpdateCheckerCard(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Estado de actualización",
+                        text = uiText(R.string.ui_extra_d_7, "Update Status"),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     when (updateStatus) {
                         is UpdateCheckStatus.Idle -> {
                             Text(
-                                text = "Listo para comprobar",
+                                text = uiText(R.string.ui_extra_d_8, "Ready to check"),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -359,7 +361,7 @@ private fun AppUpdateCheckerCard(
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Text(
-                                    text = "Actualización disponible: ${updateStatus.release.tagName}",
+                                    text = uiText(R.string.ui_extra_d_9, "Update Available: ${updateStatus.release.tagName}", updateStatus.release.tagName),
                                     style = MaterialTheme.typography.bodyMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.primary
@@ -378,7 +380,7 @@ private fun AppUpdateCheckerCard(
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Text(
-                                    text = "Modo sin conexión (consultas de red desactivadas)",
+                                    text = uiText(R.string.ui_extra_d_10, "Offline Mode (Network Checks Disabled)"),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -425,7 +427,7 @@ private fun AppUpdateCheckerCard(
                         }
                         Icon(
                             imageVector = Icons.Rounded.Refresh,
-                            contentDescription = "Comprobar",
+                            contentDescription = uiText(R.string.ui_extra_d_11, "Check"),
                             modifier = iconModifier
                         )
                         Text(
@@ -453,14 +455,14 @@ private fun AppUpdateCheckerCard(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Nueva versión ${updateStatus.release.tagName}",
+                                text = uiText(R.string.ui_extra_d_12, "New Version ${updateStatus.release.tagName}", updateStatus.release.tagName),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary
                             )
                             if (updateStatus.release.publishedAt.isNotBlank()) {
                                 Text(
-                                    text = "Publicada el ${updateStatus.release.publishedAt.take(10)}",
+                                    text = uiText(R.string.ui_extra_d_13, "Released ${updateStatus.release.publishedAt.take(10)}", updateStatus.release.publishedAt.take(10)),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -509,7 +511,7 @@ private fun AppUpdateCheckerCard(
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.Article,
-                            contentDescription = "Historial de cambios",
+                            contentDescription = uiText(R.string.ui_extra_d_14, "Changelogs"),
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(18.dp)
                         )
@@ -531,7 +533,7 @@ private fun AppUpdateCheckerCard(
 
                 Icon(
                     imageVector = if (isChangelogsExpanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                    contentDescription = if (isChangelogsExpanded) "Contraer" else "Expandir",
+                    contentDescription = if (isChangelogsExpanded) uiText(R.string.ui_extra_d_16, "Collapse") else uiText(R.string.ui_extra_d_15, "Expand"),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
@@ -554,7 +556,7 @@ private fun AppUpdateCheckerCard(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text(
-                                text = "Toca Buscar actualizaciones para consultar las notas de versión y los cambios.",
+                                text = uiText(R.string.ui_extra_d_17, "Tap 'Check for updates' to fetch the latest release notes & changelogs."),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(12.dp)
@@ -653,7 +655,7 @@ private fun TopContributorsCard(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.People,
-                            contentDescription = "Colaboradores",
+                            contentDescription = uiText(R.string.ui_extra_d_18, "Contributors"),
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(20.dp)
                         )
@@ -666,7 +668,7 @@ private fun TopContributorsCard(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "${contributors.size.coerceAtLeast(1)} desarrolladores activos",
+                            text = uiText(R.string.ui_extra_d_19, "${contributors.size.coerceAtLeast(1)} Active Developer(s)", contributors.size.coerceAtLeast(1)),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -678,7 +680,7 @@ private fun TopContributorsCard(
                     shape = RoundedCornerShape(10.dp),
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 6.dp)
                 ) {
-                    Text("Colaborar", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                    Text(uiText(R.string.ui_extra_d_20, "Contribute"), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                 }
             }
 
@@ -795,7 +797,7 @@ private fun RecentCommitsCard(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Commit,
-                        contentDescription = "Cambios",
+                        contentDescription = uiText(R.string.ui_extra_d_21, "Commits"),
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(20.dp)
                     )
@@ -808,7 +810,7 @@ private fun RecentCommitsCard(
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = "Actividad reciente en la rama principal",
+                        text = uiText(R.string.ui_extra_d_22, "Latest activity on main branch"),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -854,7 +856,7 @@ private fun CommitRow(
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = "por ${commit.authorName}",
+                    text = uiText(R.string.ui_extra_d_23, "by ${commit.authorName}", commit.authorName),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

@@ -81,127 +81,127 @@ private fun gestureGroups(settings: SmartIslandSettings): List<GestureGroup> {
     val longPress = SwipeAction.fromId(settings.longPressAction, SwipeAction.TogglePill)
     val longPressTitle = getSwipeActionTitle(longPress)
     val longPressText = if (settings.enableAppShortcuts) {
-        "On a glyph: opens your quick-launch apps (see Quick-launch window below). In the middle band: $longPressTitle. " +
-            "If the middle band is clear of the camera hole, a long press anywhere on the pill opens the apps. In landscape the pill always opens them."
+        uiText(R.string.ui_extra_d_24, "On a glyph: opens your quick-launch apps (see Quick-launch window below). In the middle band: $longPressTitle. ", longPressTitle) +
+            uiText(R.string.ui_extra_d_25, "If the middle band is clear of the camera hole, a long press anywhere on the pill opens the apps. In landscape the pill always opens them.")
     } else {
-        "$longPressTitle, anywhere on the pill."
+        uiText(R.string.ui_extra_d_26, "$longPressTitle, anywhere on the pill.", longPressTitle)
     }
     return listOf(
         GestureGroup(
             title = uiText(R.string.ui_bilingual_a_133, "Collapsed island (the pill)"),
-            note = "Three touch areas: the glyph on the left, the glyph-free middle band over the camera spot, and the glyph or value on the right. Swipes follow your finger. Pull back before letting go to cancel.",
+            note = uiText(R.string.ui_extra_d_27, "Three touch areas: the glyph on the left, the glyph-free middle band over the camera spot, and the glyph or value on the right. Swipes follow your finger. Pull back before letting go to cancel."),
             lines = listOf(
-                GestureLine(Icons.Rounded.TouchApp, "Tap a glyph (left or right)", "Expands that event. On an auto-hidden pill it brings the pill back."),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_extra_d_28, "Tap a glyph (left or right)"), uiText(R.string.ui_extra_d_29, "Expands that event. On an auto-hidden pill it brings the pill back.")),
                 GestureLine(
-                    Icons.Rounded.TouchApp, "Tap the middle band",
-                    "Portrait, with cards on the island: puts every card away at once (the close with its first step skipped). " +
-                        "With only an idle widget or nothing on the pill: brings back cards the idle timeout put away, when there are any. " +
-                        "Landscape: the pill is not over the camera, so the whole pill expands."
+                    Icons.Rounded.TouchApp, uiText(R.string.ui_extra_d_30, "Tap the middle band"),
+                    uiText(R.string.ui_extra_d_31, "Portrait, with cards on the island: puts every card away at once (the close with its first step skipped). ") +
+                        uiText(R.string.ui_extra_d_32, "With only an idle widget or nothing on the pill: brings back cards the idle timeout put away, when there are any. ") +
+                        uiText(R.string.ui_extra_d_33, "Landscape: the pill is not over the camera, so the whole pill expands.")
                 ),
                 GestureLine(Icons.Rounded.Swipe, uiText(R.string.ui_bilingual_a_134, "Swipe left"), actionText(settings.pillSwipeLeftAction, SwipeAction.PreviousNotification, pill)),
                 GestureLine(Icons.Rounded.Swipe, uiText(R.string.ui_bilingual_a_135, "Swipe right"), actionText(settings.pillSwipeRightAction, SwipeAction.NextNotification, pill)),
                 GestureLine(Icons.Rounded.ArrowUpward, uiText(R.string.ui_bilingual_a_136, "Swipe up"), actionText(settings.pillSwipeUpAction, SwipeAction.DismissCurrent, pill)),
-                GestureLine(Icons.Rounded.ArrowDownward, uiText(R.string.ui_bilingual_a_137, "Swipe down"), "Expands the island (fixed, cannot be changed)."),
+                GestureLine(Icons.Rounded.ArrowDownward, uiText(R.string.ui_bilingual_a_137, "Swipe down"), uiText(R.string.ui_extra_d_34, "Expands the island (fixed, cannot be changed).")),
                 GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_bilingual_a_138, "Long press"), longPressText),
             )
         ),
         GestureGroup(
             title = uiText(R.string.ui_bilingual_a_139, "Camera hole"),
-            note = "Where the pill's middle band does not reach the real camera hole, the hole sits outside the pill and gets its own touch target (at least finger-sized). If the band covers the hole, the band rules above apply. Notch mode counts as covering: the pill is the notch.",
+            note = uiText(R.string.ui_extra_d_35, "Where the pill's middle band does not reach the real camera hole, the hole sits outside the pill and gets its own touch target (at least finger-sized). If the band covers the hole, the band rules above apply. Notch mode counts as covering: the pill is the notch."),
             lines = listOf(
-                GestureLine(Icons.Rounded.TouchApp, "Tap the camera hole", "Nothing. Only a long press is handled there, so a stray tap on the hole never expands or closes anything."),
-                GestureLine(Icons.Rounded.TouchApp, "Long press the camera hole", "$longPressTitle. It never opens the quick-launch apps; that is the pill's own long press."),
-                GestureLine(Icons.Rounded.TouchApp, "Tap or hold the middle band (hole covered)", "Same as the middle band above: tap puts the cards away, long press runs $longPressTitle, and the glyphs on either side open the apps."),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_extra_d_36, "Tap the camera hole"), uiText(R.string.ui_extra_d_37, "Nothing. Only a long press is handled there, so a stray tap on the hole never expands or closes anything.")),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_extra_d_38, "Long press the camera hole"), uiText(R.string.ui_extra_d_39, "$longPressTitle. It never opens the quick-launch apps; that is the pill's own long press.", longPressTitle)),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_extra_d_40, "Tap or hold the middle band (hole covered)"), uiText(R.string.ui_extra_d_41, "Same as the middle band above: tap puts the cards away, long press runs $longPressTitle, and the glyphs on either side open the apps.", longPressTitle)),
             )
         ),
         GestureGroup(
             title = uiText(R.string.ui_bilingual_a_140, "Second and third pill"),
-            note = "The smaller pills beside the main one that show other events. Expanded, the second pill sits on the camera spot.",
+            note = uiText(R.string.ui_extra_d_42, "The smaller pills beside the main one that show other events. Expanded, the second pill sits on the camera spot."),
             lines = listOf(
-                GestureLine(Icons.Rounded.TouchApp, "Tap the second pill", "Brings that event to the main pill and expands the island if it was collapsed."),
-                GestureLine(Icons.Rounded.TouchApp, "Tap the second pill, expanded, card has siblings", "It shows three lines and opens the list of that app's other cards. A second tap closes the list."),
-                GestureLine(Icons.Rounded.TouchApp, "Tap the third pill", "Switches to that event, and expands the island if it was collapsed."),
-                GestureLine(Icons.Rounded.TouchApp, "Landscape: the pill beside an open card", "Tap swaps to the other stored card. It takes the pill swipes and the long press just like the main pill."),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_extra_d_43, "Tap the second pill"), uiText(R.string.ui_extra_d_44, "Brings that event to the main pill and expands the island if it was collapsed.")),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_extra_d_45, "Tap the second pill, expanded, card has siblings"), uiText(R.string.ui_extra_d_46, "It shows three lines and opens the list of that app's other cards. A second tap closes the list.")),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_extra_d_47, "Tap the third pill"), uiText(R.string.ui_extra_d_48, "Switches to that event, and expands the island if it was collapsed.")),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_extra_d_49, "Landscape: the pill beside an open card"), uiText(R.string.ui_extra_d_50, "Tap swaps to the other stored card. It takes the pill swipes and the long press just like the main pill.")),
             )
         ),
         GestureGroup(
             title = uiText(R.string.ui_bilingual_a_141, "Idle circle"),
-            note = "The small circle that stays when there are no cards, mostly seen in landscape. Portrait has no separate circle: the middle band of the pill does its job.",
+            note = uiText(R.string.ui_extra_d_51, "The small circle that stays when there are no cards, mostly seen in landscape. Portrait has no separate circle: the middle band of the pill does its job."),
             lines = listOf(
-                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_bilingual_a_142, "Tap"), "Brings back cards that the idle timeout put away. Landscape, while a card is on the island, the circle stays as a small control: one tap puts every card away at once and the circle swells, then settles."),
-                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_bilingual_a_138, "Long press"), "$longPressTitle (hides or shows the pill by default). It never opens the quick-launch apps."),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_bilingual_a_142, "Tap"), uiText(R.string.ui_extra_d_52, "Brings back cards that the idle timeout put away. Landscape, while a card is on the island, the circle stays as a small control: one tap puts every card away at once and the circle swells, then settles.")),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_bilingual_a_138, "Long press"), uiText(R.string.ui_extra_d_53, "$longPressTitle (hides or shows the pill by default). It never opens the quick-launch apps.", longPressTitle)),
             )
         ),
         GestureGroup(
             title = uiText(R.string.ui_bilingual_a_143, "Idle widgets (clock, weather and the rest)"),
-            note = "Shown on the pill when no card is.",
+            note = uiText(R.string.ui_extra_d_54, "Shown on the pill when no card is."),
             lines = listOf(
-                GestureLine(Icons.Rounded.TouchApp, "Tap the glyph or the value", "Grows the pill into the small widget island. Tap again to close it."),
-                GestureLine(Icons.Rounded.TouchApp, "Tap the middle band", "Brings back the stored cards, when there are any; otherwise nothing."),
-                GestureLine(Icons.Rounded.TouchApp, "Tap outside the widget island", "Closes it. Taps on the island itself stay on it."),
-                GestureLine(Icons.Rounded.Swipe, "Swipe the widget pill", "Works even when the pill swipe actions are switched off. The small round circle keeps its own behaviour."),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_extra_d_55, "Tap the glyph or the value"), uiText(R.string.ui_extra_d_56, "Grows the pill into the small widget island. Tap again to close it.")),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_extra_d_30, "Tap the middle band"), uiText(R.string.ui_extra_d_57, "Brings back the stored cards, when there are any; otherwise nothing.")),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_extra_d_58, "Tap outside the widget island"), uiText(R.string.ui_extra_d_59, "Closes it. Taps on the island itself stay on it.")),
+                GestureLine(Icons.Rounded.Swipe, uiText(R.string.ui_extra_d_60, "Swipe the widget pill"), uiText(R.string.ui_extra_d_61, "Works even when the pill swipe actions are switched off. The small round circle keeps its own behaviour.")),
             )
         ),
         GestureGroup(
             title = uiText(R.string.ui_bilingual_a_144, "Hidden pill"),
-            note = "After a long press hides it, or when Auto-hide has tucked it away. Its spot stays touchable.",
+            note = uiText(R.string.ui_extra_d_62, "After a long press hides it, or when Auto-hide has tucked it away. Its spot stays touchable."),
             lines = listOf(
-                GestureLine(Icons.Rounded.TouchApp, "Tap its spot", "Auto-hidden: brings the pill back. Idle with cards put away: brings them back. Cards on the island: expands."),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_extra_d_63, "Tap its spot"), uiText(R.string.ui_extra_d_64, "Auto-hidden: brings the pill back. Idle with cards put away: brings them back. Cards on the island: expands.")),
             )
         ),
         GestureGroup(
             title = uiText(R.string.ui_bilingual_a_145, "Expanded card"),
-            note = "Touch anywhere on the open card.",
+            note = uiText(R.string.ui_extra_d_65, "Touch anywhere on the open card."),
             lines = listOf(
-                GestureLine(Icons.Rounded.TouchApp, "Tap the card", "Opens the app the card came from."),
-                GestureLine(Icons.Rounded.TouchApp, "Tap the middle of the top edge", "Portrait: that is the camera spot. It closes the island with the second pill's merge, then puts the cards away. A long press there runs $longPressTitle. The glyphs on either side keep switching cards."),
-                GestureLine(Icons.Rounded.TouchApp, "Tap outside the card", "Closes things in order: an open picture first, then an open sibling list, then the island collapses back into the pill."),
-                GestureLine(Icons.Rounded.ArrowUpward, uiText(R.string.ui_bilingual_a_136, "Swipe up"), actionText(settings.swipeUpAction, SwipeAction.DismissCurrent, card) + ". Inside a card with several steps it goes back one step first."),
-                GestureLine(Icons.Rounded.DeleteSweep, uiText(R.string.ui_bilingual_a_146, "Hold, then swipe up"), actionText(settings.swipeHoldUpAction, SwipeAction.DismissAll, card) + ". Hold about 300 ms until you feel the pulse, then swipe."),
-                GestureLine(Icons.Rounded.ArrowDownward, uiText(R.string.ui_bilingual_a_137, "Swipe down"), "Opens expandable text, a picture or a sticker when the card has one; otherwise nothing (fixed)."),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_extra_d_66, "Tap the card"), uiText(R.string.ui_extra_d_67, "Opens the app the card came from.")),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_extra_d_68, "Tap the middle of the top edge"), uiText(R.string.ui_extra_d_69, "Portrait: that is the camera spot. It closes the island with the second pill's merge, then puts the cards away. A long press there runs $longPressTitle. The glyphs on either side keep switching cards.", longPressTitle)),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_extra_d_70, "Tap outside the card"), uiText(R.string.ui_extra_d_71, "Closes things in order: an open picture first, then an open sibling list, then the island collapses back into the pill.")),
+                GestureLine(Icons.Rounded.ArrowUpward, uiText(R.string.ui_bilingual_a_136, "Swipe up"), actionText(settings.swipeUpAction, SwipeAction.DismissCurrent, card) + uiText(R.string.ui_extra_d_72, ". Inside a card with several steps it goes back one step first.")),
+                GestureLine(Icons.Rounded.DeleteSweep, uiText(R.string.ui_bilingual_a_146, "Hold, then swipe up"), actionText(settings.swipeHoldUpAction, SwipeAction.DismissAll, card) + uiText(R.string.ui_extra_d_73, ". Hold about 300 ms until you feel the pulse, then swipe.")),
+                GestureLine(Icons.Rounded.ArrowDownward, uiText(R.string.ui_bilingual_a_137, "Swipe down"), uiText(R.string.ui_extra_d_74, "Opens expandable text, a picture or a sticker when the card has one; otherwise nothing (fixed).")),
                 GestureLine(Icons.Rounded.Swipe, uiText(R.string.ui_bilingual_a_134, "Swipe left"), actionText(settings.swipeLeftAction, SwipeAction.None, card)),
                 GestureLine(Icons.Rounded.Swipe, uiText(R.string.ui_bilingual_a_135, "Swipe right"), actionText(settings.swipeRightAction, SwipeAction.None, card)),
-                GestureLine(Icons.Rounded.ArrowDownward, "Pull the handle", "The handle at the card's bottom edge opens the floating window with a longer, calmer pull (when Floating window is on)."),
+                GestureLine(Icons.Rounded.ArrowDownward, uiText(R.string.ui_extra_d_75, "Pull the handle"), uiText(R.string.ui_extra_d_76, "The handle at the card's bottom edge opens the floating window with a longer, calmer pull (when Floating window is on).")),
             )
         ),
         GestureGroup(
             title = uiText(R.string.ui_bilingual_a_147, "Card steps: long text, pictures, stickers"),
-            note = "Step by step: text, preview (last text and last picture), reader (all text and thumbnails), then the picture. Stickers have no steps. In these steps the normal swipe actions are off.",
+            note = uiText(R.string.ui_extra_d_77, "Step by step: text, preview (last text and last picture), reader (all text and thumbnails), then the picture. Stickers have no steps. In these steps the normal swipe actions are off."),
             lines = listOf(
-                GestureLine(Icons.Rounded.TouchApp, "Tap the arrow", "Opens the next step. The arrow beside a thumbnail opens that picture at full size."),
-                GestureLine(Icons.Rounded.ArrowDownward, uiText(R.string.ui_bilingual_a_137, "Swipe down"), "One step deeper. The island follows your finger and finishes the step when you pass the halfway point."),
-                GestureLine(Icons.Rounded.ArrowUpward, uiText(R.string.ui_bilingual_a_136, "Swipe up"), "One step back, and it never dismisses the card. The island stays in place."),
-                GestureLine(Icons.Rounded.Swipe, "Swipe left or right", "Nothing, and not mistaken for a tap either."),
-                GestureLine(Icons.Rounded.TouchApp, "Tap a picture in the picker", "Opens it. With two or more pictures the picker's own taps stay with it; the card's tap does not open the app there."),
-                GestureLine(Icons.Rounded.ArrowUpward, "Scroll the reader text", "A drag the text consumes is its own and fires nothing else. Stopping a flinging reader with a touch is never a tap."),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_extra_d_78, "Tap the arrow"), uiText(R.string.ui_extra_d_79, "Opens the next step. The arrow beside a thumbnail opens that picture at full size.")),
+                GestureLine(Icons.Rounded.ArrowDownward, uiText(R.string.ui_bilingual_a_137, "Swipe down"), uiText(R.string.ui_extra_d_80, "One step deeper. The island follows your finger and finishes the step when you pass the halfway point.")),
+                GestureLine(Icons.Rounded.ArrowUpward, uiText(R.string.ui_bilingual_a_136, "Swipe up"), uiText(R.string.ui_extra_d_81, "One step back, and it never dismisses the card. The island stays in place.")),
+                GestureLine(Icons.Rounded.Swipe, uiText(R.string.ui_extra_d_82, "Swipe left or right"), uiText(R.string.ui_extra_d_83, "Nothing, and not mistaken for a tap either.")),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_extra_d_84, "Tap a picture in the picker"), uiText(R.string.ui_extra_d_85, "Opens it. With two or more pictures the picker's own taps stay with it; the card's tap does not open the app there.")),
+                GestureLine(Icons.Rounded.ArrowUpward, uiText(R.string.ui_extra_d_86, "Scroll the reader text"), uiText(R.string.ui_extra_d_87, "A drag the text consumes is its own and fires nothing else. Stopping a flinging reader with a touch is never a tap.")),
             )
         ),
         GestureGroup(
             title = uiText(R.string.ui_bilingual_a_148, "Sibling list (cards from the same app)"),
-            note = "Opened by the second pill while the card has siblings.",
+            note = uiText(R.string.ui_extra_d_88, "Opened by the second pill while the card has siblings."),
             lines = listOf(
-                GestureLine(Icons.Rounded.TouchApp, "Tap a row", "Shows that card."),
-                GestureLine(Icons.Rounded.Swipe, "Drag on the rows", "Scrolls the list. A drag that starts on its header is an island swipe."),
-                GestureLine(Icons.Rounded.TouchApp, "Tap the second pill again, or outside", "Closes the list."),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_extra_d_89, "Tap a row"), uiText(R.string.ui_extra_d_90, "Shows that card.")),
+                GestureLine(Icons.Rounded.Swipe, uiText(R.string.ui_extra_d_91, "Drag on the rows"), uiText(R.string.ui_extra_d_92, "Scrolls the list. A drag that starts on its header is an island swipe.")),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_extra_d_93, "Tap the second pill again, or outside"), uiText(R.string.ui_extra_d_94, "Closes the list.")),
             )
         ),
         GestureGroup(
             title = uiText(R.string.ui_bilingual_a_149, "Quick-launch window"),
-            note = "Opened by the long press above (App Shortcuts must be on). With no cards on the island, any drag in it belongs to the window.",
+            note = uiText(R.string.ui_extra_d_95, "Opened by the long press above (App Shortcuts must be on). With no cards on the island, any drag in it belongs to the window."),
             lines = listOf(
-                GestureLine(Icons.Rounded.ArrowUpward, "Swipe up or down", "Switches between your apps and the Utilities page, and loops."),
-                GestureLine(Icons.Rounded.Swipe, "Swipe left or right", "Switches between Apps and Recents (when Recents is on)."),
-                GestureLine(Icons.Rounded.TouchApp, "Tap an app", "Opens it full screen."),
-                GestureLine(Icons.Rounded.TouchApp, "Long press an app", "App info, Floating window or Split screen. Keep dragging to move it or drop it on another app to make a folder."),
-                GestureLine(Icons.Rounded.TouchApp, "Tap outside", "Closes the window."),
+                GestureLine(Icons.Rounded.ArrowUpward, uiText(R.string.ui_extra_d_96, "Swipe up or down"), uiText(R.string.ui_extra_d_97, "Switches between your apps and the Utilities page, and loops.")),
+                GestureLine(Icons.Rounded.Swipe, uiText(R.string.ui_extra_d_82, "Swipe left or right"), uiText(R.string.ui_extra_d_98, "Switches between Apps and Recents (when Recents is on).")),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_extra_d_99, "Tap an app"), uiText(R.string.ui_extra_d_100, "Opens it full screen.")),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_extra_d_101, "Long press an app"), uiText(R.string.ui_extra_d_102, "App info, Floating window or Split screen. Keep dragging to move it or drop it on another app to make a folder.")),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_extra_d_103, "Tap outside"), uiText(R.string.ui_extra_d_104, "Closes the window.")),
             )
         ),
         GestureGroup(
             title = uiText(R.string.ui_bilingual_a_150, "Utilities page"),
             note = null,
             lines = listOf(
-                GestureLine(Icons.Rounded.TouchApp, "Tap a tile", "Runs it: flashlight, Wi-Fi, timer, stopwatch and the rest. The timer asks for a length first."),
-                GestureLine(Icons.Rounded.ArrowUpward, "Swipe on a scrolling widget's edge", "A widget that scrolls up and down keeps its own swipes, so use the thin strip on its left or right edge to go back to the apps page."),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_extra_d_105, "Tap a tile"), uiText(R.string.ui_extra_d_106, "Runs it: flashlight, Wi-Fi, timer, stopwatch and the rest. The timer asks for a length first.")),
+                GestureLine(Icons.Rounded.ArrowUpward, uiText(R.string.ui_extra_d_107, "Swipe on a scrolling widget's edge"), uiText(R.string.ui_extra_d_108, "A widget that scrolls up and down keeps its own swipes, so use the thin strip on its left or right edge to go back to the apps page.")),
             )
         ),
     )

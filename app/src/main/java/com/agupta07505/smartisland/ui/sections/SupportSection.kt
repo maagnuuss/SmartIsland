@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.ui.sections
 
+import com.agupta07505.smartisland.util.uiText
+
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
@@ -71,7 +73,7 @@ fun SupportSection() {
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/maagnuuss/SmartIsland"))
                         runCatchingLogged("SupportSection", "Failed to open Star on GitHub link") {
                             context.startActivity(intent)
-                        } ?: Toast.makeText(context, "No se puede abrir el enlace", Toast.LENGTH_SHORT).show()
+                        } ?: Toast.makeText(context, uiText(R.string.ui_extra_d_1, "Cannot open link"), Toast.LENGTH_SHORT).show()
                     }
                 )
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
@@ -84,7 +86,7 @@ fun SupportSection() {
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/maagnuuss/SmartIsland/issues/new?template=feature_request.md"))
                         runCatchingLogged("SupportSection", "Failed to open Feature Request link") {
                             context.startActivity(intent)
-                        } ?: Toast.makeText(context, "No se puede abrir el enlace", Toast.LENGTH_SHORT).show()
+                        } ?: Toast.makeText(context, uiText(R.string.ui_extra_d_2, "Cannot open link"), Toast.LENGTH_SHORT).show()
                     }
                 )
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
@@ -97,7 +99,7 @@ fun SupportSection() {
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/maagnuuss/SmartIsland/issues/new?template=bug_report.md"))
                         runCatchingLogged("SupportSection", "Failed to open Bug Report link") {
                             context.startActivity(intent)
-                        } ?: Toast.makeText(context, "No se puede abrir el enlace", Toast.LENGTH_SHORT).show()
+                        } ?: Toast.makeText(context, uiText(R.string.ui_extra_d_3, "Cannot open link"), Toast.LENGTH_SHORT).show()
                     }
                 )
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
@@ -110,7 +112,7 @@ fun SupportSection() {
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/maagnuuss/SmartIsland/blob/main/LICENSE"))
                         runCatchingLogged("SupportSection", "Failed to open License link") {
                             context.startActivity(intent)
-                        } ?: Toast.makeText(context, "No se puede abrir el enlace", Toast.LENGTH_SHORT).show()
+                        } ?: Toast.makeText(context, uiText(R.string.ui_extra_d_4, "Cannot open link"), Toast.LENGTH_SHORT).show()
                     }
                 )
             }
