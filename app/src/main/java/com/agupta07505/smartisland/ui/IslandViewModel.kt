@@ -1303,6 +1303,9 @@ class IslandViewModel(
     }
 
     private fun autoCollapseBlocked(): Boolean =
+        // User-opened HyperIsland cards stay until an outside tap, swipe, or grabber tap.
+        // Keep the timeout for cards that popped open automatically from a notification.
+        !autoExpanded.value ||
         isInputActive.value || autoCollapsePaused.value || siblingPickerOpen.value || autoCollapseHeld.value || appsLauncherOpen.value ||
             navigationOpenedByUser() ||
             cardDepthNow() != com.agupta07505.smartisland.model.CardDepth.First ||
