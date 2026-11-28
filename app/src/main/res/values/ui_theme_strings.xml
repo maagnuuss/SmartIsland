@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_theme_1">"Red"</string>
+    <string name="ui_theme_2">"Pink"</string>
+    <string name="ui_theme_3">"Purple"</string>
+    <string name="ui_theme_4">"Deep purple"</string>
+    <string name="ui_theme_5">"Indigo"</string>
+    <string name="ui_theme_6">"Blue"</string>
+    <string name="ui_theme_7">"Light blue"</string>
+    <string name="ui_theme_8">"Cyan"</string>
+    <string name="ui_theme_9">"Teal"</string>
+    <string name="ui_theme_10">"Green"</string>
+    <string name="ui_theme_11">"Light green"</string>
+    <string name="ui_theme_12">"Lime"</string>
+    <string name="ui_theme_13">"Amber"</string>
+    <string name="ui_theme_14">"Orange"</string>
+    <string name="ui_theme_15">"Deep orange"</string>
+    <string name="ui_theme_16">"Brown"</string>
+    <string name="ui_theme_17">"Blue grey"</string>
+    <string name="ui_theme_18">"Azure (default)"</string>
+    <string name="ui_theme_19">"Vibrant colors"</string>
+    <string name="ui_theme_20">"Translucent glass panels with a lit rim over a soft colour backdrop. Off gives the flat Material look."</string>
+    <string name="ui_theme_21">"Material You colours"</string>
+    <string name="ui_theme_22">"Take the colours from your wallpaper instead of the accent colour below."</string>
+    <string name="ui_theme_23">"Accent colour"</string>
+    <string name="ui_theme_24">"Not used while Material You is on."</string>
+    <string name="ui_theme_25">"Pick a Material colour. The whole app palette is built from it."</string>
+    <string name="ui_theme_26">"Custom hue"</string>
+    <string name="ui_theme_27">"%1$s, selected"</string>
+</resources>

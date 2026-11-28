@@ -15,6 +15,7 @@ import dagger.hilt.android.HiltAndroidApp
 class SmartIslandApp : Application() {
     override fun onCreate() {
         super.onCreate()
+        com.agupta07505.smartisland.util.UiTextResources.initialize(this)
         // A process the system restarted keeps recording from its first line, before settings load.
         com.agupta07505.smartisland.util.AppLogRecorder.restore(this)
         installCrashLogger()

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_theme_1">"Rojo"</string>
+    <string name="ui_theme_2">"Rosa"</string>
+    <string name="ui_theme_3">"Morado"</string>
+    <string name="ui_theme_4">"Morado intenso"</string>
+    <string name="ui_theme_5">"Índigo"</string>
+    <string name="ui_theme_6">"Azul"</string>
+    <string name="ui_theme_7">"Celeste"</string>
+    <string name="ui_theme_8">"Cian"</string>
+    <string name="ui_theme_9">"Verde azulado"</string>
+    <string name="ui_theme_10">"Verde"</string>
+    <string name="ui_theme_11">"Verde claro"</string>
+    <string name="ui_theme_12">"Lima"</string>
+    <string name="ui_theme_13">"Ámbar"</string>
+    <string name="ui_theme_14">"Naranja"</string>
+    <string name="ui_theme_15">"Naranja intenso"</string>
+    <string name="ui_theme_16">"Marrón"</string>
+    <string name="ui_theme_17">"Gris azulado"</string>
+    <string name="ui_theme_18">"Azul (predeterminado)"</string>
+    <string name="ui_theme_19">"Colores vibrantes"</string>
+    <string name="ui_theme_20">"Paneles de vidrio translúcido con bordes iluminados sobre un fondo de color suave. Al desactivarlo se usa el estilo Material plano."</string>
+    <string name="ui_theme_21">"Colores de Material You"</string>
+    <string name="ui_theme_22">"Usa los colores de tu fondo de pantalla en lugar del color de acento elegido abajo."</string>
+    <string name="ui_theme_23">"Color de acento"</string>
+    <string name="ui_theme_24">"No se utiliza mientras Material You está activo."</string>
+    <string name="ui_theme_25">"Elige un color Material para generar toda la paleta de la aplicación."</string>
+    <string name="ui_theme_26">"Tono personalizado"</string>
+    <string name="ui_theme_27">"%1$s, seleccionado"</string>
+</resources>
