@@ -124,7 +124,7 @@ fun IslandCollapsedContent(
                 .align(Alignment.CenterStart)
                 .padding(start = LEFT_SLOT_PADDING_START_DP.dp)
                 .graphicsLayer {
-                    translationX = translationXLeft
+                    translationX = if (clockMode) 0f else translationXLeft
                 },
             contentAlignment = Alignment.Center
         ) {
@@ -247,7 +247,7 @@ fun IslandCollapsedContent(
                 .then(if (clockMode) Modifier.width(rightSlotDp.dp) else Modifier)
                 .padding(end = if (clockMode) 6.dp else RIGHT_SLOT_PADDING_END_DP.dp)
                 .graphicsLayer {
-                    translationX = translationXRight
+                    translationX = if (clockMode) 0f else translationXRight
                 },
             verticalAlignment = Alignment.CenterVertically
         ) {
