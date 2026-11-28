@@ -17,6 +17,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -30,6 +31,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.HourglassBottom
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.material.icons.rounded.Pause
@@ -505,7 +507,7 @@ private fun TimerExpandedCurrent(
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onOpenNotification() }
-            .padding(start = 18.dp, top = 14.dp, end = 18.dp, bottom = bottomPadding),
+            .padding(start = 16.dp, top = 18.dp, end = 16.dp, bottom = bottomPadding + 6.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -517,7 +519,7 @@ private fun TimerExpandedCurrent(
                 modifier = Modifier
                     .size(44.dp)
                     .clip(CircleShape)
-                    .background(timerColor.copy(alpha = 0.2f)),
+                    .background(Color.Transparent),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
@@ -565,7 +567,7 @@ private fun TimerExpandedCurrent(
                         "Time's up" -> uiText(R.string.ui_system_f_12, "Time's up")
                         else -> timerSubtitle
                     },
-                    color = if (finished && !isPaused) LocalIslandPalette.current.danger else timerColor,
+                    color = if (finished && !isPaused) LocalIslandPalette.current.danger else LocalIslandPalette.current.textTertiary,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -585,7 +587,8 @@ private fun TimerExpandedCurrent(
                     modifier = Modifier
                         .size(40.dp)
                         .clip(CircleShape)
-                        .background(timerColor)
+                        .background(Color(0xFF2D2E38))
+                        .border(2.dp, timerColor, CircleShape)
                         .bounceClick {
                             if (notification.fireAction(context, toggleAction)) {
                                 val newPaused = !isPaused
@@ -598,7 +601,7 @@ private fun TimerExpandedCurrent(
                     Icon(
                         imageVector = if (isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause,
                         contentDescription = toggleAction.title,
-                        tint = Color.Black,
+                        tint = timerColor,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -663,12 +666,12 @@ private fun TimerExpandedCurrent(
                             classifyAction(stopAction.title) == ActionRole.Reset &&
                             com.agupta07505.smartisland.util.TimerStopwatchParser.usesShadeFixes(notification.packageName)
                         ) {
-                            Icons.Rounded.Refresh
+                            Icons.Rounded.Close
                         } else {
-                            Icons.Rounded.Stop
+                            Icons.Rounded.Close
                         },
                         contentDescription = stopAction.title,
-                        tint = LocalIslandPalette.current.danger,
+                        tint = LocalIslandPalette.current.text,
                         modifier = Modifier.size(18.dp)
                     )
                 }
