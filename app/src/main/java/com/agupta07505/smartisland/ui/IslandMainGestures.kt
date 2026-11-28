@@ -396,7 +396,7 @@ internal fun Modifier.islandMainGestures(
                                             // hook. The middle band shows the stored cards (next branch).
                                             ui.onWidgetValueTap?.invoke()
                                         } else if (cb.currentNotifications.isEmpty() && cb.currentHasIdleStoredCards) {
-                                            cb.currentOnRevealIdleCards()
+                                            // Hidden card returns on a sideways swipe only.
                                         } else if (portraitCenterTapIsIdleControl(isLandscape, settings.enableNotchMode, cb.currentNotifications.isNotEmpty()) &&
                                             pillCenterTapHit(
                                                 xPx = down.position.x, yPx = down.position.y, shellWidthPx = size.width.toFloat(),
@@ -513,7 +513,7 @@ internal fun Modifier.islandMainGestures(
                                 !pillGestureTriggered && cb.currentSettings.enablePillSwipeActions &&
                                     SwipeAction.fromId(cb.currentSettings.pillSwipeDownAction, SwipeAction.None) != SwipeAction.None
                             } && sensitivity.isVertical(dragAccumulatorX, dragAccumulatorY)
-                            ui.swipeDownPull = if (pullAllowed && stepMode != 1 && stepMode != -1) {
+                            ui.swipeDownPull = if (wasExpandedAtStart && pullAllowed && stepMode != 1 && stepMode != -1) {
                                 SwipeDownPull.progress(
                                     dragAccumulatorY, tapSlop,
                                     (if (wasExpandedAtStart) sensitivity.scaled(SWIPE_THRESHOLD_DP) else sensitivity.scaled(PILL_SWIPE_THRESHOLD_DP)) *
@@ -557,7 +557,8 @@ internal fun Modifier.islandMainGestures(
                                 ui.cardDragX = if (cardFollows && sensitivity.isHorizontal(dragAccumulatorX, dragAccumulatorY)) {
                                     val sideAction = expandedSideAction(cb.currentSettings, dragAccumulatorX)
                                     when {
-                                        sideAction == SwipeAction.None || swipeIsNoOp(sideAction, cb.currentNotifications, cb.currentSelectedIndex) -> 0f
+                                        sideAction == SwipeAction.None || sideAction == SwipeAction.Collapse ||
+                                            swipeIsNoOp(sideAction, cb.currentNotifications, cb.currentSelectedIndex) -> 0f
                                         // A swipe that will bring another card leans fully; one that leaves the card
                                         // only gives a little (rubber band).
                                         swipeChangesCard(sideAction) &&
@@ -586,9 +587,7 @@ internal fun Modifier.islandMainGestures(
                                 }
                             } else {
                                 ui.pillDragOffsetX = 0f // HyperIsland: content and camera cutout stay locked while swiping
-                                ui.dragOffset = softFollow(
-                                    dragAccumulatorY, 0.35f, SwipeFeel.PILL_LEAN_Y_MAX_DP * displayMetrics.density
-                                )
+                                ui.dragOffset = 0f // No finger-follow: the shade handles vertical swipes.
 
                                 val pillHorizontal = sensitivity.isHorizontal(dragAccumulatorX, dragAccumulatorY)
                                 ui.pillContentDragX = 0f // Never drag numbers/icons through the physical camera hole
