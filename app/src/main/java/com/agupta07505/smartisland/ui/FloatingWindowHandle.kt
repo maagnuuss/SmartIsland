@@ -49,6 +49,7 @@ private const val HANDLE_SLOP_DP = 4f
 internal fun BoxScope.FloatingWindowHandle(
     enabled: Boolean,
     visible: Boolean,
+    allowFloatingWindow: Boolean = true,
     fade: () -> Float,
     cb: IslandCallbacks,
     ui: IslandInteractionState
@@ -62,7 +63,7 @@ internal fun BoxScope.FloatingWindowHandle(
             .align(Alignment.BottomCenter)
             .size(width = 88.dp, height = 20.dp)
             .then(
-                if (!enabled) Modifier else Modifier.pointerInput(density) {
+                if (!enabled) Modifier else Modifier.pointerInput(density, allowFloatingWindow) {
                     val firePx = HANDLE_FIRE_DP * density
                     val disarmPx = HANDLE_DISARM_DP * density
                     val slopPx = HANDLE_SLOP_DP * density
@@ -77,13 +78,16 @@ internal fun BoxScope.FloatingWindowHandle(
                         down.consume()
                         var armed = false
                         var fire = false
+                        var tapToClose = false
                         try {
                             while (true) {
                                 val event = awaitPointerEvent()
                                 val change = event.changes.firstOrNull { it.id == down.id } ?: break
                                 if (!change.pressed) {
                                     // An island that closed under the finger (any cause) opens nothing: the pull is cancelled.
-                                    fire = armed && cb.currentExpanded
+                                    fire = armed && cb.currentExpanded && allowFloatingWindow
+                                    tapToClose = !armed && kotlin.math.abs(change.position.y - down.position.y) < slopPx &&
+                                        kotlin.math.abs(change.position.x - down.position.x) < slopPx
                                     break
                                 }
                                 val dy = change.position.y - down.position.y
@@ -110,6 +114,7 @@ internal fun BoxScope.FloatingWindowHandle(
                             }
                         }
                         if (fire) cb.currentOnOpenFloatingWindow()
+                        else if (tapToClose && cb.currentExpanded) cb.currentOnToggle()
                     }
                 }
             ),
@@ -128,9 +133,9 @@ internal fun BoxScope.FloatingWindowHandle(
                     scaleY = 1f / sy
                     translationY = -PILL_BOTTOM_INSET_DP * density * (sy - 1f)
                 }
-                .size(width = 60.dp, height = 4.dp)
+                .size(width = 54.dp, height = 4.dp)
                 .clip(RoundedCornerShape(2.dp))
-                .background(Color.White.copy(alpha = 0.45f))
+                .background(Color(0xFFAAAAAE).copy(alpha = 0.78f))
         )
     }
 }
