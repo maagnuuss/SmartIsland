@@ -573,6 +573,7 @@ fun IslandOverlayView(
             }
         )
         HiddenPillTouchTarget(settings, layout, cb, ui, cameraArea = cutoutArea, portraitCamera = !isLandscape && !settings.enableNotchMode)
+        if (!isLandscape && !settings.enableNotchMode) CameraCalibrationGuide(settings, layout, isFullWidth)
         PortraitPillCenterTarget(
             enabled = expanded && com.agupta07505.smartisland.model.portraitCenterTapIsIdleControl(
                 isLandscape = isLandscape,

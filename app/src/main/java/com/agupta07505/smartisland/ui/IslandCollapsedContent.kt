@@ -276,8 +276,10 @@ fun IslandCollapsedContent(
                     Text(
                         text = pctText,
                         color = textColor,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        style = androidx.compose.material3.LocalTextStyle.current.copy(fontFeatureSettings = "tnum"),
+                        maxLines = 1
                     )
                 }
                 IslandMode.LiveActivity -> {
@@ -361,6 +363,22 @@ private fun HotspotCollapsedRight(notification: IslandNotification?, settings: S
 internal fun BatteryCollapsedGlyph(notification: IslandNotification?, settings: SmartIslandSettings) {
     val pct = notification?.text?.replace("%", "")?.trim()?.toFloatOrNull() ?: 49f
     val visual = resolveBatteryVisual(notification?.category, notification?.title, pct)
+    if (notification?.category == "battery_plugged_in") {
+        // A flat, vector lightning mark: no emoji or perpetual animation.
+        androidx.compose.foundation.Canvas(Modifier.size(20.dp)) {
+            val bolt = androidx.compose.ui.graphics.Path().apply {
+                moveTo(size.width * 0.57f, 0f)
+                lineTo(size.width * 0.16f, size.height * 0.58f)
+                lineTo(size.width * 0.45f, size.height * 0.58f)
+                lineTo(size.width * 0.38f, size.height)
+                lineTo(size.width * 0.86f, size.height * 0.38f)
+                lineTo(size.width * 0.55f, size.height * 0.38f)
+                close()
+            }
+            drawPath(bolt, Color(settings.batteryColor))
+        }
+        return
+    }
     BatteryCutoutBadge(
         visual = visual,
         progress = (pct / 100f).coerceIn(0f, 1f),
@@ -844,70 +862,23 @@ internal fun TimerCollapsedGlyph(notification: IslandNotification?, settings: Sm
             notification?.title?.contains(it, ignoreCase = true) == true
         }
     }
-    val infiniteTransition = rememberInfiniteTransition(label = "timerPulse")
-    val pulseScale by infiniteTransition.animateFloat(
-        initialValue = 0.92f,
-        targetValue = 1.08f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 1000, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "timerPulseScale"
+    Icon(
+        imageVector = Icons.Rounded.Timer,
+        contentDescription = uiText(R.string.ui_cards_e_83, "Timer"),
+        tint = if (isPaused) timerColor.copy(alpha = 0.65f) else timerColor,
+        modifier = Modifier.size(19.dp)
     )
-
-    Box(
-        modifier = Modifier
-            .size(22.dp)
-            .clip(CircleShape)
-            .background(timerColor.copy(alpha = 0.2f)),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(
-            imageVector = Icons.Rounded.HourglassBottom,
-            contentDescription = uiText(R.string.ui_cards_e_83, "Timer"),
-            tint = timerColor,
-            modifier = Modifier
-                .size(13.dp)
-                .graphicsLayer {
-                    if (!isPaused) {
-                        scaleX = pulseScale
-                        scaleY = pulseScale
-                    }
-                }
-        )
-    }
 }
 
 @Composable
 internal fun StopwatchCollapsedGlyph(notification: IslandNotification?, settings: SmartIslandSettings = SmartIslandSettings.Default) {
     val stopwatchColor = Color(settings.stopwatchColor)
-    val infiniteTransition = rememberInfiniteTransition(label = "stopwatchRotate")
-    val rotation by infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = 360f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 4000, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart
-        ),
-        label = "stopwatchRot"
+    Icon(
+        imageVector = Icons.Rounded.Timer,
+        contentDescription = uiText(R.string.ui_cards_e_84, "Stopwatch"),
+        tint = stopwatchColor,
+        modifier = Modifier.size(19.dp)
     )
-
-    Box(
-        modifier = Modifier
-            .size(22.dp)
-            .clip(CircleShape)
-            .background(stopwatchColor.copy(alpha = 0.2f)),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(
-            imageVector = Icons.Rounded.AvTimer,
-            contentDescription = uiText(R.string.ui_cards_e_84, "Stopwatch"),
-            tint = stopwatchColor,
-            modifier = Modifier
-                .size(14.dp)
-                .graphicsLayer { rotationZ = rotation }
-        )
-    }
 }
 
 @Composable
@@ -1121,8 +1092,9 @@ internal fun StopwatchTimer(notification: IslandNotification?, color: Color) {
         Text(
             text = com.agupta07505.smartisland.util.TimerStopwatchParser.formatTime(seconds),
             color = if (notification?.recordingFrozenMs != null) color.copy(alpha = 0.6f) else color,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Bold
+            fontSize = 13.sp,
+            fontWeight = FontWeight.SemiBold,
+            style = androidx.compose.material3.LocalTextStyle.current.copy(fontFeatureSettings = "tnum")
         )
     }
 }

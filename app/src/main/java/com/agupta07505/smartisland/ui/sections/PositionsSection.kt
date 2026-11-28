@@ -90,6 +90,18 @@ fun PositionsSection(
     var localCornerRadius by remember(settings.cornerRadius) { mutableFloatStateOf(settings.cornerRadius) }
     var localShadowElevation by remember(settings.shadowElevation) { mutableFloatStateOf(settings.shadowElevation) }
 
+    var showCameraGuide by remember { androidx.compose.runtime.mutableStateOf(false) }
+    val detectedCamera = remember(context, configuration) { com.agupta07505.smartisland.util.CameraCutoutDetector.detect(context) }
+    val guideArea = if (settings.cameraCutoutManual) com.agupta07505.smartisland.model.CutoutArea(localCutoutX, localCutoutY, localCutoutWidth, localCutoutHeight)
+        else com.agupta07505.smartisland.util.CameraCutoutDetector.areaFor(settings, detectedCamera, false)
+            ?: com.agupta07505.smartisland.model.CutoutArea(settings.xOffset, settings.yOffset + (settings.height - 12f) / 2f, 12f, 12f)
+    androidx.compose.runtime.SideEffect {
+        com.agupta07505.smartisland.ui.CameraCalibration.area = if (showCameraGuide && !settings.enableNotchMode) guideArea else null
+    }
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        onDispose { com.agupta07505.smartisland.ui.CameraCalibration.area = null }
+    }
+
     val screenWidthDp = configuration.screenWidthDp.toFloat()
     val calculatedLeftX = (-(screenWidthDp / 2f - 40f)).coerceIn(
         SmartIslandSettings.MIN_X_OFFSET,
@@ -199,6 +211,12 @@ fun PositionsSection(
                 }
             }
         }
+
+        androidx.compose.material3.OutlinedButton(
+            onClick = { scope.launch { repository.applyHyperProfile() } },
+            modifier = Modifier.fillMaxWidth()
+        ) { Text(stringResource(R.string.hyper_profile_apply)) }
+        Text(stringResource(R.string.hyper_profile_note), style = MaterialTheme.typography.bodySmall)
 
         CollapsibleCard(
             title = uiText(R.string.ui_bilingual_b_66, "Quick presets"),
@@ -599,6 +617,29 @@ fun PositionsSection(
                             onCheckedChange = { checked -> scope.launch { repository.setCameraCutoutManual(checked) } }
                         )
                     }
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(stringResource(R.string.camera_guide_show), modifier = Modifier.weight(1f))
+                        Switch(checked = showCameraGuide, onCheckedChange = { showCameraGuide = it })
+                    }
+                    if (showCameraGuide) {
+                        Text(stringResource(R.string.camera_guide_note), style = MaterialTheme.typography.bodySmall)
+                        Text(stringResource(R.string.camera_guide_values, guideArea.centreXDp, guideArea.topDp + guideArea.heightDp / 2f, minOf(guideArea.widthDp, guideArea.heightDp).coerceIn(4f, 32f)), style = MaterialTheme.typography.labelMedium)
+                    }
+                    androidx.compose.material3.OutlinedButton(
+                        onClick = {
+                            val area = detectedCamera.rawArea ?: guideArea
+                            scope.launch {
+                                repository.setCameraCutoutArea(area.centreXDp, area.topDp, area.widthDp, area.heightDp)
+                                repository.setCameraCutoutManual(true)
+                                showCameraGuide = true
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) { Text(stringResource(R.string.camera_guide_from_detected)) }
                     if (settings.cameraCutoutManual) {
                         HorizontalDivider(
                             color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f),

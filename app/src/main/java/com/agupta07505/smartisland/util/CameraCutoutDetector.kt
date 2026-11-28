@@ -19,7 +19,9 @@ data class DetectedCutoutInfo(
     val yOffsetDp: Float,
     val widthDp: Float,
     val heightDp: Float,
-    val hasHardwareCutout: Boolean
+    val hasHardwareCutout: Boolean,
+    // Unclamped hardware bounds, separate from the padded pill geometry.
+    val rawArea: com.agupta07505.smartisland.model.CutoutArea? = null
 )
 
 object CameraCutoutDetector {
@@ -37,7 +39,7 @@ object CameraCutoutDetector {
         settings.cameraCutoutManual -> com.agupta07505.smartisland.model.CutoutArea(
             settings.cameraCutoutX, settings.cameraCutoutY, settings.cameraCutoutWidth, settings.cameraCutoutHeight
         )
-        detected.hasHardwareCutout -> com.agupta07505.smartisland.model.CutoutArea(
+        detected.hasHardwareCutout -> detected.rawArea ?: com.agupta07505.smartisland.model.CutoutArea(
             detected.xOffsetDp,
             detected.yOffsetDp,
             (detected.widthDp - PADDING_W_DP).coerceAtLeast(1f),
@@ -90,7 +92,11 @@ object CameraCutoutDetector {
             yOffsetDp = yOffsetDp,
             widthDp = widthDp,
             heightDp = heightDp,
-            hasHardwareCutout = true
+            hasHardwareCutout = true,
+            rawArea = com.agupta07505.smartisland.model.CutoutArea(
+                xOffsetPx / density, top.toFloat() / density,
+                (right - left).toFloat() / density, (bottom - top).toFloat() / density
+            )
         )
     }
 

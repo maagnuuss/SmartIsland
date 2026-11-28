@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hyper_profile_apply">Aplicar perfil estilo HyperOS</string>
+    <string name="hyper_profile_note">Restablece el tamaño compacto y las actividades predeterminadas de la isla. Conserva tus permisos y aplicaciones guardadas.</string>
+    <string name="camera_guide_show">Mostrar guía de alineación de cámara</string>
+    <string name="camera_guide_note">El anillo turquesa marca el círculo hacia el que se cierra la isla. Ajusta los controles hasta centrarlo sobre la cámara real. La guía desaparece al salir de esta pantalla.</string>
+    <string name="camera_guide_values">Centro X: %1$.1f dp · Y: %2$.1f dp · diámetro: %3$.1f dp</string>
+    <string name="camera_guide_from_detected">Partir de la cámara detectada</string>
+</resources>

@@ -690,7 +690,7 @@ internal fun rememberIslandLayout(
         hidingAlphaState = hidingAlphaState,
         cameraMorph = cameraMorph,
         cameraDiameterDp = cameraDiameterDp,
-        cameraCentreXDp = cameraArea?.centreXDp ?: settings.xOffset,
+        cameraCentreXDp = (cameraArea?.centreXDp ?: settings.xOffset) - (if (isFullWidth) 0f else groupCenter.value - screenCenter.value),
         cameraCentreYDp = cameraArea?.let { it.topDp + it.heightDp / 2f - settings.yOffset } ?: settings.height / 2f
     )
 }

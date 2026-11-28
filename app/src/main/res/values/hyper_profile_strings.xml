@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hyper_profile_apply">Apply HyperOS-inspired defaults</string>
+    <string name="hyper_profile_note">Restores the island\'s compact geometry and activity defaults. Your permissions and saved apps stay intact.</string>
+    <string name="camera_guide_show">Show camera alignment guide</string>
+    <string name="camera_guide_note">The turquoise ring marks the circle the island shrinks into. Adjust the camera controls until the ring is centred on the real hole. The guide disappears when you leave this screen.</string>
+    <string name="camera_guide_values">Centre X: %1$.1f dp · Y: %2$.1f dp · diameter: %3$.1f dp</string>
+    <string name="camera_guide_from_detected">Start from detected camera</string>
+</resources>

@@ -254,6 +254,7 @@ class SmartIslandSettingsRepository(private val context: Context) {
         val HideOnLockScreenPackages = stringSetPreferencesKey("hide_on_lock_screen_packages")
         /** Set once the landscape shape was moved to the top-middle pill. */
         val LandscapePillMigrated = booleanPreferencesKey("landscape_pill_migrated_l2")
+        val HyperProfileV1 = booleanPreferencesKey("nova_hyper_profile_v1")
     }
 
     private suspend fun migrateLandscapeShapeOnce() {
@@ -266,8 +267,61 @@ class SmartIslandSettingsRepository(private val context: Context) {
         }
     }
 
+    /** Profile upgrade touches appearance and event switches only, never permissions, enablement or saved apps. */
+    suspend fun applyHyperProfile(onlyOnce: Boolean = false) {
+        if (onlyOnce && context.smartIslandDataStore.data.first()[Keys.HyperProfileV1] == true) return
+        val d = SmartIslandSettings.Default
+        val detected = com.agupta07505.smartisland.util.CameraCutoutDetector.detect(context)
+        val area = detected.rawArea?.takeIf { it.widthDp > 0f && it.heightDp > 0f }
+        editSafely { prefs ->
+            if (onlyOnce && prefs[Keys.HyperProfileV1] == true) return@editSafely
+            prefs[Keys.EnableAppShortcuts] = d.enableAppShortcuts
+            prefs[Keys.HideFromNotificationShade] = d.hideFromNotificationShade
+            prefs[Keys.AutoExpandOnNotification] = d.autoExpandOnNotification
+            prefs[Keys.AutoExpandOnLockScreen] = d.autoExpandOnLockScreen
+            prefs[Keys.EnableShadow] = d.enableShadow
+            prefs[Keys.ExpandedBlurEnabled] = d.expandedBlurEnabled
+            prefs[Keys.EnableMusicArtworkBackground] = d.enableMusicArtworkBackground
+            prefs[Keys.EnableNotificationBackdrop] = d.enableNotificationBackdrop
+            prefs[Keys.AllowNetworkChecks] = d.allowNetworkChecks
+            prefs[Keys.DetectTransfersBySpeed] = d.detectTransfersBySpeed
+            prefs[Keys.DeveloperModeEnabled] = d.developerModeEnabled
+            prefs[Keys.AppFaceIdEnabled] = d.appFaceIdEnabled
+            prefs[Keys.FingerprintAnimationEnabled] = d.fingerprintAnimationEnabled
+            prefs[Keys.IslandFont] = d.islandFont
+            prefs[Keys.ContentPillSameAsIdle] = d.contentPillSameAsIdle
+            prefs[Keys.NotificationsEnabled] = d.notificationsEnabled
+            prefs[Keys.DisabledEvents] = d.disabledEvents
+            prefs[Keys.DisabledEventsLandscape] = d.disabledEventsLandscape
+            prefs[Keys.NoAutoExpandEvents] = d.noAutoExpandEvents
+            prefs[Keys.BatteryColor] = d.batteryColor
+            prefs[Keys.TimerColor] = d.timerColor
+            prefs[Keys.StopwatchColor] = d.stopwatchColor
+            prefs[Keys.HideWhenIdle] = d.hideWhenIdle
+            prefs[Keys.IdleWidgetsEnabled] = d.idleWidgetsEnabled
+            prefs[Keys.IdleWidgetsEnabledLandscape] = d.idleWidgetsEnabledLandscape
+            prefs[Keys.PillColor] = d.pillColor
+            prefs[Keys.Opacity] = d.opacity
+            prefs[Keys.FontMixEnabled] = d.fontMixEnabled
+            prefs[Keys.EnableNotchMode] = d.enableNotchMode
+            prefs[Keys.ExpandedTheme] = d.expandedTheme
+            // Keep an already calibrated manual camera. Position the new default pill around its centre.
+            val manual = prefs[Keys.CameraCutoutManual] == true
+            val cx = if (manual) prefs[Keys.CameraCutoutX] ?: d.xOffset else area?.centreXDp ?: d.xOffset
+            val cy = if (manual) (prefs[Keys.CameraCutoutY] ?: d.yOffset) + (prefs[Keys.CameraCutoutHeight] ?: d.cameraCutoutHeight) / 2f
+                else area?.let { it.topDp + it.heightDp / 2f } ?: (d.yOffset + d.height / 2f)
+            prefs[Keys.Width] = d.width
+            prefs[Keys.Height] = d.height
+            prefs[Keys.CornerRadius] = d.cornerRadius
+            prefs[Keys.XOffset] = cx.coerceIn(SmartIslandSettings.MIN_X_OFFSET, SmartIslandSettings.MAX_X_OFFSET)
+            prefs[Keys.YOffset] = (cy - d.height / 2f).coerceIn(SmartIslandSettings.MIN_Y_OFFSET, SmartIslandSettings.MAX_Y_OFFSET)
+            prefs[Keys.AutoHidePill] = false
+            prefs[Keys.HyperProfileV1] = true
+        }
+    }
+
     val settings: Flow<SmartIslandSettings> = context.smartIslandDataStore.data
-        .onStart { migrateLandscapeShapeOnce() }
+        .onStart { migrateLandscapeShapeOnce(); applyHyperProfile(onlyOnce = true) }
         .catch { error ->
             if (error is IOException) {
                 Log.e(TAG, "Unable to read settings; using safe defaults", error)
@@ -865,7 +919,7 @@ class SmartIslandSettingsRepository(private val context: Context) {
             .toSet()
     }
     suspend fun setEventEnabled(eventId: String, enabled: Boolean) = editSafely {
-        val current = it[Keys.DisabledEvents] ?: emptySet()
+        val current = it[Keys.DisabledEvents] ?: SmartIslandSettings.Default.disabledEvents
         it[Keys.DisabledEvents] = if (enabled) current - eventId else current + eventId
     }
 
@@ -971,7 +1025,7 @@ class SmartIslandSettingsRepository(private val context: Context) {
     /** One system event's own auto-expand switch (off = the event only shows in the pill). */
     suspend fun setEventAutoExpand(eventId: String, enabled: Boolean) = editSafely {
         if (com.agupta07505.smartisland.model.IslandEvent.entries.none { e -> e.id == eventId }) return@editSafely
-        val current = it[Keys.NoAutoExpandEvents] ?: emptySet()
+        val current = it[Keys.NoAutoExpandEvents] ?: SmartIslandSettings.Default.noAutoExpandEvents
         it[Keys.NoAutoExpandEvents] = if (enabled) current - eventId else current + eventId
     }
 
@@ -1319,7 +1373,7 @@ class SmartIslandSettingsRepository(private val context: Context) {
         it[Keys.PillSwipeRightAction] = value
     }
     suspend fun setLandscapeEventEnabled(eventId: String, enabled: Boolean) = editSafely {
-        val current = it[Keys.DisabledEventsLandscape] ?: emptySet()
+        val current = it[Keys.DisabledEventsLandscape] ?: SmartIslandSettings.Default.disabledEventsLandscape
         it[Keys.DisabledEventsLandscape] = if (enabled) current - eventId else current + eventId
     }
     suspend fun setLandscapeCirclePosition(value: String) = editSafely {

@@ -18,14 +18,14 @@ import org.json.JSONObject
 
 data class SmartIslandSettings(
     val enabled: Boolean = false,
-    val width: Float = 112f,
-    val height: Float = 34f,
+    val width: Float = 108f,
+    val height: Float = 30f,
     val xOffset: Float = 0f,
-    val yOffset: Float = 12f,
-    val cornerRadius: Float = 22f,
+    val yOffset: Float = 8f,
+    val cornerRadius: Float = 15f,
     val opacity: Float = 1f,
     val pillColor: Long = 0xFF000000L,
-    val batteryColor: Long = 0xFF10B981L,
+    val batteryColor: Long = 0xFF66E59AL,
     val notificationDotColor: Long = 0xFF2563EBL,
     val musicVisualizerColor: Long = 0xFFFF6B9AL,
     val hotspotColor: Long = 0xFFF59E0BL,
@@ -36,9 +36,9 @@ data class SmartIslandSettings(
     val bluetoothColor: Long = 0xFF2563EBL,
     val flashlightColor: Long = 0xFFF59E0BL,
     val screenRecordingColor: Long = 0xFFEF4444L,
-    val timerColor: Long = 0xFFF59E0BL,
-    val stopwatchColor: Long = 0xFF06B6D4L,
-    val enableAppShortcuts: Boolean = true,
+    val timerColor: Long = 0xFFFFB45BL,
+    val stopwatchColor: Long = 0xFFFFB45BL,
+    val enableAppShortcuts: Boolean = false,
     /** Pinned quick-launch apps, in the order the island grid shows them. */
     val shortcutPackages: List<String> = emptyList(),
     val showRecentApps: Boolean = false,
@@ -57,21 +57,21 @@ data class SmartIslandSettings(
     val showLiveEventsInForeground: Boolean = false,
     val lockScreenPrivacy: String = "AppIconOnly",
     val showNotificationActions: Boolean = true,
-    val hideFromNotificationShade: Boolean = true,
+    val hideFromNotificationShade: Boolean = false,
     val liveActivitiesEnabled: Boolean = true,
     val navigationEnabled: Boolean = true,
     val disabledNotificationPackages: Set<String> = emptySet(),
     val disabledSoundPackages: Set<String> = emptySet(),
-    val disabledEvents: Set<String> = emptySet(),
+    val disabledEvents: Set<String> = setOf("call", "wifi", "wifi_disconnected", "vpn", "vpn_disconnected", "usb_connected", "usb_disconnected", "headphones_connected", "headphones_disconnected", "hotspot", "backup", "file_copy_move", "file_delete", "app_install", "face_unlock", "battery_plugged_out", "battery_low", "battery_saver"),
     val hideWhenIdle: Boolean = true,
     val autoHidePill: Boolean = false,
     val autoHideTimeoutSeconds: Int = 5,
     val showInLandscape: Boolean = true,
-    val autoExpandOnNotification: Boolean = true,
+    val autoExpandOnNotification: Boolean = false,
     /** False: nothing opens the island by itself while the phone is locked (cards still show in the pill). */
-    val autoExpandOnLockScreen: Boolean = true,
-    val enableShadow: Boolean = true,
-    val expandedBlurEnabled: Boolean = true,
+    val autoExpandOnLockScreen: Boolean = false,
+    val enableShadow: Boolean = false,
+    val expandedBlurEnabled: Boolean = false,
     val expandedBlurRadius: Float = 24f,
     /**
      * The media (music) card has its own blur and opacity; old saves and backups start from the shared values above.
@@ -83,12 +83,12 @@ data class SmartIslandSettings(
     val expandedGradientColor: Long = 0xFF2563EBL,
     val expandedGradientStrength: Float = 0.6f,
     val shadowElevation: Float = 14f,
-    val enableMusicArtworkBackground: Boolean = true,
-    val enableNotificationBackdrop: Boolean = true,
+    val enableMusicArtworkBackground: Boolean = false,
+    val enableNotificationBackdrop: Boolean = false,
     val deviceType: String = "AUTO",
-    val allowNetworkChecks: Boolean = true,
+    val allowNetworkChecks: Boolean = false,
     /** Show an estimated transfer card from device-wide network speed when no app notification exists. */
-    val detectTransfersBySpeed: Boolean = true,
+    val detectTransfersBySpeed: Boolean = false,
     val enableNotificationHistory: Boolean = false,
     val notificationHistoryRetentionHours: Int = 72,
     val showBluetoothBattery: Boolean = true,
@@ -99,7 +99,7 @@ data class SmartIslandSettings(
     val notificationCooldownExcludedPackages: Set<String> = emptySet(),
     /** Ids of system events (battery, Wi-Fi, VPN, Bluetooth, flashlight) whose pop-ups the anti-spam cooldown may hold back. */
     val notificationCooldownSystemEvents: Set<String> = emptySet(),
-    val developerModeEnabled: Boolean = true,
+    val developerModeEnabled: Boolean = false,
     val recordLogs: Boolean = false,
     /** What starts the Face ID unlock animation's tick: "face_only" (the system's face-unlock success) or "any" (any unlock). */
     val faceUnlockMode: String = "face_only",
@@ -109,11 +109,11 @@ data class SmartIslandSettings(
      * Whether the Face ID animation also plays when an app's lock prompt (the phone's app lock) scans the face. Read
      * from the system log, so it needs Shizuku.
      */
-    val appFaceIdEnabled: Boolean = true,
+    val appFaceIdEnabled: Boolean = false,
     /** How the app Face ID animation looks: "square_tick" (expanded), "square" (mix) or "cutout". Independent of [faceIdStyle]. */
     val appFaceIdStyle: String = "square_tick",
     /** Whether a fingerprint unlock plays the fingerprint scan animation (lock screen and app prompts). */
-    val fingerprintAnimationEnabled: Boolean = true,
+    val fingerprintAnimationEnabled: Boolean = false,
     /** App theme: "system" (follow the phone), "light" or "dark". */
     val themeMode: String = "system",
     /** App theme: the liquid glass look (translucent glass panels over a soft colour backdrop). Off gives the flat Material 3 look. */
@@ -125,7 +125,7 @@ data class SmartIslandSettings(
     /** Look of the expanded island: "dark", "light", or "system" (follows the phone's light / dark setting). */
     val expandedTheme: String = EXPANDED_THEME_DARK,
     /** Font of the island's text: one of [VALID_FONTS] ("serif" is the phone's serif font) or a custom font id (`custom:<file name>`). */
-    val islandFont: String = FONT_LORA,
+    val islandFont: String = FONT_INTER_DISPLAY,
     /** Mix fonts (see model/FontMix.kt): the island text uses up to three fonts, picked by the weight each piece of text asks for. */
     val fontMixEnabled: Boolean = false,
     /** Font for normal weight and lighter text; empty = the island font. A [VALID_FONTS] id or a custom font id. */
@@ -164,7 +164,7 @@ data class SmartIslandSettings(
      * the pill to [contentPillWidthPercent] of its idle width when a card arrives and shrinks it back when the card
      * is put away.
      */
-    val contentPillSameAsIdle: Boolean = false,
+    val contentPillSameAsIdle: Boolean = true,
     val contentPillWidthPercent: Float = DEFAULT_CONTENT_PILL_PERCENT,
     /**
      * Landscape: the pill with a card on it against the pill that only carries the idle widgets (the landscape
@@ -197,7 +197,7 @@ data class SmartIslandSettings(
     // Where the collapsed landscape pill WITH content sits (camera / left / right / middle).
     // `landscapeXOffset` is the horizontal fine tuning added on top of that position.
     val landscapePillPosition: String = LANDSCAPE_POSITION_MIDDLE,
-    val disabledEventsLandscape: Set<String> = emptySet(),
+    val disabledEventsLandscape: Set<String> = setOf("call", "wifi", "wifi_disconnected", "vpn", "vpn_disconnected", "usb_connected", "usb_disconnected", "headphones_connected", "headphones_disconnected", "hotspot", "backup", "file_copy_move", "file_delete", "app_install", "face_unlock", "battery_plugged_out", "battery_low", "battery_saver"),
     /** Collapsed island with only static cards falls back to the idle cutout after this long. */
     val idleTimeoutMs: Int = IslandTimings.STATIC_IDLE_TIMEOUT_MS.toInt(),
     /** Low battery, battery saver and fully charged cards leave the island after this long. */
@@ -348,7 +348,7 @@ data class SmartIslandSettings(
      */
     val autoExpandPackages: Set<String> = emptySet(),
     /** System events (event ids) that never open the card by themselves; they still show in the pill. */
-    val noAutoExpandEvents: Set<String> = emptySet(),
+    val noAutoExpandEvents: Set<String> = setOf("battery_plugged_in", "battery_full", "battery_plugged_out", "battery_low", "battery_saver", "bluetooth", "flashlight", "screen_recording", "audio_recording", "timer", "stopwatch", "music", "download", "upload", "navigation"),
     /**
      * True: while the phone is locked no event shows in the collapsed pill (calls excepted); the idle cutout stays.
      * Only matters when [showOnLockScreen] is on.
@@ -360,7 +360,7 @@ data class SmartIslandSettings(
      * Universal switch for app notifications. Off: the notification cards are not shown and the listener ignores the
      * notifications completely (they stay in the system shade). On by default.
      */
-    val notificationsEnabled: Boolean = true,
+    val notificationsEnabled: Boolean = false,
     /** Apps whose cards stay out of the pill while the phone is locked (their notifications are untouched). */
     val hideOnLockScreenPackages: Set<String> = emptySet()
 ) {
