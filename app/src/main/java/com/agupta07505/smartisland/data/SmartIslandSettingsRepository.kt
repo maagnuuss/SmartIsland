@@ -256,6 +256,7 @@ class SmartIslandSettingsRepository(private val context: Context) {
         val LandscapePillMigrated = booleanPreferencesKey("landscape_pill_migrated_l2")
         val HyperProfileV1 = booleanPreferencesKey("nova_hyper_profile_v1")
         val HyperProfileV2 = booleanPreferencesKey("nova_hyper_profile_v2")
+        val HyperCompactWidthV3 = booleanPreferencesKey("nova_hyper_compact_width_v3")
     }
 
     private suspend fun migrateLandscapeShapeOnce() {
@@ -327,8 +328,22 @@ class SmartIslandSettingsRepository(private val context: Context) {
         }
     }
 
+    /**
+     * The prior 410% preset made the active capsule too wide. Only narrow that
+     * inherited value: preserve the user's own dimensions and camera position.
+     */
+    private suspend fun migrateHyperCompactWidthOnce() {
+        editSafely { prefs ->
+            if (prefs[Keys.HyperCompactWidthV3] == true) return@editSafely
+            if (prefs[Keys.ContentPillSameAsIdle] != true && prefs[Keys.ContentPillWidthPercent] == 410f) {
+                prefs[Keys.ContentPillWidthPercent] = SmartIslandSettings.DEFAULT_CONTENT_PILL_PERCENT
+            }
+            prefs[Keys.HyperCompactWidthV3] = true
+        }
+    }
+
     val settings: Flow<SmartIslandSettings> = context.smartIslandDataStore.data
-        .onStart { migrateLandscapeShapeOnce(); applyHyperProfile(onlyOnce = true) }
+        .onStart { migrateLandscapeShapeOnce(); applyHyperProfile(onlyOnce = true); migrateHyperCompactWidthOnce() }
         .catch { error ->
             if (error is IOException) {
                 Log.e(TAG, "Unable to read settings; using safe defaults", error)
