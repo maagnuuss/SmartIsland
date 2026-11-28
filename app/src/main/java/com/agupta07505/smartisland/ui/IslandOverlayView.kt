@@ -565,10 +565,10 @@ fun IslandOverlayView(
                     translationY = ((cutoutTarget?.topDp ?: 0f) - settings.yOffset).coerceAtLeast(0f).dp.toPx()
                 },
             onLongPress = {
-                ui.touch()
-                IslandHaptics.play(context, HapticStrength.fromId(cb.currentSettings.hapticStrength), HapticKind.Hold)
-                val longPress = SwipeAction.fromId(cb.currentSettings.longPressAction, SwipeAction.TogglePill)
+                val longPress = SwipeAction.fromId(cb.currentSettings.longPressAction, SwipeAction.None)
                 if (longPress != SwipeAction.None) {
+                    ui.touch()
+                    IslandHaptics.play(context, HapticStrength.fromId(cb.currentSettings.hapticStrength), HapticKind.Hold)
                     runner.runLongPress(longPress)
                 }
             }
@@ -596,10 +596,10 @@ fun IslandOverlayView(
                 cb.currentOnIdleDotTap()
             },
             onLongPress = {
-                ui.touch()
-                IslandHaptics.play(context, HapticStrength.fromId(cb.currentSettings.hapticStrength), HapticKind.Hold)
-                val longPress = SwipeAction.fromId(cb.currentSettings.longPressAction, SwipeAction.TogglePill)
+                val longPress = SwipeAction.fromId(cb.currentSettings.longPressAction, SwipeAction.None)
                 if (longPress != SwipeAction.None) {
+                    ui.touch()
+                    IslandHaptics.play(context, HapticStrength.fromId(cb.currentSettings.hapticStrength), HapticKind.Hold)
                     runner.runLongPress(longPress)
                 }
             }
@@ -617,10 +617,10 @@ fun IslandOverlayView(
                 cb.currentOnIdleDotTap()
             },
             onLongPress = {
-                ui.touch()
-                IslandHaptics.play(context, HapticStrength.fromId(cb.currentSettings.hapticStrength), HapticKind.Hold)
-                val longPress = SwipeAction.fromId(cb.currentSettings.longPressAction, SwipeAction.TogglePill)
+                val longPress = SwipeAction.fromId(cb.currentSettings.longPressAction, SwipeAction.None)
                 if (longPress != SwipeAction.None) {
+                    ui.touch()
+                    IslandHaptics.play(context, HapticStrength.fromId(cb.currentSettings.hapticStrength), HapticKind.Hold)
                     runner.runLongPress(longPress)
                 }
             }
