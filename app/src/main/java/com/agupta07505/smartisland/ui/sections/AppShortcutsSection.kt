@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.ui.sections
 
+import com.agupta07505.smartisland.util.uiText
+
 import androidx.compose.runtime.saveable.rememberSaveable
 import android.content.Intent
 import android.provider.Settings
@@ -256,7 +258,7 @@ fun AppShortcutsSection(
                                 if (enabled && !usageAccess) {
                                     context.safeStartActivity(
                                         Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS),
-                                        "Cannot open Usage access settings on this device."
+                                        uiText(R.string.ui_extra_c_1, "Cannot open Usage access settings on this device.")
                                     )
                                 }
                                 scope.launch { repository.setShowRecentApps(enabled) }
@@ -269,13 +271,13 @@ fun AppShortcutsSection(
                             onClick = {
                                 context.safeStartActivity(
                                     Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS),
-                                    "Cannot open Usage access settings on this device."
+                                    uiText(R.string.ui_extra_c_1, "Cannot open Usage access settings on this device.")
                                 )
                             },
                             shape = RoundedCornerShape(10.dp),
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Text("Grant Usage Access Permission", fontWeight = FontWeight.SemiBold)
+                            Text(uiText(R.string.ui_extra_c_2, "Grant Usage Access Permission"), fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
@@ -303,7 +305,7 @@ fun AppShortcutsSection(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "Up to 8 slots on your island pill. Drag one app onto another in the island to make a folder of up to 4.",
+                            text = uiText(R.string.ui_extra_c_3, "Up to 8 slots on your island pill. Drag one app onto another in the island to make a folder of up to 4."),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -355,13 +357,13 @@ fun AppShortcutsSection(
                                 )
                             }
                             Text(
-                                text = "No Apps Pinned Yet",
+                                text = uiText(R.string.ui_extra_c_4, "No Apps Pinned Yet"),
                                 fontWeight = FontWeight.Bold,
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "Tap here to select apps to pin to your island launcher.",
+                                text = uiText(R.string.ui_extra_c_5, "Tap here to select apps to pin to your island launcher."),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -482,7 +484,7 @@ fun AppShortcutsSection(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Rounded.Close,
-                                        contentDescription = "Remove ${app.label}",
+                                        contentDescription = uiText(R.string.ui_extra_c_6, "Remove ${app.label}", app.label),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(18.dp)
                                     )
@@ -493,7 +495,7 @@ fun AppShortcutsSection(
                                 if (dragOrder.size > 1) {
                                     Icon(
                                         imageVector = Icons.Rounded.DragHandle,
-                                        contentDescription = "Reorder ${app.label}",
+                                        contentDescription = uiText(R.string.ui_extra_c_7, "Reorder ${app.label}", app.label),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier
                                             .size(28.dp)
@@ -592,14 +594,14 @@ fun AppShortcutsSection(
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Rounded.Close,
-                                                contentDescription = "Remove ${member.label}",
+                                                contentDescription = uiText(R.string.ui_extra_c_8, "Remove ${member.label}", member.label),
                                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 modifier = Modifier.size(16.dp)
                                             )
                                         }
                                         Icon(
                                             imageVector = Icons.Rounded.DragHandle,
-                                            contentDescription = "Reorder ${member.label}",
+                                            contentDescription = uiText(R.string.ui_extra_c_9, "Reorder ${member.label}", member.label),
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier
                                                 .size(24.dp)
@@ -672,7 +674,7 @@ fun AppShortcutsSection(
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        text = if (pinnedApps.size < 8) "Select / Add Pinned Apps" else "Manage Pinned Apps",
+                        text = if (pinnedApps.size < 8) uiText(R.string.ui_extra_c_10, "Select / Add Pinned Apps") else uiText(R.string.ui_extra_c_11, "Manage Pinned Apps"),
                         fontWeight = FontWeight.SemiBold
                     )
                 }

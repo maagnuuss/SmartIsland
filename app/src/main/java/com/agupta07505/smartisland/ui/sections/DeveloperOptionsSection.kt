@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.ui.sections
 
+import com.agupta07505.smartisland.util.uiText
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -134,7 +136,7 @@ fun DeveloperOptionsSection(
                 } else {
                     Toast.makeText(
                         context,
-                        context.getString(R.string.toast_logs_export_failed, result.exceptionOrNull()?.localizedMessage ?: "Unknown Error"),
+                        context.getString(R.string.toast_logs_export_failed, result.exceptionOrNull()?.localizedMessage ?: uiText(R.string.ui_extra_c_15, "Unknown Error")),
                         Toast.LENGTH_LONG
                     ).show()
                 }
@@ -319,7 +321,7 @@ fun DeveloperOptionsSection(
                                 val report = AppLogRecorder.generateDiagnosticReport(context, settings)
                                 withContext(Dispatchers.Main) {
                                     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                    val clip = ClipData.newPlainText("Smart Island Diagnostic Logs", report)
+                                    val clip = ClipData.newPlainText(uiText(R.string.ui_extra_c_16, "Smart Island Diagnostic Logs"), report)
                                     clipboard.setPrimaryClip(clip)
                                     Toast.makeText(context, context.getString(R.string.toast_logs_copied), Toast.LENGTH_SHORT).show()
                                 }
@@ -394,27 +396,27 @@ fun DeveloperOptionsSection(
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
 
                 DiagnosticItem(
-                    label = "Device",
+                    label = uiText(R.string.ui_extra_c_17, "Device"),
                     value = "${Build.MANUFACTURER.replaceFirstChar { it.uppercase() }} ${Build.MODEL} (Android ${Build.VERSION.RELEASE}, API ${Build.VERSION.SDK_INT})"
                 )
                 DiagnosticItem(
-                    label = "App Build",
+                    label = uiText(R.string.ui_extra_c_18, "App Build"),
                     value = "v${BuildConfig.VERSION_NAME} (${BuildConfig.BUILD_TYPE})"
                 )
                 DiagnosticItem(
-                    label = "OEM Rules",
+                    label = uiText(R.string.ui_extra_c_19, "OEM Rules"),
                     value = OemDeviceRules.detectCurrentDevice().name
                 )
                 DiagnosticItem(
-                    label = "Overlay Permission",
-                    value = if (Settings.canDrawOverlays(context)) "Granted" else "Denied"
+                    label = uiText(R.string.ui_extra_c_20, "Overlay Permission"),
+                    value = if (Settings.canDrawOverlays(context)) uiText(R.string.ui_extra_c_21, "Granted") else uiText(R.string.ui_extra_c_22, "Denied")
                 )
                 DiagnosticItem(
-                    label = "Shizuku Status",
-                    value = if (ShizukuManager.isBinderAvailable() && ShizukuManager.hasPermission()) "Authorized" else "Not Connected"
+                    label = uiText(R.string.ui_extra_c_23, "Shizuku Status"),
+                    value = if (ShizukuManager.isBinderAvailable() && ShizukuManager.hasPermission()) uiText(R.string.ui_extra_c_24, "Authorized") else uiText(R.string.ui_extra_c_25, "Not Connected")
                 )
                 DiagnosticItem(
-                    label = "Island Geometry",
+                    label = uiText(R.string.ui_extra_c_26, "Island Geometry"),
                     value = "${settings.width.toInt()}x${settings.height.toInt()}dp (Y: ${settings.yOffset.toInt()}dp, R: ${settings.cornerRadius.toInt()}dp, Opacity: ${(settings.opacity * 100).toInt()}%)"
                 )
             }

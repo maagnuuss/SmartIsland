@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.ui.pickers
 
+import com.agupta07505.smartisland.util.uiText
+
 import android.util.LruCache
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -97,7 +99,7 @@ internal fun rememberAppIcon(packageName: String): ImageBitmap? {
     return iconBitmap
 }
 
-/** The "Select Pinned Apps" dialog. */
+/** The uiText(R.string.ui_extra_c_133, "Select Pinned Apps") dialog. */
 @Composable
 fun AppPickerDialog(
     settings: SmartIslandSettings,
@@ -135,7 +137,7 @@ fun AppPickerDialog(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Select Pinned Apps",
+                    text = uiText(R.string.ui_extra_c_133, "Select Pinned Apps"),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
@@ -169,7 +171,7 @@ fun AppPickerDialog(
                     trailingIcon = {
                         if (query.isNotEmpty()) {
                             IconButton(onClick = { query = "" }) {
-                                Icon(Icons.Rounded.Close, contentDescription = "Clear search", modifier = Modifier.size(18.dp))
+                                Icon(Icons.Rounded.Close, contentDescription = uiText(R.string.ui_extra_c_134, "Clear search"), modifier = Modifier.size(18.dp))
                             }
                         }
                     },
@@ -288,7 +290,7 @@ fun AppPickerDialog(
             TextButton(
                 onClick = onDismiss
             ) {
-                Text("Done", fontWeight = FontWeight.Bold)
+                Text(uiText(R.string.ui_extra_c_135, "Done"), fontWeight = FontWeight.Bold)
             }
         }
     )

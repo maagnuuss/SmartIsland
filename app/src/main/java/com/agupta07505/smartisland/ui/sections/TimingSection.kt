@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.ui.sections
 
+import com.agupta07505.smartisland.util.uiText
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -45,7 +47,7 @@ internal fun formatSeconds(ms: Float): String {
 
 internal fun formatMinutes(minutes: Float): String {
     val m = minutes.roundToInt()
-    return if (m <= 0) "Never" else "$m min"
+    return if (m <= 0) uiText(R.string.ui_extra_c_132, "Never") else "$m min"
 }
 
 /** Rounds [value] to the nearest multiple of [step] and keeps it inside [min]..[max]. */

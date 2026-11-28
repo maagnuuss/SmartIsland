@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.ui.sections
 
+import com.agupta07505.smartisland.util.uiText
+
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -110,7 +112,7 @@ fun BackupRestoreSection(
                 withContext(Dispatchers.Main) {
                     Toast.makeText(
                         context,
-                        context.getString(R.string.toast_backup_export_failed, e.localizedMessage ?: "IO Error"),
+                        context.getString(R.string.toast_backup_export_failed, e.localizedMessage ?: uiText(R.string.ui_extra_c_12, "IO Error")),
                         Toast.LENGTH_LONG
                     ).show()
                 }
@@ -151,7 +153,7 @@ fun BackupRestoreSection(
                 withContext(Dispatchers.Main) {
                     Toast.makeText(
                         context,
-                        context.getString(R.string.toast_backup_restore_failed, e.localizedMessage ?: "Read Error"),
+                        context.getString(R.string.toast_backup_restore_failed, e.localizedMessage ?: uiText(R.string.ui_extra_c_13, "Read Error")),
                         Toast.LENGTH_LONG
                     ).show()
                 }
@@ -455,7 +457,7 @@ fun BackupRestoreSection(
         val metadata = pendingRestoreMetadata
         val dateStr = metadata?.let {
             SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(Date(it.timestamp))
-        } ?: "Unknown"
+        } ?: uiText(R.string.ui_extra_c_14, "Unknown")
 
         AlertDialog(
             onDismissRequest = {

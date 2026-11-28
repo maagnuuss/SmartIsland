@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.ui.sections
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -73,7 +76,7 @@ fun DiagnosticsSection(
             val result = AppLogRecorder.exportLogsToUri(context, uri, settings)
             Toast.makeText(
                 context,
-                if (result.isSuccess) "Log exported" else "Export failed: ${result.exceptionOrNull()?.localizedMessage ?: "IO error"}",
+                if (result.isSuccess) uiText(R.string.ui_extra_c_27, "Log exported") else uiText(R.string.ui_extra_c_28, "Export failed: ${result.exceptionOrNull()?.localizedMessage ?: "IO error"}", result.exceptionOrNull()?.localizedMessage ?: "IO error"),
                 Toast.LENGTH_LONG
             ).show()
         }
@@ -96,13 +99,13 @@ fun DiagnosticsSection(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Record diagnostic log",
+                            text = uiText(R.string.ui_extra_c_29, "Record diagnostic log"),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold
                         )
                         Text(
-                            text = "Turn this on, then reproduce the missed WhatsApp or VoIP call. " +
-                                "The log keeps going after the app is restarted or killed.",
+                            text = uiText(R.string.ui_extra_c_30, "Turn this on, then reproduce the missed WhatsApp or VoIP call. ") +
+                                uiText(R.string.ui_extra_c_31, "The log keeps going after the app is restarted or killed."),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -117,7 +120,7 @@ fun DiagnosticsSection(
                     )
                 }
                 Text(
-                    text = "${if (settings.recordLogs) "Recording" else "Not recording"} • $entryCount entries",
+                    text = "${if (settings.recordLogs) uiText(R.string.ui_extra_c_32, "Recording") else uiText(R.string.ui_extra_c_33, "Not recording")} • $entryCount entries",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -133,14 +136,14 @@ fun DiagnosticsSection(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Text(
-                    text = "Export or clear",
+                    text = uiText(R.string.ui_extra_c_34, "Export or clear"),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold
                 )
                 Text(
-                    text = "The report holds device details, permission status, your settings, the recorded " +
-                        "events and the app's logcat. It can contain notification titles from the apps being " +
-                        "logged, so check it before sharing.",
+                    text = uiText(R.string.ui_extra_c_35, "The report holds device details, permission status, your settings, the recorded ") +
+                        uiText(R.string.ui_extra_c_36, "events and the app's logcat. It can contain notification titles from the apps being ") +
+                        uiText(R.string.ui_extra_c_37, "logged, so check it before sharing."),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -148,11 +151,11 @@ fun DiagnosticsSection(
                     Button(onClick = {
                         val stamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
                         exportLauncher.launch("smartisland_log_$stamp.txt")
-                    }) { Text("Export log") }
+                    }) { Text(uiText(R.string.ui_extra_c_38, "Export log")) }
                     OutlinedButton(onClick = {
                         AppLogRecorder.clear(context)
                         entryCount = AppLogRecorder.getLogCount()
-                    }) { Text("Clear") }
+                    }) { Text(uiText(R.string.ui_extra_c_39, "Clear")) }
                 }
             }
         }
