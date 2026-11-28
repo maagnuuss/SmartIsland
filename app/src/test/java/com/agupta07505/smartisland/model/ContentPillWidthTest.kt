@@ -11,6 +11,8 @@ import com.agupta07505.smartisland.data.OrientationState
 import com.agupta07505.smartisland.data.SmartIslandSettings
 import com.agupta07505.smartisland.data.forOrientation
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import com.agupta07505.smartisland.ui.cameraSafeClockRightRegionDp
 import org.junit.Test
 
 class ContentPillWidthTest {
@@ -41,6 +43,22 @@ class ContentPillWidthTest {
         assertEquals(134.4f, defaults.forOrientation(portrait, hasContent = true).width, 1e-3f)
         assertEquals(34f, defaults.height, 1e-3f)
         assertEquals(0xFF000000L, defaults.pillColor)
+    }
+
+    @Test
+    fun compactClockNeverDrawsInsideTheCameraExclusionZone() {
+        val pillWidth = 134.4f
+        val cutoutWidth = 18f
+        val rightSlot = cameraSafeClockRightRegionDp(pillWidth, 0f, cutoutWidth)
+        val slotLeft = pillWidth - rightSlot
+        val cameraRight = pillWidth / 2f + cutoutWidth / 2f
+        // A full text slot begins beyond the real hole, with a further 6dp safety gap.
+        assertTrue(slotLeft >= cameraRight + 6f - 0.001f)
+
+        // An off-center manual camera calibration must move the exclusion as well.
+        val shiftedSlot = cameraSafeClockRightRegionDp(pillWidth, 7f, cutoutWidth)
+        assertTrue(shiftedSlot < rightSlot)
+        assertTrue(pillWidth - shiftedSlot >= cameraRight + 7f + 6f - 0.001f)
     }
 
     @Test
