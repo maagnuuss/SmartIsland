@@ -32,6 +32,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -93,6 +97,7 @@ fun IslandCollapsedContent(
     collapsedAlpha: Float,
     settings: SmartIslandSettings,
     modifier: Modifier = Modifier,
+    cameraArea: com.agupta07505.smartisland.model.CutoutArea? = null,
     /** The idle widget to draw while no card is on the island (mode Empty); null = nothing. See ui/IdleWidgets.kt. */
     idleWidget: IdleWidgetFrame? = null
 ) {
@@ -101,6 +106,17 @@ fun IslandCollapsedContent(
     val translationProgress = 1f - collapsedAlpha
     val translationXLeft = translationProgress * maxTranslationPx
     val translationXRight = -translationProgress * maxTranslationPx
+    val isPortrait = LocalConfiguration.current.orientation != android.content.res.Configuration.ORIENTATION_LANDSCAPE
+    val clockMode = isPortrait && (mode == IslandMode.Stopwatch || mode == IslandMode.Timer)
+    // Cutout geometry is relative to screen centre; convert it to pill-local coordinates.
+    // Even if Android does not report the hole, reserve a conservative centre clearance.
+    val cutoutOffsetDp = (cameraArea?.centreXDp ?: settings.xOffset) - settings.xOffset
+    val rightSlotDp = if (clockMode) cameraSafeClockRightRegionDp(
+        pillWidthDp = settings.width,
+        cutoutCentreOffsetDp = cutoutOffsetDp,
+        cutoutWidthDp = cameraArea?.widthDp ?: 18f
+    ) else 0f
+    val clockTextWidthDp = (rightSlotDp - 6f).coerceAtLeast(0f)
 
     Box(modifier = modifier.fillMaxSize()) {
         Box(
@@ -228,7 +244,8 @@ fun IslandCollapsedContent(
         Row(
             modifier = Modifier
                 .align(Alignment.CenterEnd)
-                .padding(end = RIGHT_SLOT_PADDING_END_DP.dp)
+                .then(if (clockMode) Modifier.width(rightSlotDp.dp) else Modifier)
+                .padding(end = if (clockMode) 6.dp else RIGHT_SLOT_PADDING_END_DP.dp)
                 .graphicsLayer {
                     translationX = translationXRight
                 },
@@ -309,10 +326,10 @@ fun IslandCollapsedContent(
                     RecordingTimerText(notification = notification, color = Color(settings.screenRecordingColor))
                 }
                 IslandMode.Timer -> {
-                    TimerCountdown(notification = notification, color = Color.White)
+                    TimerCountdown(notification = notification, color = Color.White, maxWidthDp = if (clockMode) clockTextWidthDp else null)
                 }
                 IslandMode.Stopwatch -> {
-                    StopwatchTimer(notification = notification, color = Color.White)
+                    StopwatchTimer(notification = notification, color = Color.White, maxWidthDp = if (clockMode) clockTextWidthDp else null)
                 }
                 IslandMode.Empty -> IdleWidgetSlot(idleWidget, right = true)
             }
@@ -881,8 +898,65 @@ internal fun StopwatchCollapsedGlyph(notification: IslandNotification?, settings
     )
 }
 
+/**
+ * Camera-safe space for a right-aligned timer, measured from the actual camera edge.
+ * The result never includes the hole, so changing clock digits cannot wander behind it.
+ */
+internal fun cameraSafeClockRightRegionDp(
+    pillWidthDp: Float,
+    cutoutCentreOffsetDp: Float,
+    cutoutWidthDp: Float
+): Float {
+    val rightEdgeOfCamera = pillWidthDp / 2f + cutoutCentreOffsetDp +
+        cutoutWidthDp.coerceAtLeast(14f) / 2f
+    return (pillWidthDp - rightEdgeOfCamera - 6f).coerceIn(0f, pillWidthDp.coerceAtLeast(0f))
+}
+
+/** Automatically choose the largest clock font that fits entirely to the right of the selfie camera. */
 @Composable
-internal fun TimerCountdown(notification: IslandNotification?, color: Color) {
+private fun CameraSafeClockText(
+    time: String,
+    color: Color,
+    maxWidthDp: Float?
+) {
+    val style = androidx.compose.material3.LocalTextStyle.current.copy(
+        fontWeight = FontWeight.Medium,
+        fontFeatureSettings = "tnum"
+    )
+    if (maxWidthDp == null) {
+        Text(text = time, color = color, fontSize = 14.sp,
+            fontWeight = FontWeight.Medium, style = style, maxLines = 1)
+        return
+    }
+    if (maxWidthDp <= 1f) return
+    val measurer = rememberTextMeasurer()
+    val maxWidthPx = with(LocalDensity.current) { maxWidthDp.dp.roundToPx() }
+    val fontSize = remember(time, maxWidthPx, style, measurer) {
+        (14 downTo 8).firstOrNull { size ->
+            measurer.measure(
+                text = time,
+                style = style.copy(fontSize = size.sp),
+                softWrap = false,
+                maxLines = 1
+            ).size.width <= maxWidthPx
+        } ?: 8
+    }
+    Text(
+        text = time,
+        modifier = Modifier.width(maxWidthDp.dp),
+        color = color,
+        fontSize = fontSize.sp,
+        fontWeight = FontWeight.Medium,
+        style = style,
+        maxLines = 1,
+        softWrap = false,
+        overflow = TextOverflow.Ellipsis,
+        textAlign = TextAlign.End
+    )
+}
+
+@Composable
+internal fun TimerCountdown(notification: IslandNotification?, color: Color, maxWidthDp: Float? = null) {
     val isMiuiRom = com.agupta07505.smartisland.util.OemDeviceRules.isMiuiOrHyperOs()
     val isPaused = remember(notification?.key, notification?.actionIntents, notification?.text, notification?.title) {
         val resumeKeywords = listOf("resume", "start", "play", "continue", "unpause", "reanudar", "reprendre", "weiter", "riprendi", "continuar", "शुरू", "继续", "再開", "возобновить")
@@ -999,18 +1073,11 @@ internal fun TimerCountdown(notification: IslandNotification?, color: Color) {
         TimerStopwatchParser.formatTime(shownSec)
     }
 
-    Text(
-        text = text,
-        color = color,
-        fontSize = 14.sp,
-        fontWeight = FontWeight.Medium,
-        style = androidx.compose.material3.LocalTextStyle.current.copy(fontFeatureSettings = "tnum"),
-        maxLines = 1
-    )
+    CameraSafeClockText(time = text, color = color, maxWidthDp = maxWidthDp)
 }
 
 @Composable
-internal fun StopwatchTimer(notification: IslandNotification?, color: Color) {
+internal fun StopwatchTimer(notification: IslandNotification?, color: Color, maxWidthDp: Float? = null) {
     if (com.agupta07505.smartisland.util.OemDeviceRules.isMiuiOrHyperOs()) {
         val startTime = notification?.timeMillis
             ?: remember { System.currentTimeMillis() }
@@ -1082,24 +1149,14 @@ internal fun StopwatchTimer(notification: IslandNotification?, color: Color) {
             com.agupta07505.smartisland.util.TimerStopwatchParser.formatTime(elapsedSeconds)
         }
 
-        Text(
-            text = text,
-            color = color,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Medium,
-            style = androidx.compose.material3.LocalTextStyle.current.copy(fontFeatureSettings = "tnum"),
-            maxLines = 1
-        )
+        CameraSafeClockText(time = text, color = color, maxWidthDp = maxWidthDp)
     } else {
         // Same clock as the expanded card: frozen while paused, never recomputed from the wall clock.
         val seconds = rememberRecordingSeconds(notification)
-        Text(
-            text = com.agupta07505.smartisland.util.TimerStopwatchParser.formatTime(seconds),
+        CameraSafeClockText(
+            time = com.agupta07505.smartisland.util.TimerStopwatchParser.formatTime(seconds),
             color = if (notification?.recordingFrozenMs != null) color.copy(alpha = 0.6f) else color,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Medium,
-            style = androidx.compose.material3.LocalTextStyle.current.copy(fontFeatureSettings = "tnum"),
-            maxLines = 1
+            maxWidthDp = maxWidthDp
         )
     }
 }
