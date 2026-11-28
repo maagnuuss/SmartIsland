@@ -1002,8 +1002,8 @@ internal fun TimerCountdown(notification: IslandNotification?, color: Color) {
     Text(
         text = text,
         color = color,
-        fontSize = 17.sp,
-        fontWeight = FontWeight.SemiBold,
+        fontSize = 14.sp,
+        fontWeight = FontWeight.Medium,
         style = androidx.compose.material3.LocalTextStyle.current.copy(fontFeatureSettings = "tnum"),
         maxLines = 1
     )
@@ -1085,7 +1085,7 @@ internal fun StopwatchTimer(notification: IslandNotification?, color: Color) {
         Text(
             text = text,
             color = color,
-            fontSize = 15.sp,
+            fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
             style = androidx.compose.material3.LocalTextStyle.current.copy(fontFeatureSettings = "tnum"),
             maxLines = 1
@@ -1096,7 +1096,7 @@ internal fun StopwatchTimer(notification: IslandNotification?, color: Color) {
         Text(
             text = com.agupta07505.smartisland.util.TimerStopwatchParser.formatTime(seconds),
             color = if (notification?.recordingFrozenMs != null) color.copy(alpha = 0.6f) else color,
-            fontSize = 15.sp,
+            fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
             style = androidx.compose.material3.LocalTextStyle.current.copy(fontFeatureSettings = "tnum"),
             maxLines = 1

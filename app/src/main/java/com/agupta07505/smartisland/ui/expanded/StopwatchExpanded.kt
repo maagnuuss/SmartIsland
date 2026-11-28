@@ -425,7 +425,7 @@ private fun StopwatchExpandedCurrent(
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onOpenNotification() }
-            .padding(start = 18.dp, top = 14.dp, end = 18.dp, bottom = bottomPadding),
+            .padding(start = 16.dp, top = 18.dp, end = 16.dp, bottom = bottomPadding + 6.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -437,7 +437,7 @@ private fun StopwatchExpandedCurrent(
                 modifier = Modifier
                     .size(44.dp)
                     .clip(CircleShape)
-                    .background(stopwatchColor.copy(alpha = 0.2f)),
+                    .background(Color.Transparent),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
@@ -446,7 +446,6 @@ private fun StopwatchExpandedCurrent(
                     tint = stopwatchColor,
                     modifier = Modifier
                         .size(22.dp)
-                        .then(if (!isPaused) Modifier.graphicsLayer { rotationZ = rotation } else Modifier)
                 )
             }
 
@@ -476,7 +475,7 @@ private fun StopwatchExpandedCurrent(
                         "Time's up" -> uiText(R.string.ui_system_f_23, "Time's up")
                         else -> subtitle
                     },
-                    color = stopwatchColor,
+                    color = LocalIslandPalette.current.textTertiary,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -514,7 +513,7 @@ private fun StopwatchExpandedCurrent(
                     modifier = Modifier
                         .size(36.dp)
                         .clip(CircleShape)
-                        .background(stopwatchColor)
+                        .background(LocalIslandPalette.current.pick(Color(0xFF34343E), Color(0xFFD9D8DB)))
                         .bounceClick {
                             if (notification.fireAction(context, toggleAction) && !isPaused) {
                                 tappedPauseAtSec = elapsedSeconds
@@ -525,7 +524,7 @@ private fun StopwatchExpandedCurrent(
                     Icon(
                         imageVector = if (isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause,
                         contentDescription = toggleAction.title,
-                        tint = Color.Black,
+                        tint = LocalIslandPalette.current.text,
                         modifier = Modifier.size(18.dp)
                     )
                 }

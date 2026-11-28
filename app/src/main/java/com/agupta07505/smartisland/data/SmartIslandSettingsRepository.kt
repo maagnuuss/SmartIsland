@@ -257,6 +257,7 @@ class SmartIslandSettingsRepository(private val context: Context) {
         val HyperProfileV1 = booleanPreferencesKey("nova_hyper_profile_v1")
         val HyperProfileV2 = booleanPreferencesKey("nova_hyper_profile_v2")
         val HyperCompactWidthV3 = booleanPreferencesKey("nova_hyper_compact_width_v3")
+        val HyperGesturesV4 = booleanPreferencesKey("nova_hyper_gestures_v4")
     }
 
     private suspend fun migrateLandscapeShapeOnce() {
@@ -296,6 +297,13 @@ class SmartIslandSettingsRepository(private val context: Context) {
             prefs[Keys.IslandFont] = d.islandFont
             prefs[Keys.ContentPillSameAsIdle] = d.contentPillSameAsIdle
             prefs[Keys.ContentPillWidthPercent] = d.contentPillWidthPercent
+            prefs[Keys.PillSwipeDownAction] = d.pillSwipeDownAction
+            prefs[Keys.PillSwipeUpAction] = d.pillSwipeUpAction
+            prefs[Keys.LongPressAction] = d.longPressAction
+            prefs[Keys.SwipeUpAction] = d.swipeUpAction
+            prefs[Keys.SwipeHoldUpAction] = d.swipeHoldUpAction
+            prefs[Keys.SwipeLeftAction] = d.swipeLeftAction
+            prefs[Keys.SwipeRightAction] = d.swipeRightAction
             prefs[Keys.NotificationsEnabled] = d.notificationsEnabled
             prefs[Keys.DisabledEvents] = d.disabledEvents
             prefs[Keys.DisabledEventsLandscape] = d.disabledEventsLandscape
@@ -342,8 +350,38 @@ class SmartIslandSettingsRepository(private val context: Context) {
         }
     }
 
+    /**
+     * Adopt the Xiaomi-style non-destructive gestures only for users who still
+     * have the previous defaults. Preserve custom values, permission grants,
+     * installed-app selections, and manual camera calibration.
+     */
+    private suspend fun migrateHyperGesturesOnce() {
+        editSafely { prefs ->
+            if (prefs[Keys.HyperGesturesV4] == true) return@editSafely
+            if (prefs[Keys.ContentPillWidthPercent] == 325f && prefs[Keys.ContentPillSameAsIdle] != true) {
+                prefs[Keys.ContentPillWidthPercent] = SmartIslandSettings.DEFAULT_CONTENT_PILL_PERCENT
+            }
+            if (prefs[Keys.Width] == 48f && prefs[Keys.Height] == 36f) {
+                prefs[Keys.Height] = 34f
+                prefs[Keys.YOffset] = ((prefs[Keys.YOffset] ?: 8f) + 1f)
+                    .coerceIn(SmartIslandSettings.MIN_Y_OFFSET, SmartIslandSettings.MAX_Y_OFFSET)
+                if (prefs[Keys.CornerRadius] == 18f) prefs[Keys.CornerRadius] = 17f
+            }
+            if (prefs[Keys.TimerColor] == 0xFFFFB340L) prefs[Keys.TimerColor] = SmartIslandSettings.Default.timerColor
+            if (prefs[Keys.StopwatchColor] == 0xFFFFB45BL) prefs[Keys.StopwatchColor] = SmartIslandSettings.Default.stopwatchColor
+            if (prefs[Keys.PillSwipeDownAction] == "Expand") prefs[Keys.PillSwipeDownAction] = "NotificationShade"
+            if (prefs[Keys.PillSwipeUpAction] == "DismissCurrent") prefs[Keys.PillSwipeUpAction] = "None"
+            if (prefs[Keys.LongPressAction] == "TogglePill") prefs[Keys.LongPressAction] = "None"
+            if (prefs[Keys.SwipeUpAction] == "DismissCurrent") prefs[Keys.SwipeUpAction] = "Collapse"
+            if (prefs[Keys.SwipeHoldUpAction] == "DismissAll") prefs[Keys.SwipeHoldUpAction] = "None"
+            if (prefs[Keys.SwipeLeftAction] == "NextEvent") prefs[Keys.SwipeLeftAction] = "Collapse"
+            if (prefs[Keys.SwipeRightAction] == "PreviousEvent") prefs[Keys.SwipeRightAction] = "Collapse"
+            prefs[Keys.HyperGesturesV4] = true
+        }
+    }
+
     val settings: Flow<SmartIslandSettings> = context.smartIslandDataStore.data
-        .onStart { migrateLandscapeShapeOnce(); applyHyperProfile(onlyOnce = true); migrateHyperCompactWidthOnce() }
+        .onStart { migrateLandscapeShapeOnce(); applyHyperProfile(onlyOnce = true); migrateHyperCompactWidthOnce(); migrateHyperGesturesOnce() }
         .catch { error ->
             if (error is IOException) {
                 Log.e(TAG, "Unable to read settings; using safe defaults", error)

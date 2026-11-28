@@ -520,9 +520,10 @@ fun IslandOverlayView(
 
             // A small white handle at the bottom of the expanded island: pull it down to open the notification in a floating window.
             FloatingWindowHandle(
-                // Floating window off in settings: no white pill and no pull / squeeze animation at all.
-                enabled = settings.floatingWindowEnabled && expanded && !pickerSideBySide && !isInputActive && activeNotification != null,
-                visible = settings.floatingWindowEnabled && !pickerSideBySide && !isInputActive && activeNotification != null,
+                // HyperIsland's bottom grabber also closes on tap. The optional floating-window pull stays separate.
+                enabled = expanded && !pickerSideBySide && !isInputActive && activeNotification != null,
+                visible = !pickerSideBySide && !isInputActive && activeNotification != null,
+                allowFloatingWindow = settings.floatingWindowEnabled,
                 fade = { layout.expandedAlpha },
                 cb = cb,
                 ui = ui
@@ -564,10 +565,10 @@ fun IslandOverlayView(
                     translationY = ((cutoutTarget?.topDp ?: 0f) - settings.yOffset).coerceAtLeast(0f).dp.toPx()
                 },
             onLongPress = {
-                ui.touch()
-                IslandHaptics.play(context, HapticStrength.fromId(cb.currentSettings.hapticStrength), HapticKind.Hold)
-                val longPress = SwipeAction.fromId(cb.currentSettings.longPressAction, SwipeAction.TogglePill)
+                val longPress = SwipeAction.fromId(cb.currentSettings.longPressAction, SwipeAction.None)
                 if (longPress != SwipeAction.None) {
+                    ui.touch()
+                    IslandHaptics.play(context, HapticStrength.fromId(cb.currentSettings.hapticStrength), HapticKind.Hold)
                     runner.runLongPress(longPress)
                 }
             }
@@ -595,10 +596,10 @@ fun IslandOverlayView(
                 cb.currentOnIdleDotTap()
             },
             onLongPress = {
-                ui.touch()
-                IslandHaptics.play(context, HapticStrength.fromId(cb.currentSettings.hapticStrength), HapticKind.Hold)
-                val longPress = SwipeAction.fromId(cb.currentSettings.longPressAction, SwipeAction.TogglePill)
+                val longPress = SwipeAction.fromId(cb.currentSettings.longPressAction, SwipeAction.None)
                 if (longPress != SwipeAction.None) {
+                    ui.touch()
+                    IslandHaptics.play(context, HapticStrength.fromId(cb.currentSettings.hapticStrength), HapticKind.Hold)
                     runner.runLongPress(longPress)
                 }
             }
@@ -616,10 +617,10 @@ fun IslandOverlayView(
                 cb.currentOnIdleDotTap()
             },
             onLongPress = {
-                ui.touch()
-                IslandHaptics.play(context, HapticStrength.fromId(cb.currentSettings.hapticStrength), HapticKind.Hold)
-                val longPress = SwipeAction.fromId(cb.currentSettings.longPressAction, SwipeAction.TogglePill)
+                val longPress = SwipeAction.fromId(cb.currentSettings.longPressAction, SwipeAction.None)
                 if (longPress != SwipeAction.None) {
+                    ui.touch()
+                    IslandHaptics.play(context, HapticStrength.fromId(cb.currentSettings.hapticStrength), HapticKind.Hold)
                     runner.runLongPress(longPress)
                 }
             }

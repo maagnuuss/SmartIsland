@@ -19,10 +19,10 @@ import org.json.JSONObject
 data class SmartIslandSettings(
     val enabled: Boolean = false,
     val width: Float = 48f,
-    val height: Float = 36f,
+    val height: Float = 34f,
     val xOffset: Float = 0f,
     val yOffset: Float = 8f,
-    val cornerRadius: Float = 18f,
+    val cornerRadius: Float = 17f,
     val opacity: Float = 1f,
     val pillColor: Long = 0xFF000000L,
     val batteryColor: Long = 0xFF66E59AL,
@@ -36,8 +36,8 @@ data class SmartIslandSettings(
     val bluetoothColor: Long = 0xFF2563EBL,
     val flashlightColor: Long = 0xFFF59E0BL,
     val screenRecordingColor: Long = 0xFFEF4444L,
-    val timerColor: Long = 0xFFFFB340L,
-    val stopwatchColor: Long = 0xFFFFB45BL,
+    val timerColor: Long = 0xFF4388FFL,
+    val stopwatchColor: Long = 0xFF4388FFL,
     val enableAppShortcuts: Boolean = false,
     /** Pinned quick-launch apps, in the order the island grid shows them. */
     val shortcutPackages: List<String> = emptyList(),
@@ -144,20 +144,20 @@ data class SmartIslandSettings(
     val cameraCutoutWidth: Float = 40f,
     val cameraCutoutHeight: Float = 24f,
     val enableSwipeActions: Boolean = true,
-    val swipeUpAction: String = "DismissCurrent",
-    val swipeHoldUpAction: String = "DismissAll",
+    val swipeUpAction: String = "Collapse",
+    val swipeHoldUpAction: String = "None",
     val swipeDownAction: String = "None",
-    val swipeDownCollapsedAction: String = "Expand",
-    val swipeLeftAction: String = "NextEvent",
-    val swipeRightAction: String = "PreviousEvent",
+    val swipeDownCollapsedAction: String = "NotificationShade",
+    val swipeLeftAction: String = "Collapse",
+    val swipeRightAction: String = "Collapse",
     val swipeHorizontalCollapsedAction: String = "NextPrevious",
     val enablePillSwipeActions: Boolean = true,
-    val pillSwipeUpAction: String = "DismissCurrent",
-    val pillSwipeDownAction: String = "Expand",
+    val pillSwipeUpAction: String = "None",
+    val pillSwipeDownAction: String = "NotificationShade",
     val pillSwipeLeftAction: String = "NextEvent",
     val pillSwipeRightAction: String = "PreviousEvent",
     // Long press on the collapsed pill. One real action (hide / show the pill) or "None" to turn it off.
-    val longPressAction: String = "TogglePill",
+    val longPressAction: String = "None",
     val circlePosition: String = CIRCLE_POSITION_RIGHT,
     /**
      * Portrait collapsed cutout with content (a card on the pill): true keeps the idle cutout's size; false stretches
@@ -780,7 +780,7 @@ data class SmartIslandSettings(
 
         const val MIN_CONTENT_PILL_PERCENT = 100f
         const val MAX_CONTENT_PILL_PERCENT = 500f
-        const val DEFAULT_CONTENT_PILL_PERCENT = 325f
+        const val DEFAULT_CONTENT_PILL_PERCENT = 280f
         const val MIN_WIDTH = 32f
         const val MAX_WIDTH = 180f
         const val MIN_HEIGHT = 24f

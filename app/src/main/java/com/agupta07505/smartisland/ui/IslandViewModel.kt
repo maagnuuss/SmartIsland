@@ -998,6 +998,15 @@ class IslandViewModel(
             }
         }
         viewModelScope.launch {
+            runSuspendCatchingLogged(TAG, "Auto-open clock timer collector failed") {
+                // The expanded-state observer can run before a notification marks its
+                // opening as automatic. Arm the timeout when the marker arrives.
+                autoExpanded.distinctUntilChanged().collect { automatic ->
+                    if (automatic && expanded.value && !isInputActive.value) startAutoCollapseTimer()
+                }
+            }
+        }
+        viewModelScope.launch {
             runSuspendCatchingLogged(TAG, "Timer-reset collector failed") {
                 notificationRepo.resetTimerEvent.collect {
                     resetAutoCollapseTimer()
@@ -1303,6 +1312,9 @@ class IslandViewModel(
     }
 
     private fun autoCollapseBlocked(): Boolean =
+        // User-opened HyperIsland cards stay until an outside tap, swipe, or grabber tap.
+        // Keep the timeout for cards that popped open automatically from a notification.
+        !autoExpanded.value ||
         isInputActive.value || autoCollapsePaused.value || siblingPickerOpen.value || autoCollapseHeld.value || appsLauncherOpen.value ||
             navigationOpenedByUser() ||
             cardDepthNow() != com.agupta07505.smartisland.model.CardDepth.First ||

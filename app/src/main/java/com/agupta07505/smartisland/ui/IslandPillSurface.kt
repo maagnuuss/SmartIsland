@@ -178,7 +178,7 @@ internal fun Modifier.islandPillSurface(
             brush = expandedGradientBrush(settings, palette)?.takeIf { cb.currentExpanded },
             color = layout.pillBackgroundColor,
             // Light look: the shell eases from the pill colour to the pale surface as the island opens (and back on collapse).
-            expandedColor = if (palette.isLight) palette.surface else null,
+            expandedColor = if (palette.isLight) palette.surface else if (settings.pillColor == 0xFF000000L) androidx.compose.ui.graphics.Color(0xFF20212A) else null,
             expandedFraction = { layout.expandProgress },
             // The cards do not slide under the finger (the island leans with them inside it) and the two cards of a
             // swap are one card apart, so there is no strip of bare shell to cover: the shell keeps its own opacity.
