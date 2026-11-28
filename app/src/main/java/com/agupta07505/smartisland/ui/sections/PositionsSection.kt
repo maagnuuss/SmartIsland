@@ -137,12 +137,12 @@ fun PositionsSection(
                             scope.launch {
                                 repository.setEnableNotchMode(false)
                                 repository.setPosition(
-                                    width = 112f,
-                                    height = 34f,
+                                    width = 48f,
+                                    height = 36f,
                                     xOffset = 0f,
-                                    yOffset = 10f
+                                    yOffset = 8f
                                 )
-                                repository.setCornerRadius(20f)
+                                repository.setCornerRadius(18f)
                             }
                             Toast.makeText(context, context.getString(R.string.toast_notch_mode_disabled), Toast.LENGTH_SHORT).show()
                         }
@@ -184,7 +184,7 @@ fun PositionsSection(
                                     xOffset = 0f,
                                     yOffset = 0f
                                 )
-                                repository.setCornerRadius(20f)
+                                repository.setCornerRadius(18f)
                             }
                             Toast.makeText(context, context.getString(R.string.toast_notch_mode_enabled), Toast.LENGTH_SHORT).show()
                         }
@@ -262,7 +262,7 @@ fun PositionsSection(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    val isCenterSelected = abs(settings.xOffset) < 5f && abs(settings.width - 112f) < 8f
+                    val isCenterSelected = abs(settings.xOffset) < 5f && abs(settings.width - 48f) < 8f
                     PresetChipItem(
                         title = stringResource(R.string.preset_center_hole),
                         icon = Icons.Rounded.CenterFocusStrong,
@@ -270,19 +270,19 @@ fun PositionsSection(
                         onClick = {
                             scope.launch {
                                 repository.setPosition(
-                                    width = 112f,
-                                    height = 34f,
+                                    width = 48f,
+                                    height = 36f,
                                     xOffset = 0f,
-                                    yOffset = 10f
+                                    yOffset = 8f
                                 )
-                                repository.setCornerRadius(20f)
+                                repository.setCornerRadius(18f)
                             }
                             Toast.makeText(context, context.getString(R.string.toast_applied_center_preset), Toast.LENGTH_SHORT).show()
                         },
                         modifier = Modifier.weight(1f)
                     )
 
-                    val isWideSelected = abs(settings.xOffset) < 5f && abs(settings.width - 150f) < 8f
+                    val isWideSelected = abs(settings.xOffset) < 5f && abs(settings.width - 72f) < 8f
                     PresetChipItem(
                         title = stringResource(R.string.preset_wide_island),
                         icon = Icons.Rounded.FitScreen,
@@ -290,10 +290,10 @@ fun PositionsSection(
                         onClick = {
                             scope.launch {
                                 repository.setPosition(
-                                    width = 150f,
+                                    width = 72f,
                                     height = 38f,
                                     xOffset = 0f,
-                                    yOffset = 12f
+                                    yOffset = 8f
                                 )
                                 repository.setCornerRadius(22f)
                             }
@@ -320,7 +320,7 @@ fun PositionsSection(
                                     xOffset = calculatedLeftX,
                                     yOffset = 10f
                                 )
-                                repository.setCornerRadius(20f)
+                                repository.setCornerRadius(18f)
                             }
                             Toast.makeText(context, context.getString(R.string.toast_applied_left_preset, calculatedLeftX.toInt()), Toast.LENGTH_SHORT).show()
                         },
@@ -340,7 +340,7 @@ fun PositionsSection(
                                     xOffset = calculatedRightX,
                                     yOffset = 10f
                                 )
-                                repository.setCornerRadius(20f)
+                                repository.setCornerRadius(18f)
                             }
                             Toast.makeText(context, context.getString(R.string.toast_applied_right_preset, calculatedRightX.toInt()), Toast.LENGTH_SHORT).show()
                         },
