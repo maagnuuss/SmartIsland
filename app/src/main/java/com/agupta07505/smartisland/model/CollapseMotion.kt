@@ -13,10 +13,10 @@ import kotlin.math.sqrt
 
 /** Collapse motion shared by portrait and landscape, for a collapse that lands on a visible pill. */
 object CollapseMotion {
-    const val STIFFNESS = 300f
+    const val STIFFNESS = 320f
 
-    /** Width spring: about 4 % overshoot. */
-    const val WIDTH_DAMPING = 0.72f
+    /** The width must settle together with height/radius: no dip below the final pill. */
+    const val WIDTH_DAMPING = 1f
 
     /** Height, corner radius and vertical progress: no overshoot. */
     const val SETTLE_DAMPING = 1f
@@ -35,8 +35,8 @@ object CollapseMotion {
 
     fun widthDipDp(travelDp: Float): Float = travelDp.coerceAtLeast(0f) * overshootFraction(WIDTH_DAMPING)
 
-    /** Pill content fades back in once the width spring has covered this share of its travel. */
-    const val PILL_CONTENT_HOLD_PROGRESS = 0.95f
+    /** Reveal the small clock while the shell completes its last stretch (no blank pause). */
+    const val PILL_CONTENT_HOLD_PROGRESS = 0.85f
 
     /** Pill content fade-in length, as a share of the base fade. */
     const val PILL_CONTENT_IN_SHARE = 0.6f
