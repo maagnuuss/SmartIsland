@@ -18,11 +18,11 @@ import org.json.JSONObject
 
 data class SmartIslandSettings(
     val enabled: Boolean = false,
-    val width: Float = 114f,
-    val height: Float = 30f,
+    val width: Float = 48f,
+    val height: Float = 36f,
     val xOffset: Float = 0f,
     val yOffset: Float = 8f,
-    val cornerRadius: Float = 15f,
+    val cornerRadius: Float = 18f,
     val opacity: Float = 1f,
     val pillColor: Long = 0xFF000000L,
     val batteryColor: Long = 0xFF66E59AL,
@@ -36,7 +36,7 @@ data class SmartIslandSettings(
     val bluetoothColor: Long = 0xFF2563EBL,
     val flashlightColor: Long = 0xFFF59E0BL,
     val screenRecordingColor: Long = 0xFFEF4444L,
-    val timerColor: Long = 0xFF4388FFL,
+    val timerColor: Long = 0xFFFFB340L,
     val stopwatchColor: Long = 0xFFFFB45BL,
     val enableAppShortcuts: Boolean = false,
     /** Pinned quick-launch apps, in the order the island grid shows them. */
@@ -164,7 +164,7 @@ data class SmartIslandSettings(
      * the pill to [contentPillWidthPercent] of its idle width when a card arrives and shrinks it back when the card
      * is put away.
      */
-    val contentPillSameAsIdle: Boolean = true,
+    val contentPillSameAsIdle: Boolean = false,
     val contentPillWidthPercent: Float = DEFAULT_CONTENT_PILL_PERCENT,
     /**
      * Landscape: the pill with a card on it against the pill that only carries the idle widgets (the landscape
@@ -779,9 +779,9 @@ data class SmartIslandSettings(
         const val BACKUP_FORMAT_VERSION = 1
 
         const val MIN_CONTENT_PILL_PERCENT = 100f
-        const val MAX_CONTENT_PILL_PERCENT = 250f
-        const val DEFAULT_CONTENT_PILL_PERCENT = 110f
-        const val MIN_WIDTH = 76f
+        const val MAX_CONTENT_PILL_PERCENT = 500f
+        const val DEFAULT_CONTENT_PILL_PERCENT = 410f
+        const val MIN_WIDTH = 32f
         const val MAX_WIDTH = 180f
         const val MIN_HEIGHT = 24f
         const val MAX_HEIGHT = 60f
