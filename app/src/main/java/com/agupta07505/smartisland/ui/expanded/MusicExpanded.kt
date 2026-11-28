@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.ui.expanded
 
+import com.agupta07505.smartisland.util.uiText
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -195,7 +197,7 @@ fun MusicExpanded(
         if (settings.enableMusicArtworkBackground && artworkImage != null) {
             Image(
                 bitmap = artworkImage,
-                contentDescription = "Album artwork background",
+                contentDescription = uiText(R.string.ui_cards_e_43, "Album artwork background"),
                 contentScale = ContentScale.Crop,
                 // Bicubic / mipmapped drawing; the default (low) filter shows hard pixels when a picture is scaled.
                 filterQuality = androidx.compose.ui.graphics.FilterQuality.High,
@@ -272,7 +274,7 @@ fun MusicExpanded(
             ) {
                 Column(Modifier.weight(1f)) {
                     Text(
-                        notification?.title?.takeIf { it.isNotBlank() } ?: "Song",
+                        notification?.title?.takeIf { it.isNotBlank() } ?: uiText(R.string.ui_cards_e_44, "Song"),
                         color = palette.text,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -285,7 +287,7 @@ fun MusicExpanded(
                     ) {
                         if (isExplicit) ExplicitBadge(palette.textSecondary)
                         Text(
-                            notification?.text?.takeIf { it.isNotBlank() } ?: notification?.appName ?: "Artist",
+                            notification?.text?.takeIf { it.isNotBlank() } ?: notification?.appName ?: uiText(R.string.ui_cards_e_45, "Artist"),
                             color = palette.textSecondary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -320,7 +322,7 @@ fun MusicExpanded(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 if (controls.hasPrevious) {
-                    MediaShadeIconButton(Icons.Rounded.SkipPrevious, "Previous", onClick = {
+                    MediaShadeIconButton(Icons.Rounded.SkipPrevious, uiText(R.string.ui_cards_e_46, "Previous"), onClick = {
                         resetTimer()
                         if (controller != null) {
                             runCatchingLogged("MusicExpanded", "Failed to skipToPrevious") {
@@ -382,7 +384,7 @@ fun MusicExpanded(
                     }
                 }
                 if (controls.hasNext) {
-                    MediaShadeIconButton(Icons.Rounded.SkipNext, "Next", onClick = {
+                    MediaShadeIconButton(Icons.Rounded.SkipNext, uiText(R.string.ui_cards_e_47, "Next"), onClick = {
                         resetTimer()
                         if (controller != null) {
                             runCatchingLogged("MusicExpanded", "Failed to skipToNext") {

@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.ui.expanded
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -68,14 +71,14 @@ fun LiveActivityExpanded(
 
     val (etaText, progressRatio, statusTitle, subStatusText) = remember(notification) {
         if (notification == null) {
-            Tuple4("Active", 0.65f, "Live Tracking", "Tracking in real-time")
+            Tuple4(uiText(R.string.ui_cards_e_34, "Active"), 0.65f, uiText(R.string.ui_cards_e_36, "Live Tracking"), uiText(R.string.ui_cards_e_37, "Tracking in real-time"))
         } else {
             val text = "${notification.title} ${notification.text}"
             val matcher = java.util.regex.Pattern.compile("(\\d+)\\s*(?:mins?|minutes?|min|m)\\b", java.util.regex.Pattern.CASE_INSENSITIVE).matcher(text)
-            val eta = if (matcher.find()) "${matcher.group(1)} min" else "Active"
+            val eta = if (matcher.find()) "${matcher.group(1)} min" else uiText(R.string.ui_cards_e_35, "Active")
             val pct = if (notification.progressMax > 0) (notification.progress.toFloat() / notification.progressMax.toFloat()).coerceIn(0.15f, 0.95f) else 0.65f
             val title = if (notification.title.isNotBlank()) notification.title else notification.appName
-            val sub = if (notification.text.isNotBlank()) notification.text else "Live activity update"
+            val sub = if (notification.text.isNotBlank()) notification.text else uiText(R.string.ui_cards_e_38, "Live activity update")
             Tuple4(eta, pct, title, sub)
         }
     }
@@ -224,9 +227,9 @@ fun LiveActivityExpanded(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text("Initial", color = LocalIslandPalette.current.textMuted, fontSize = 10.sp)
-                Text("Traveled ${(progressRatio * 100).toInt()}%", color = brandColor, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                Text("Destination", color = LocalIslandPalette.current.textMuted, fontSize = 10.sp)
+                Text(uiText(R.string.ui_cards_e_39, "Initial"), color = LocalIslandPalette.current.textMuted, fontSize = 10.sp)
+                Text(uiText(R.string.ui_cards_e_40, "Traveled ${(progressRatio * 100).toInt()}%", (progressRatio * 100).toInt()), color = brandColor, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                Text(uiText(R.string.ui_cards_e_41, "Destination"), color = LocalIslandPalette.current.textMuted, fontSize = 10.sp)
             }
         }
 
@@ -281,7 +284,7 @@ fun LiveActivityExpanded(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.KeyboardArrowDown,
-                    contentDescription = "Open App",
+                    contentDescription = uiText(R.string.ui_cards_e_42, "Open App"),
                     tint = LocalIslandPalette.current.text,
                     modifier = Modifier.size(16.dp)
                 )

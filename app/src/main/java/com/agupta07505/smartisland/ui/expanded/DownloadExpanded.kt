@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.ui.expanded
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -273,7 +276,7 @@ fun DownloadExpanded(
         // Speed / ETA read from the notification, or the measured speed of an estimated card
         val detailLine = listOfNotNull(
             notification.transferDetail.takeIf { it.isNotBlank() },
-            "Estimated from network speed".takeIf { notification.isEstimatedTransfer }
+            uiText(R.string.ui_cards_e_20, "Estimated from network speed").takeIf { notification.isEstimatedTransfer }
         ).joinToString(" · ")
         if (detailLine.isNotBlank()) {
             Text(
@@ -301,7 +304,7 @@ fun DownloadExpanded(
                                 if (action.pendingIntent != null) {
                                     triggerAction(context, notification.packageName, action.pendingIntent, action.title, notification.contentIntent)
                                 } else {
-                                    Toast.makeText(context, "Clicked: ${action.title}", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, uiText(R.string.ui_cards_e_21, "Clicked: ${action.title}", action.title), Toast.LENGTH_SHORT).show()
                                 }
                                 val repo = SmartIslandRepositories.notificationRepository(context)
                                 repo.removeNotification(notification.key)

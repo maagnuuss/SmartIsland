@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.ui.expanded
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -65,7 +68,7 @@ fun HotspotExpanded(
             .replace(Regex("""(?i)active\s*[•·.-]?\s*\d+\s*device.*"""), "")
             .replace(Regex("""(?i)\d+\s*device\s*connected"""), "")
             .trim()
-            .ifBlank { "Sharing mobile data" }
+            .ifBlank { uiText(R.string.ui_cards_e_26, "Sharing mobile data") }
     }
 
     // Only the buttons the hotspot notification itself has in the shade (e.g. "Turn off hotspot").
@@ -98,7 +101,7 @@ fun HotspotExpanded(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.WifiTethering,
-                    contentDescription = "Hotspot",
+                    contentDescription = uiText(R.string.ui_cards_e_27, "Hotspot"),
                     tint = Color.White,
                     modifier = Modifier.size(24.dp)
                 )
@@ -106,7 +109,7 @@ fun HotspotExpanded(
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Mobile Hotspot",
+                    text = uiText(R.string.ui_cards_e_28, "Mobile Hotspot"),
                     color = LocalIslandPalette.current.text,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -145,7 +148,7 @@ fun HotspotExpanded(
                             modifier = Modifier.size(12.dp)
                         )
                         Text(
-                            text = "Active",
+                            text = uiText(R.string.ui_cards_e_29, "Active"),
                             color = accentColor,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold
@@ -179,12 +182,12 @@ fun HotspotExpanded(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Devices,
-                        contentDescription = "Devices",
+                        contentDescription = uiText(R.string.ui_cards_e_30, "Devices"),
                         tint = accentColor,
                         modifier = Modifier.size(18.dp)
                     )
                     Text(
-                        text = "Connected Devices",
+                        text = uiText(R.string.ui_cards_e_31, "Connected Devices"),
                         color = LocalIslandPalette.current.text,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium

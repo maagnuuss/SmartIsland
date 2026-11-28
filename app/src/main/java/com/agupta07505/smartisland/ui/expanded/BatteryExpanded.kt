@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.ui.expanded
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import android.content.Context
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -88,15 +91,15 @@ fun BatteryExpanded(
 
     val timeText = remember(pct, visual) {
         if (visual == BatteryVisual.PluggedIn) {
-            "Charger connected"
+            uiText(R.string.ui_cards_e_3, "Charger connected")
         } else if (visual == BatteryVisual.PluggedOut) {
-            "Running on battery"
+            uiText(R.string.ui_cards_e_4, "Running on battery")
         } else if (visual == BatteryVisual.Full) {
-            "Battery full"
+            uiText(R.string.ui_cards_e_5, "Battery full")
         } else if (visual == BatteryVisual.Saver) {
-            "Power Saver active"
+            uiText(R.string.ui_cards_e_6, "Power Saver active")
         } else if (visual == BatteryVisual.Low) {
-            "Connect charger"
+            uiText(R.string.ui_cards_e_7, "Connect charger")
         } else {
             val batteryManager = context.getSystemService(Context.BATTERY_SERVICE) as? android.os.BatteryManager
             val remainingMs = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
@@ -147,11 +150,11 @@ fun BatteryExpanded(
             Column {
                 Text(
                     text = notification.title.takeIf { it.isNotBlank() } ?: when (visual) {
-                        BatteryVisual.Saver -> "Battery Saver ON"
-                        BatteryVisual.Low -> "Low Battery"
-                        BatteryVisual.PluggedIn -> "Plugged in"
-                        BatteryVisual.PluggedOut -> "Unplugged"
-                        BatteryVisual.Full -> "Fully Charged"
+                        BatteryVisual.Saver -> uiText(R.string.ui_cards_e_8, "Battery Saver ON")
+                        BatteryVisual.Low -> uiText(R.string.ui_cards_e_9, "Low Battery")
+                        BatteryVisual.PluggedIn -> uiText(R.string.ui_cards_e_10, "Plugged in")
+                        BatteryVisual.PluggedOut -> uiText(R.string.ui_cards_e_11, "Unplugged")
+                        BatteryVisual.Full -> uiText(R.string.ui_cards_e_12, "Fully Charged")
                     },
                     color = LocalIslandPalette.current.text,
                     fontWeight = FontWeight.SemiBold,

@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.ui.expanded
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -170,7 +173,7 @@ fun RecorderCard(
                 Spacer(Modifier.height(2.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = if (isPaused) "Paused • " else "$statusLabel • ",
+                        text = if (isPaused) uiText(R.string.ui_cards_e_64, "Paused • ") else "$statusLabel • ",
                         color = LocalIslandPalette.current.textMuted,
                         fontSize = 12.sp
                     )
@@ -202,7 +205,7 @@ fun RecorderCard(
                 ) {
                     Icon(
                         imageVector = if (isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause,
-                        contentDescription = toggleAction.title.ifBlank { if (isPaused) "Resume" else "Pause" },
+                        contentDescription = toggleAction.title.ifBlank { if (isPaused) uiText(R.string.ui_cards_e_65, "Resume") else uiText(R.string.ui_cards_e_66, "Pause") },
                         tint = LocalIslandPalette.current.text,
                         modifier = Modifier.size(20.dp)
                     )
@@ -233,7 +236,11 @@ fun RecorderCard(
                             modifier = Modifier.size(16.dp)
                         )
                         Text(
-                            text = recorderSaveLabel(stopAction.title),
+                            text = when (val actionLabel = recorderSaveLabel(stopAction.title)) {
+                                "Save" -> uiText(R.string.ui_cards_e_67, "Save")
+                                "Stop" -> uiText(R.string.ui_cards_e_68, "Stop")
+                                else -> actionLabel
+                            },
                             color = Color.White,
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Bold,

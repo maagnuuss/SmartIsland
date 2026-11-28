@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.ui
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import com.agupta07505.smartisland.util.HotspotUtil
 import com.agupta07505.smartisland.util.TimerStopwatchParser
 import com.agupta07505.smartisland.ui.components.BatteryCutoutBadge
@@ -184,7 +187,7 @@ fun IslandCollapsedContent(
                     ) {
                         Icon(
                             com.agupta07505.smartisland.ui.expanded.connectivityLeadingIcon(notification?.category),
-                            contentDescription = "Connection",
+                            contentDescription = uiText(R.string.ui_cards_e_72, "Connection"),
                             tint = connectionAccent,
                             modifier = Modifier.size(14.dp)
                         )
@@ -200,7 +203,7 @@ fun IslandCollapsedContent(
                     ) {
                         Icon(
                             Icons.Rounded.FlashlightOn,
-                            contentDescription = "Flashlight",
+                            contentDescription = uiText(R.string.ui_cards_e_74, "Flashlight"),
                             tint = Color(settings.flashlightColor),
                             modifier = Modifier.size(14.dp)
                         )
@@ -244,7 +247,7 @@ fun IslandCollapsedContent(
                 IslandMode.IncomingCall -> {
                     if (notification?.isCallRinging == true || notification?.isCallConnecting == true) {
                         Text(
-                            text = notification?.callStatusText?.takeIf { it.isNotBlank() } ?: "Ringing...",
+                            text = notification?.callStatusText?.takeIf { it.isNotBlank() } ?: uiText(R.string.ui_cards_e_75, "Ringing..."),
                             color = Color(settings.callColor),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold
@@ -333,7 +336,7 @@ internal fun HotspotCollapsedGlyph(notification: IslandNotification?, settings: 
     ) {
         Icon(
             imageVector = Icons.Rounded.WifiTethering,
-            contentDescription = "Hotspot",
+            contentDescription = uiText(R.string.ui_cards_e_76, "Hotspot"),
             tint = hotspotColor,
             modifier = Modifier.size(15.dp)
         )
@@ -566,15 +569,15 @@ private fun LiveActivityCollapsedRight(notification: IslandNotification?, settin
         }
     }
     val etaText = remember(notification) {
-        if (notification == null) return@remember "Active"
+        if (notification == null) return@remember uiText(R.string.ui_cards_e_77, "Active")
         val text = "${notification.title} ${notification.text}"
         val matcher = java.util.regex.Pattern.compile("(\\d+)\\s*(?:mins?|minutes?|min|m)\\b", java.util.regex.Pattern.CASE_INSENSITIVE).matcher(text)
         if (matcher.find()) {
             "${matcher.group(1)} min"
         } else if (text.lowercase().contains("arrived")) {
-            "Arrived"
+            uiText(R.string.ui_cards_e_79, "Arrived")
         } else {
-            "Active"
+            uiText(R.string.ui_cards_e_78, "Active")
         }
     }
 
@@ -607,14 +610,14 @@ internal fun NavigationCollapsedGlyph(notification: IslandNotification?, setting
     if (turnDirection == com.agupta07505.smartisland.util.TurnDirection.DESTINATION) {
         Icon(
             imageVector = Icons.Rounded.LocationOn,
-            contentDescription = "Destination",
+            contentDescription = uiText(R.string.ui_cards_e_80, "Destination"),
             tint = navColor,
             modifier = Modifier.size(18.dp)
         )
     } else {
         Icon(
             imageVector = Icons.Rounded.Navigation,
-            contentDescription = "Turn direction",
+            contentDescription = uiText(R.string.ui_cards_e_81, "Turn direction"),
             tint = navColor,
             modifier = Modifier
                 .size(18.dp)
@@ -631,7 +634,7 @@ private fun NavigationCollapsedRight(notification: IslandNotification?, settings
         val text = notification.text
         val pattern = java.util.regex.Pattern.compile("(\\d+(?:\\.\\d+)?)\\s*(?:m|km|ft|mi|miles?|meters?)\\b", java.util.regex.Pattern.CASE_INSENSITIVE)
         val matcher = pattern.matcher("$title $text")
-        if (matcher.find()) matcher.group(0) else "In 200 m"
+        if (matcher.find()) matcher.group(0) else uiText(R.string.ui_cards_e_82, "In 200 m")
     }
 
     Text(
@@ -861,7 +864,7 @@ internal fun TimerCollapsedGlyph(notification: IslandNotification?, settings: Sm
     ) {
         Icon(
             imageVector = Icons.Rounded.HourglassBottom,
-            contentDescription = "Timer",
+            contentDescription = uiText(R.string.ui_cards_e_83, "Timer"),
             tint = timerColor,
             modifier = Modifier
                 .size(13.dp)
@@ -898,7 +901,7 @@ internal fun StopwatchCollapsedGlyph(notification: IslandNotification?, settings
     ) {
         Icon(
             imageVector = Icons.Rounded.AvTimer,
-            contentDescription = "Stopwatch",
+            contentDescription = uiText(R.string.ui_cards_e_84, "Stopwatch"),
             tint = stopwatchColor,
             modifier = Modifier
                 .size(14.dp)
@@ -1153,7 +1156,7 @@ fun BluetoothCollapsedRight(
     ) {
         com.agupta07505.smartisland.ui.expanded.SlashableIcon(
             imageVector = com.agupta07505.smartisland.ui.expanded.connectivityIcon(notification?.category),
-            contentDescription = "Connection",
+            contentDescription = uiText(R.string.ui_cards_e_73, "Connection"),
             tint = com.agupta07505.smartisland.ui.expanded.connectivityAccent(notification?.category, settings.bluetoothColor),
             slashed = com.agupta07505.smartisland.ui.expanded.isUnpluggedWired(notification?.category),
             modifier = Modifier.size(20.dp)
@@ -1161,7 +1164,7 @@ fun BluetoothCollapsedRight(
     } else if (!settings.showBluetoothBattery || batteryLevel == null) {
         Image(
             painter = painterResource(id = com.agupta07505.smartisland.R.drawable.ic_bluetooth_device),
-            contentDescription = "Bluetooth Device",
+            contentDescription = uiText(R.string.ui_cards_e_85, "Bluetooth Device"),
             modifier = Modifier
                 .size(20.dp)
                 .clip(CircleShape)
@@ -1201,7 +1204,7 @@ fun BluetoothCollapsedRight(
                     }
                     Icon(
                         imageVector = batteryIcon,
-                        contentDescription = "Battery",
+                        contentDescription = uiText(R.string.ui_cards_e_86, "Battery"),
                         tint = batteryColor,
                         modifier = Modifier.size(13.dp)
                     )
@@ -1222,7 +1225,7 @@ fun BluetoothCollapsedRight(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Headphones,
-                        contentDescription = "Earbuds",
+                        contentDescription = uiText(R.string.ui_cards_e_87, "Earbuds"),
                         tint = Color(settings.bluetoothColor),
                         modifier = Modifier.size(13.dp)
                     )

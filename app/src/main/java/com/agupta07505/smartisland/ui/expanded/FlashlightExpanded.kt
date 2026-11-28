@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.ui.expanded
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import android.content.Context
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
@@ -73,7 +76,7 @@ fun FlashlightExpanded(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.FlashlightOn,
-                    contentDescription = "Flashlight Active",
+                    contentDescription = uiText(R.string.ui_cards_e_22, "Flashlight Active"),
                     tint = torchColor,
                     modifier = Modifier.size(24.dp)
                 )
@@ -81,7 +84,7 @@ fun FlashlightExpanded(
 
             Column {
                 Text(
-                    text = "Flashlight ON",
+                    text = uiText(R.string.ui_cards_e_23, "Flashlight ON"),
                     color = LocalIslandPalette.current.text,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold
@@ -96,7 +99,7 @@ fun FlashlightExpanded(
                     )
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        text = "Torch Active",
+                        text = uiText(R.string.ui_cards_e_24, "Torch Active"),
                         color = torchColor,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold
@@ -117,7 +120,7 @@ fun FlashlightExpanded(
             )
         ) {
             Text(
-                text = "Turn Off",
+                text = uiText(R.string.ui_cards_e_25, "Turn Off"),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold
             )

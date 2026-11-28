@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.ui.expanded
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import android.app.ActivityOptions
 import android.app.RemoteInput
 import android.content.Intent
@@ -128,7 +131,7 @@ fun NotificationExpanded(
     val textScrollState = rememberScrollState()
     // The reader's scrolling is reported so a finger that only stops a fling is not taken for a tap (island gestures).
     if (!frozen) ReportReaderScroll(textScrollState)
-    val shortText = notification?.text?.takeIf { it.isNotBlank() } ?: "New activity"
+    val shortText = notification?.text?.takeIf { it.isNotBlank() } ?: uiText(R.string.ui_cards_e_52, "New activity")
     val fullText = expandableNotificationText(shortText, notification?.bigText.orEmpty())
     val mediaList = notification?.media.orEmpty()
     val hasMedia = mediaList.isNotEmpty()
@@ -273,7 +276,7 @@ fun NotificationExpanded(
                     )
             ) {
                 Text(
-                    text = notification?.title?.takeIf { it.isNotBlank() } ?: notification?.appName ?: "Notification",
+                    text = notification?.title?.takeIf { it.isNotBlank() } ?: notification?.appName ?: uiText(R.string.ui_cards_e_53, "Notification"),
                     color = LocalIslandPalette.current.text,
                     maxLines = if (textExpanded) Int.MAX_VALUE else 1,
                     overflow = TextOverflow.Ellipsis,
@@ -396,7 +399,7 @@ fun NotificationExpanded(
                             }
                         }
                     } else {
-                        Toast.makeText(context, "Reply sent: $replyText", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, uiText(R.string.ui_cards_e_54, "Reply sent: $replyText", replyText), Toast.LENGTH_SHORT).show()
                     }
                     val repo = SmartIslandRepositories.notificationRepository(context)
                     replyDrafts.clear(notification.key)
@@ -455,7 +458,7 @@ fun NotificationExpanded(
                         decorationBox = { innerTextField ->
                             if (replyText.isEmpty()) {
                                 Text(
-                                    text = "Reply to ${notification.title.ifBlank { notification.appName }}...",
+                                    text = uiText(R.string.ui_cards_e_55, "Reply to ${notification.title.ifBlank { notification.appName }}...", notification.title.ifBlank { notification.appName }),
                                     color = LocalIslandPalette.current.placeholder,
                                     fontSize = 12.sp
                                 )
@@ -482,7 +485,7 @@ fun NotificationExpanded(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.Send,
-                        contentDescription = "Send Reply",
+                        contentDescription = uiText(R.string.ui_cards_e_56, "Send Reply"),
                         tint = if (replyText.isNotBlank()) Color.White else LocalIslandPalette.current.textTertiary,
                         modifier = Modifier.size(16.dp)
                     )
@@ -502,7 +505,7 @@ fun NotificationExpanded(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Close,
-                        contentDescription = "Cancel",
+                        contentDescription = uiText(R.string.ui_cards_e_57, "Cancel"),
                         tint = LocalIslandPalette.current.textTertiary,
                         modifier = Modifier.size(16.dp)
                     )
@@ -534,7 +537,7 @@ fun NotificationExpanded(
                                             if (action.pendingIntent != null) {
                                                 triggerAction(context, notification.packageName, action.pendingIntent, action.title, notification.contentIntent)
                                             } else {
-                                                Toast.makeText(context, "Clicked: ${action.title}", Toast.LENGTH_SHORT).show()
+                                                Toast.makeText(context, uiText(R.string.ui_cards_e_58, "Clicked: ${action.title}", action.title), Toast.LENGTH_SHORT).show()
                                             }
                                             val repo = SmartIslandRepositories.notificationRepository(context)
                                             repo.removeNotification(notification.key)
@@ -576,7 +579,7 @@ fun NotificationExpanded(
                     ) {
                         Icon(
                             imageVector = if (textExpanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
-                            contentDescription = if (textExpanded) "Show less" else "Show more",
+                            contentDescription = if (textExpanded) uiText(R.string.ui_cards_e_59, "Show less") else uiText(R.string.ui_cards_e_60, "Show more"),
                             tint = LocalIslandPalette.current.text,
                             modifier = Modifier.size(16.dp)
                         )
@@ -647,7 +650,7 @@ internal fun ExpandedMediaViewer(
         ) {
             Icon(
                 imageVector = Icons.Rounded.KeyboardArrowUp,
-                contentDescription = "Close picture",
+                contentDescription = uiText(R.string.ui_cards_e_61, "Close picture"),
                 tint = Color.White,
                 modifier = Modifier.size(22.dp)
             )

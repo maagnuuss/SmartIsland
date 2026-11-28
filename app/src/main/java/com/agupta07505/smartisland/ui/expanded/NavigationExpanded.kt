@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.ui.expanded
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -64,9 +67,9 @@ fun NavigationExpanded(
     val card = remember(notification) {
         if (notification == null) {
             NavigationCardText(
-                distance = "In 300 m",
-                instruction = "Turn left onto MG Road",
-                detail = "Stay in the left lane",
+                distance = uiText(R.string.ui_cards_e_48, "In 300 m"),
+                instruction = uiText(R.string.ui_cards_e_49, "Turn left onto MG Road"),
+                detail = uiText(R.string.ui_cards_e_50, "Stay in the left lane"),
                 eta = "24 min remaining \u2022 8.5 km"
             )
         } else {
@@ -143,7 +146,7 @@ fun NavigationExpanded(
                     fontWeight = FontWeight.SemiBold
                 )
                 Text(
-                    text = card.eta.ifEmpty { "Turn-by-turn guidance" },
+                    text = card.eta.ifEmpty { uiText(R.string.ui_cards_e_51, "Turn-by-turn guidance") },
                     color = LocalIslandPalette.current.textSecondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
