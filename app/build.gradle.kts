@@ -52,6 +52,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Keep local test builds separate from the original signed app.
+            applicationIdSuffix = ".dev"
+        }
         release {
             if (hasReleaseSigning) {
                 signingConfig = signingConfigs.getByName("release")
