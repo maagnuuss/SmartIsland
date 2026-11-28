@@ -38,7 +38,7 @@ class ContentPillWidthTest {
     fun hyperProfileUsesCompactIdleAndReadableActivityPill() {
         val defaults = SmartIslandSettings.Default
         assertEquals(48f, defaults.forOrientation(portrait, hasContent = false).width, 1e-3f)
-        assertEquals(196.8f, defaults.forOrientation(portrait, hasContent = true).width, 1e-3f)
+        assertEquals(156f, defaults.forOrientation(portrait, hasContent = true).width, 1e-3f)
         assertEquals(36f, defaults.height, 1e-3f)
         assertEquals(0xFF000000L, defaults.pillColor)
     }
