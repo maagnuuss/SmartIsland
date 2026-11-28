@@ -520,9 +520,10 @@ fun IslandOverlayView(
 
             // A small white handle at the bottom of the expanded island: pull it down to open the notification in a floating window.
             FloatingWindowHandle(
-                // Floating window off in settings: no white pill and no pull / squeeze animation at all.
-                enabled = settings.floatingWindowEnabled && expanded && !pickerSideBySide && !isInputActive && activeNotification != null,
-                visible = settings.floatingWindowEnabled && !pickerSideBySide && !isInputActive && activeNotification != null,
+                // HyperIsland's bottom grabber also closes on tap. The optional floating-window pull stays separate.
+                enabled = expanded && !pickerSideBySide && !isInputActive && activeNotification != null,
+                visible = !pickerSideBySide && !isInputActive && activeNotification != null,
+                allowFloatingWindow = settings.floatingWindowEnabled,
                 fade = { layout.expandedAlpha },
                 cb = cb,
                 ui = ui
