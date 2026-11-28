@@ -219,7 +219,7 @@ internal fun Modifier.islandMainGestures(
                             touchInCentreBand = inCentreBand,
                             pillHasContent = pillHasContent
                         )
-                        val longPress = SwipeAction.fromId(cb.currentSettings.longPressAction, SwipeAction.TogglePill)
+                        val longPress = SwipeAction.fromId(cb.currentSettings.longPressAction, SwipeAction.None)
                         if (opensApps) {
                             // Blocks any swipe action for the rest of this touch. No buzz: opening the shortcuts is silent.
                             pillGestureTriggered = true
@@ -511,7 +511,7 @@ internal fun Modifier.islandMainGestures(
                                     (stepsActive || com.agupta07505.smartisland.model.FIXED_EXPANDED_SWIPE_DOWN_ACTION != SwipeAction.None)
                             } else {
                                 !pillGestureTriggered && cb.currentSettings.enablePillSwipeActions &&
-                                    com.agupta07505.smartisland.model.FIXED_PILL_SWIPE_DOWN_ACTION != SwipeAction.None
+                                    SwipeAction.fromId(cb.currentSettings.pillSwipeDownAction, SwipeAction.None) != SwipeAction.None
                             } && sensitivity.isVertical(dragAccumulatorX, dragAccumulatorY)
                             ui.swipeDownPull = if (pullAllowed && stepMode != 1 && stepMode != -1) {
                                 SwipeDownPull.progress(
@@ -585,15 +585,13 @@ internal fun Modifier.islandMainGestures(
                                     dragAccumulatorY.coerceAtLeast(-DRAG_MAX_OFFSET_DP * displayMetrics.density)
                                 }
                             } else {
-                                ui.pillDragOffsetX = softFollow(dragAccumulatorX, 0.35f, 24f * displayMetrics.density)
+                                ui.pillDragOffsetX = 0f // HyperIsland: content and camera cutout stay locked while swiping
                                 ui.dragOffset = softFollow(
                                     dragAccumulatorY, 0.35f, SwipeFeel.PILL_LEAN_Y_MAX_DP * displayMetrics.density
                                 )
 
                                 val pillHorizontal = sensitivity.isHorizontal(dragAccumulatorX, dragAccumulatorY)
-                                ui.pillContentDragX = if (pillHorizontal) {
-                                    softFollow(dragAccumulatorX, PILL_CONTENT_FOLLOW, maxSlidePx)
-                                } else 0f
+                                ui.pillContentDragX = 0f // Never drag numbers/icons through the physical camera hole
                                 // A swipe on the pill keeps the secondary cutout's auto-merge timer (and the auto-
                                 // hide timer) restarting while the finger moves, at most every
                                 // PILL_SWIPE_TOUCH_GAP_MS (each touch() restarts the countdown coroutines, so it is
@@ -743,9 +741,16 @@ private fun commitPillSwipe(
         PillSwipeDirection.Left -> SwipeAction.fromId(settings.pillSwipeLeftAction, SwipeAction.PreviousNotification)
         PillSwipeDirection.Right -> SwipeAction.fromId(settings.pillSwipeRightAction, SwipeAction.NextNotification)
         PillSwipeDirection.Up -> SwipeAction.fromId(settings.pillSwipeUpAction, SwipeAction.DismissCurrent)
-        PillSwipeDirection.Down -> com.agupta07505.smartisland.model.FIXED_PILL_SWIPE_DOWN_ACTION
+        PillSwipeDirection.Down -> SwipeAction.fromId(settings.pillSwipeDownAction, SwipeAction.None)
     }
     val sideways = direction == PillSwipeDirection.Left || direction == PillSwipeDirection.Right
+    // Xiaomi-style reversible hide: when a single card was swiped into the
+    // camera cutout, a second sideways swipe brings it back. Tapping/holding
+    // and swiping down do not reveal it.
+    if (sideways && cb.currentNotifications.isEmpty() && cb.currentHasIdleStoredCards) {
+        cb.currentOnRevealIdleCards()
+        return
+    }
     // Idle widgets on the pill with no card: left = the next widget, right = the previous one.
     if (sideways && cb.currentNotifications.isEmpty() && ui.idleWidgetCycle != null) {
         val changed = ui.idleWidgetCycle?.invoke(direction == PillSwipeDirection.Left) == true
