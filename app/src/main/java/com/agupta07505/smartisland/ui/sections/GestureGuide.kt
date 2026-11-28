@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.ui.sections
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -69,7 +72,7 @@ private data class GestureGroup(val title: String, val note: String?, val lines:
 
 @Composable
 private fun actionText(id: String, default: SwipeAction, enabled: Boolean): String =
-    if (!enabled) "Desactivado (ajuste anterior)" else getSwipeActionTitle(SwipeAction.fromId(id, default))
+    if (!enabled) uiText(R.string.ui_bilingual_a_132, "Off (switched off above)") else getSwipeActionTitle(SwipeAction.fromId(id, default))
 
 @Composable
 private fun gestureGroups(settings: SmartIslandSettings): List<GestureGroup> {
@@ -85,7 +88,7 @@ private fun gestureGroups(settings: SmartIslandSettings): List<GestureGroup> {
     }
     return listOf(
         GestureGroup(
-            title = "Isla contraída (cápsula)",
+            title = uiText(R.string.ui_bilingual_a_133, "Collapsed island (the pill)"),
             note = "Three touch areas: the glyph on the left, the glyph-free middle band over the camera spot, and the glyph or value on the right. Swipes follow your finger. Pull back before letting go to cancel.",
             lines = listOf(
                 GestureLine(Icons.Rounded.TouchApp, "Tap a glyph (left or right)", "Expands that event. On an auto-hidden pill it brings the pill back."),
@@ -95,15 +98,15 @@ private fun gestureGroups(settings: SmartIslandSettings): List<GestureGroup> {
                         "With only an idle widget or nothing on the pill: brings back cards the idle timeout put away, when there are any. " +
                         "Landscape: the pill is not over the camera, so the whole pill expands."
                 ),
-                GestureLine(Icons.Rounded.Swipe, "Deslizar a la izquierda", actionText(settings.pillSwipeLeftAction, SwipeAction.PreviousNotification, pill)),
-                GestureLine(Icons.Rounded.Swipe, "Deslizar a la derecha", actionText(settings.pillSwipeRightAction, SwipeAction.NextNotification, pill)),
-                GestureLine(Icons.Rounded.ArrowUpward, "Deslizar hacia arriba", actionText(settings.pillSwipeUpAction, SwipeAction.DismissCurrent, pill)),
-                GestureLine(Icons.Rounded.ArrowDownward, "Deslizar hacia abajo", "Expands the island (fixed, cannot be changed)."),
-                GestureLine(Icons.Rounded.TouchApp, "Mantener pulsado", longPressText),
+                GestureLine(Icons.Rounded.Swipe, uiText(R.string.ui_bilingual_a_134, "Swipe left"), actionText(settings.pillSwipeLeftAction, SwipeAction.PreviousNotification, pill)),
+                GestureLine(Icons.Rounded.Swipe, uiText(R.string.ui_bilingual_a_135, "Swipe right"), actionText(settings.pillSwipeRightAction, SwipeAction.NextNotification, pill)),
+                GestureLine(Icons.Rounded.ArrowUpward, uiText(R.string.ui_bilingual_a_136, "Swipe up"), actionText(settings.pillSwipeUpAction, SwipeAction.DismissCurrent, pill)),
+                GestureLine(Icons.Rounded.ArrowDownward, uiText(R.string.ui_bilingual_a_137, "Swipe down"), "Expands the island (fixed, cannot be changed)."),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_bilingual_a_138, "Long press"), longPressText),
             )
         ),
         GestureGroup(
-            title = "Orificio de la cámara",
+            title = uiText(R.string.ui_bilingual_a_139, "Camera hole"),
             note = "Where the pill's middle band does not reach the real camera hole, the hole sits outside the pill and gets its own touch target (at least finger-sized). If the band covers the hole, the band rules above apply. Notch mode counts as covering: the pill is the notch.",
             lines = listOf(
                 GestureLine(Icons.Rounded.TouchApp, "Tap the camera hole", "Nothing. Only a long press is handled there, so a stray tap on the hole never expands or closes anything."),
@@ -112,7 +115,7 @@ private fun gestureGroups(settings: SmartIslandSettings): List<GestureGroup> {
             )
         ),
         GestureGroup(
-            title = "Segunda y tercera cápsula",
+            title = uiText(R.string.ui_bilingual_a_140, "Second and third pill"),
             note = "The smaller pills beside the main one that show other events. Expanded, the second pill sits on the camera spot.",
             lines = listOf(
                 GestureLine(Icons.Rounded.TouchApp, "Tap the second pill", "Brings that event to the main pill and expands the island if it was collapsed."),
@@ -122,15 +125,15 @@ private fun gestureGroups(settings: SmartIslandSettings): List<GestureGroup> {
             )
         ),
         GestureGroup(
-            title = "Burbuja en reposo",
+            title = uiText(R.string.ui_bilingual_a_141, "Idle circle"),
             note = "The small circle that stays when there are no cards, mostly seen in landscape. Portrait has no separate circle: the middle band of the pill does its job.",
             lines = listOf(
-                GestureLine(Icons.Rounded.TouchApp, "Tocar", "Brings back cards that the idle timeout put away. Landscape, while a card is on the island, the circle stays as a small control: one tap puts every card away at once and the circle swells, then settles."),
-                GestureLine(Icons.Rounded.TouchApp, "Mantener pulsado", "$longPressTitle (hides or shows the pill by default). It never opens the quick-launch apps."),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_bilingual_a_142, "Tap"), "Brings back cards that the idle timeout put away. Landscape, while a card is on the island, the circle stays as a small control: one tap puts every card away at once and the circle swells, then settles."),
+                GestureLine(Icons.Rounded.TouchApp, uiText(R.string.ui_bilingual_a_138, "Long press"), "$longPressTitle (hides or shows the pill by default). It never opens the quick-launch apps."),
             )
         ),
         GestureGroup(
-            title = "Widgets en reposo (reloj, tiempo y otros)",
+            title = uiText(R.string.ui_bilingual_a_143, "Idle widgets (clock, weather and the rest)"),
             note = "Shown on the pill when no card is.",
             lines = listOf(
                 GestureLine(Icons.Rounded.TouchApp, "Tap the glyph or the value", "Grows the pill into the small widget island. Tap again to close it."),
@@ -140,41 +143,41 @@ private fun gestureGroups(settings: SmartIslandSettings): List<GestureGroup> {
             )
         ),
         GestureGroup(
-            title = "Cápsula oculta",
+            title = uiText(R.string.ui_bilingual_a_144, "Hidden pill"),
             note = "After a long press hides it, or when Auto-hide has tucked it away. Its spot stays touchable.",
             lines = listOf(
                 GestureLine(Icons.Rounded.TouchApp, "Tap its spot", "Auto-hidden: brings the pill back. Idle with cards put away: brings them back. Cards on the island: expands."),
             )
         ),
         GestureGroup(
-            title = "Tarjeta expandida",
+            title = uiText(R.string.ui_bilingual_a_145, "Expanded card"),
             note = "Touch anywhere on the open card.",
             lines = listOf(
                 GestureLine(Icons.Rounded.TouchApp, "Tap the card", "Opens the app the card came from."),
                 GestureLine(Icons.Rounded.TouchApp, "Tap the middle of the top edge", "Portrait: that is the camera spot. It closes the island with the second pill's merge, then puts the cards away. A long press there runs $longPressTitle. The glyphs on either side keep switching cards."),
                 GestureLine(Icons.Rounded.TouchApp, "Tap outside the card", "Closes things in order: an open picture first, then an open sibling list, then the island collapses back into the pill."),
-                GestureLine(Icons.Rounded.ArrowUpward, "Deslizar hacia arriba", actionText(settings.swipeUpAction, SwipeAction.DismissCurrent, card) + ". Inside a card with several steps it goes back one step first."),
-                GestureLine(Icons.Rounded.DeleteSweep, "Mantener pulsado y deslizar hacia arriba", actionText(settings.swipeHoldUpAction, SwipeAction.DismissAll, card) + ". Hold about 300 ms until you feel the pulse, then swipe."),
-                GestureLine(Icons.Rounded.ArrowDownward, "Deslizar hacia abajo", "Opens expandable text, a picture or a sticker when the card has one; otherwise nothing (fixed)."),
-                GestureLine(Icons.Rounded.Swipe, "Deslizar a la izquierda", actionText(settings.swipeLeftAction, SwipeAction.None, card)),
-                GestureLine(Icons.Rounded.Swipe, "Deslizar a la derecha", actionText(settings.swipeRightAction, SwipeAction.None, card)),
+                GestureLine(Icons.Rounded.ArrowUpward, uiText(R.string.ui_bilingual_a_136, "Swipe up"), actionText(settings.swipeUpAction, SwipeAction.DismissCurrent, card) + ". Inside a card with several steps it goes back one step first."),
+                GestureLine(Icons.Rounded.DeleteSweep, uiText(R.string.ui_bilingual_a_146, "Hold, then swipe up"), actionText(settings.swipeHoldUpAction, SwipeAction.DismissAll, card) + ". Hold about 300 ms until you feel the pulse, then swipe."),
+                GestureLine(Icons.Rounded.ArrowDownward, uiText(R.string.ui_bilingual_a_137, "Swipe down"), "Opens expandable text, a picture or a sticker when the card has one; otherwise nothing (fixed)."),
+                GestureLine(Icons.Rounded.Swipe, uiText(R.string.ui_bilingual_a_134, "Swipe left"), actionText(settings.swipeLeftAction, SwipeAction.None, card)),
+                GestureLine(Icons.Rounded.Swipe, uiText(R.string.ui_bilingual_a_135, "Swipe right"), actionText(settings.swipeRightAction, SwipeAction.None, card)),
                 GestureLine(Icons.Rounded.ArrowDownward, "Pull the handle", "The handle at the card's bottom edge opens the floating window with a longer, calmer pull (when Floating window is on)."),
             )
         ),
         GestureGroup(
-            title = "Etapas de la tarjeta: texto, imágenes y stickers",
+            title = uiText(R.string.ui_bilingual_a_147, "Card steps: long text, pictures, stickers"),
             note = "Step by step: text, preview (last text and last picture), reader (all text and thumbnails), then the picture. Stickers have no steps. In these steps the normal swipe actions are off.",
             lines = listOf(
                 GestureLine(Icons.Rounded.TouchApp, "Tap the arrow", "Opens the next step. The arrow beside a thumbnail opens that picture at full size."),
-                GestureLine(Icons.Rounded.ArrowDownward, "Deslizar hacia abajo", "One step deeper. The island follows your finger and finishes the step when you pass the halfway point."),
-                GestureLine(Icons.Rounded.ArrowUpward, "Deslizar hacia arriba", "One step back, and it never dismisses the card. The island stays in place."),
+                GestureLine(Icons.Rounded.ArrowDownward, uiText(R.string.ui_bilingual_a_137, "Swipe down"), "One step deeper. The island follows your finger and finishes the step when you pass the halfway point."),
+                GestureLine(Icons.Rounded.ArrowUpward, uiText(R.string.ui_bilingual_a_136, "Swipe up"), "One step back, and it never dismisses the card. The island stays in place."),
                 GestureLine(Icons.Rounded.Swipe, "Swipe left or right", "Nothing, and not mistaken for a tap either."),
                 GestureLine(Icons.Rounded.TouchApp, "Tap a picture in the picker", "Opens it. With two or more pictures the picker's own taps stay with it; the card's tap does not open the app there."),
                 GestureLine(Icons.Rounded.ArrowUpward, "Scroll the reader text", "A drag the text consumes is its own and fires nothing else. Stopping a flinging reader with a touch is never a tap."),
             )
         ),
         GestureGroup(
-            title = "Lista de tarjetas de la misma aplicación",
+            title = uiText(R.string.ui_bilingual_a_148, "Sibling list (cards from the same app)"),
             note = "Opened by the second pill while the card has siblings.",
             lines = listOf(
                 GestureLine(Icons.Rounded.TouchApp, "Tap a row", "Shows that card."),
@@ -183,7 +186,7 @@ private fun gestureGroups(settings: SmartIslandSettings): List<GestureGroup> {
             )
         ),
         GestureGroup(
-            title = "Ventana de acceso rápido",
+            title = uiText(R.string.ui_bilingual_a_149, "Quick-launch window"),
             note = "Opened by the long press above (App Shortcuts must be on). With no cards on the island, any drag in it belongs to the window.",
             lines = listOf(
                 GestureLine(Icons.Rounded.ArrowUpward, "Swipe up or down", "Switches between your apps and the Utilities page, and loops."),
@@ -194,7 +197,7 @@ private fun gestureGroups(settings: SmartIslandSettings): List<GestureGroup> {
             )
         ),
         GestureGroup(
-            title = "Panel de herramientas",
+            title = uiText(R.string.ui_bilingual_a_150, "Utilities page"),
             note = null,
             lines = listOf(
                 GestureLine(Icons.Rounded.TouchApp, "Tap a tile", "Runs it: flashlight, Wi-Fi, timer, stopwatch and the rest. The timer asks for a length first."),
@@ -219,9 +222,9 @@ fun GestureReferenceCard(settings: SmartIslandSettings) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 IconBadge(Icons.Rounded.Gesture, size = 36)
                 Column {
-                    Text("Todos los gestos", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(uiText(R.string.ui_bilingual_a_151, "All gestures"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Text(
-                        "Consulta la acción de cada gesto. Puedes cambiarlas en las tarjetas anteriores.",
+                        uiText(R.string.ui_bilingual_a_152, "What every touch does right now. Change the actions in the cards above."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -273,76 +276,76 @@ private fun tourSteps(settings: SmartIslandSettings): List<TourStep> {
     val cardHold = getSwipeActionTitle(SwipeAction.fromId(settings.swipeHoldUpAction, SwipeAction.DismissAll))
     return listOf(
         TourStep(
-            Icons.Rounded.Gesture, "Conoce tu isla",
+            Icons.Rounded.Gesture, uiText(R.string.ui_bilingual_a_153, "Meet your island"),
             listOf(
-                "Nova Island muestra llamadas, música, temporizadores, carga, descargas y notificaciones alrededor de la cámara frontal.",
-                "Comienza como una cápsula pequeña. Toca para abrir sus tarjetas.",
-                "Necesita algunos permisos para funcionar. La pantalla Permisos te guía para concederlos."
+                uiText(R.string.ui_bilingual_a_154, "Nova Island sits around your camera cutout and shows what is happening: calls, music, timers, charging, downloads and notifications."),
+                uiText(R.string.ui_bilingual_a_155, "It starts small, as the pill. Everything else opens from it with a touch."),
+                uiText(R.string.ui_bilingual_a_156, "It needs a few permissions to work. The Permissions screen in the app walks you through them.")
             ),
-            "¿Todavía no hay tarjetas? Reproduce música o inicia un temporizador para probar la isla."
+            uiText(R.string.ui_bilingual_a_157, "No cards yet? Play some music or start a timer and the pill will show it.")
         ),
         TourStep(
-            Icons.Rounded.TouchApp, "Toca para abrir",
+            Icons.Rounded.TouchApp, uiText(R.string.ui_bilingual_a_158, "Tap to open"),
             listOf(
-                "Toca un icono de la cápsula para expandirlo en una tarjeta con sus botones.",
-                "Toca el centro vacío sobre la cámara para guardar las tarjetas. Con la isla abierta, ese mismo punto superior la cierra.",
-                "Toca la tarjeta para abrir su aplicación.",
-                "Toca fuera de la tarjeta para cerrarla.",
-                "Toca una cápsula secundaria para traer su evento al frente."
+                uiText(R.string.ui_bilingual_a_159, "Tap a glyph on the pill once to expand it into a full card with its buttons."),
+                uiText(R.string.ui_bilingual_a_160, "Tap the empty middle of the pill, over the camera spot, to put the cards away. Open, the same spot at the top closes the island."),
+                uiText(R.string.ui_bilingual_a_161, "Tap the card to open the app it came from."),
+                uiText(R.string.ui_bilingual_a_162, "Tap anywhere outside the card to close it again."),
+                uiText(R.string.ui_bilingual_a_163, "Tap a smaller pill beside the main one to bring that event forward.")
             ),
-            "Un toque recupera la cápsula oculta. Tocar únicamente la cámara no hace nada."
+            uiText(R.string.ui_bilingual_a_164, "On a hidden pill, one tap brings it back. Tapping the bare camera hole itself does nothing.")
         ),
         TourStep(
-            Icons.Rounded.Swipe, "Desliza la cápsula",
+            Icons.Rounded.Swipe, uiText(R.string.ui_bilingual_a_165, "Swipe the pill"),
             listOf(
-                "A la izquierda: $left.",
-                "A la derecha: $right.",
-                "Hacia arriba: $up.",
-                "Hacia abajo: expande la isla."
+                uiText(R.string.ui_bilingual_a_166, "Swipe left: $left.", left),
+                uiText(R.string.ui_bilingual_a_167, "Swipe right: $right.", right),
+                uiText(R.string.ui_bilingual_a_168, "Swipe up: $up.", up),
+                uiText(R.string.ui_bilingual_a_169, "Swipe down: expands the island.")
             ),
-            "La isla sigue tu dedo. Retrocede antes de soltar para cancelar."
+            uiText(R.string.ui_bilingual_a_170, "The island follows your finger. Change your mind halfway and pull back to cancel.")
         ),
         TourStep(
-            Icons.Rounded.TouchApp, "Mantener pulsado",
+            Icons.Rounded.TouchApp, uiText(R.string.ui_bilingual_a_138, "Long press"),
             listOf(
                 if (settings.enableAppShortcuts) {
-                    "Mantén pulsada la cápsula para abrir los accesos rápidos. Fija tus favoritas en Accesos directos."
+                    uiText(R.string.ui_bilingual_a_171, "Long press the pill to open your quick-launch apps. Pin your favourites under App Shortcuts.")
                 } else {
-                    "Mantén pulsada la cápsula para ocultarla o mostrarla."
+                    uiText(R.string.ui_bilingual_a_172, "Long press the pill to hide or show it.")
                 },
-                "Mantén pulsada la cámara si queda fuera de la cápsula, o su zona central: ejecuta la acción de pulsación prolongada (ocultar o mostrar por defecto).",
-                "En la burbuja de reposo, una pulsación prolongada oculta o muestra la cápsula."
+                uiText(R.string.ui_bilingual_a_173, "Long press the camera hole itself, when it sits outside the pill, or the middle band: the normal long press action, so hide or show by default."),
+                uiText(R.string.ui_bilingual_a_174, "On the small idle circle, a long press hides or shows the pill.")
             ),
-            "¿Prefieres ocultar o mostrar la cápsula? Desactiva los accesos directos o cambia la acción de pulsación prolongada."
+            uiText(R.string.ui_bilingual_a_175, "Prefer hide / show on the pill? Turn App Shortcuts off, or change the long press action.")
         ),
         TourStep(
-            Icons.Rounded.ArrowUpward, "En la tarjeta abierta",
+            Icons.Rounded.ArrowUpward, uiText(R.string.ui_bilingual_a_176, "On the open card"),
             listOf(
-                "Hacia arriba: $cardUp.",
-                "Mantén pulsado hasta sentir la vibración y desliza hacia arriba: $cardHold.",
-                "Desliza hacia abajo para abrir texto largo, imágenes y stickers por etapas. Hacia arriba retrocede una etapa.",
-                "Arrastra la barra inferior de la tarjeta para abrir la aplicación en una ventana flotante."
+                uiText(R.string.ui_bilingual_a_177, "Swipe up: $cardUp.", cardUp),
+                uiText(R.string.ui_bilingual_a_178, "Hold for a moment until you feel a pulse, then swipe up: $cardHold.", cardHold),
+                uiText(R.string.ui_bilingual_a_179, "Swipe down opens long text, pictures and stickers when the card has them, one step at a time. Swipe up goes one step back."),
+                uiText(R.string.ui_bilingual_a_180, "Pull the handle at the card's bottom edge to open the app in a floating window.")
             ),
-            "Los botones de la tarjeta pertenecen a la aplicación: Responder, Pausar o Detener funcionan como en el panel de notificaciones."
+            uiText(R.string.ui_bilingual_a_181, "Buttons on a card are the app's own, so Reply, Pause or Stop work just like in the shade.")
         ),
         TourStep(
-            Icons.Rounded.Apps, "Accesos rápidos y herramientas",
+            Icons.Rounded.Apps, uiText(R.string.ui_bilingual_a_182, "Quick-launch and utilities"),
             listOf(
-                "En el lanzador, desliza hacia arriba o abajo para alternar entre aplicaciones y herramientas.",
-                "Desliza a izquierda o derecha para ver Recientes, si está activado.",
-                "Las herramientas funcionan con un toque: linterna, Wi-Fi, temporizador, cronómetro, captura y más. También puedes añadir widgets.",
-                "Un widget desplazable tiene una franja estrecha a cada lado para volver a las aplicaciones."
+                uiText(R.string.ui_bilingual_a_183, "In the quick-launch window, swipe up or down to switch between your apps and the Utilities page."),
+                uiText(R.string.ui_bilingual_a_184, "Swipe left or right for Recents, when it is on."),
+                uiText(R.string.ui_bilingual_a_185, "Utilities are one-tap tiles: flashlight, Wi-Fi, timer, stopwatch, screenshot and more. You can add widgets too."),
+                uiText(R.string.ui_bilingual_a_186, "A widget that scrolls up and down has a thin edge strip on each side that swipes back to the apps.")
             ),
-            "Edita la cuadrícula en Accesos directos."
+            uiText(R.string.ui_bilingual_a_187, "Edit the grid under App Shortcuts.")
         ),
         TourStep(
-            Icons.Rounded.Tune, "Personaliza tu isla",
+            Icons.Rounded.Tune, uiText(R.string.ui_bilingual_a_188, "Make it yours"),
             listOf(
-                "Cambia o desactiva cada acción desde la pantalla Gestos.",
-                "¿Demasiado sensible o rígida? Ajusta la sensibilidad a Baja, Normal o Alta.",
-                "En Ajustes también puedes cambiar la vibración, la velocidad y los colores."
+                uiText(R.string.ui_bilingual_a_189, "Every swipe action can be changed on the Gestures screen, or switched off."),
+                uiText(R.string.ui_bilingual_a_190, "Too twitchy or too stiff? Set Gesture sensitivity to Low, Normal or High."),
+                uiText(R.string.ui_bilingual_a_191, "Vibration strength, animation speed and colours are in Settings too.")
             ),
-            "Puedes volver a abrir esta guía desde la parte superior de Gestos."
+            uiText(R.string.ui_bilingual_a_192, "You can open this tour again any time from the top of the Gestures screen.")
         ),
     )
 }
@@ -369,13 +372,13 @@ fun NewUserTour(settings: SmartIslandSettings, onFinish: () -> Unit) {
             Column(modifier = Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        "Paso ${index + 1} de ${steps.size}",
+                        uiText(R.string.ui_bilingual_a_193, "Step ${index + 1} of ${steps.size}", index + 1, steps.size),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.weight(1f)
                     )
-                    if (!last) TextButton(onClick = onFinish) { Text("Omitir") }
+                    if (!last) TextButton(onClick = onFinish) { Text(uiText(R.string.ui_bilingual_a_194, "Skip")) }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     steps.indices.forEach { i ->
@@ -426,11 +429,11 @@ fun NewUserTour(settings: SmartIslandSettings, onFinish: () -> Unit) {
                 }
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (index > 0) {
-                        TextButton(onClick = { index -= 1 }) { Text("Atrás") }
+                        TextButton(onClick = { index -= 1 }) { Text(uiText(R.string.ui_bilingual_a_195, "Back")) }
                     }
                     Spacer(Modifier.weight(1f))
                     Button(onClick = { if (last) onFinish() else index += 1 }, shape = RoundedCornerShape(14.dp)) {
-                        Text(if (last) "Listo" else "Siguiente", fontWeight = FontWeight.Bold)
+                        Text(if (last) uiText(R.string.ui_bilingual_a_197, "Done") else uiText(R.string.ui_bilingual_a_196, "Next"), fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -458,14 +461,14 @@ fun NewUserTourCard(onStart: () -> Unit) {
         ) {
             IconBadge(Icons.Rounded.Lightbulb, size = 40)
             Column(modifier = Modifier.weight(1f)) {
-                Text("¿Es tu primera vez en Nova Island?", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(uiText(R.string.ui_bilingual_a_198, "New to Nova Island?"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(
-                    "Descubre los gestos en un minuto.",
+                    uiText(R.string.ui_bilingual_a_199, "Take a one-minute tour of the gestures."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Text("Comenzar", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+            Text(uiText(R.string.ui_bilingual_a_200, "Start"), color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
         }
     }
 }

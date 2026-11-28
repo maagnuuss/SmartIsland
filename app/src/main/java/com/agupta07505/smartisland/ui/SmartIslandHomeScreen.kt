@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.ui
 
+import com.agupta07505.smartisland.util.uiText
+
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.ComponentName
@@ -660,7 +662,7 @@ private fun StudioTopHeader(
             if (appIcon != null) {
                 Image(
                     bitmap = appIcon,
-                    contentDescription = "Logotipo de Nova Island",
+                    contentDescription = uiText(R.string.ui_bilingual_a_60, "Nova Island Logo"),
                     modifier = Modifier
                         .size(42.dp)
                         .clip(RoundedCornerShape(12.dp))
@@ -793,8 +795,8 @@ private fun MasterPowerCard(
                     .padding(bottom = 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                SetupChip("Accesibilidad", overlayGranted, onSetupPermissionsClick)
-                SetupChip("Notificaciones", notificationGranted, onSetupPermissionsClick)
+                SetupChip(uiText(R.string.ui_bilingual_a_61, "Accessibility"), overlayGranted, onSetupPermissionsClick)
+                SetupChip(uiText(R.string.ui_bilingual_a_48, "Notifications"), notificationGranted, onSetupPermissionsClick)
             }
             Box(
                 modifier = Modifier
@@ -828,7 +830,7 @@ private fun MasterPowerCard(
 
 @Composable
 private fun ThemeModeSelector(selected: String, onSelected: (String) -> Unit) {
-    val options = listOf("system" to "Sistema", "light" to "Claro", "dark" to "Oscuro")
+    val options = listOf("system" to uiText(R.string.ui_bilingual_a_64, "System"), "light" to uiText(R.string.ui_bilingual_a_63, "Light"), "dark" to uiText(R.string.ui_bilingual_a_62, "Dark"))
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -906,7 +908,7 @@ private fun SettingsOverviewSection(
         SettingsCategoryGroup(title = stringResource(R.string.category_system_core)) {
             FeatureStudioNavigationCard(
                 title = stringResource(R.string.card_permissions_setup_title),
-                subtitle = "Accesibilidad, acceso a notificaciones y batería",
+                subtitle = uiText(R.string.ui_bilingual_a_65, "Accessibility, notification access, battery"),
                 icon = Icons.Rounded.Shield,
                 iconColor = BadgeGreen,
                 statusText = if (!canEnable) stringResource(R.string.status_action_required) else null,
@@ -916,7 +918,7 @@ private fun SettingsOverviewSection(
 
             FeatureStudioNavigationCard(
                 title = stringResource(R.string.card_backup_restore_title),
-                subtitle = "Exportar o importar todos los ajustes",
+                subtitle = uiText(R.string.ui_bilingual_a_66, "Export or import all settings"),
                 icon = Icons.Rounded.SettingsBackupRestore,
                 iconColor = BadgeBlue,
                 onClick = { onNavigateTo(FeatureDetailSection.BackupRestore) }
@@ -924,7 +926,7 @@ private fun SettingsOverviewSection(
 
             FeatureStudioNavigationCard(
                 title = stringResource(R.string.card_updates_downloads_title),
-                subtitle = "Consultar versiones de GitHub y descargar actualizaciones",
+                subtitle = uiText(R.string.ui_bilingual_a_67, "Check GitHub releases and download updates"),
                 icon = Icons.Rounded.Download,
                 iconColor = BadgeTeal,
                 onClick = { onNavigateTo(FeatureDetailSection.UpdatesAndDownloads) }
@@ -932,7 +934,7 @@ private fun SettingsOverviewSection(
 
             FeatureStudioNavigationCard(
                 title = stringResource(R.string.card_support_requests_title),
-                subtitle = "Informar de errores y solicitar funciones",
+                subtitle = uiText(R.string.ui_bilingual_a_68, "Report issues, feature requests & community"),
                 icon = Icons.Rounded.People,
                 iconColor = BadgePink,
                 onClick = { onNavigateTo(FeatureDetailSection.SupportCommunity) }
@@ -940,10 +942,10 @@ private fun SettingsOverviewSection(
 
             FeatureStudioNavigationCard(
                 title = stringResource(R.string.card_developer_options_title),
-                subtitle = "Diagnóstico, registro y opciones de desarrollador",
+                subtitle = uiText(R.string.ui_bilingual_a_69, "Diagnostics, log recording & developer options"),
                 icon = Icons.Rounded.Code,
                 iconColor = BadgeSlate,
-                statusText = if (settings.recordLogs) "Grabando" else null,
+                statusText = if (settings.recordLogs) uiText(R.string.ui_bilingual_a_70, "Recording") else null,
                 statusColor = MaterialTheme.colorScheme.primary,
                 onClick = { onNavigateTo(FeatureDetailSection.DeveloperOptions) }
             )
@@ -978,7 +980,7 @@ private fun SettingsOverviewSection(
 
                 FeatureStudioNavigationCard(
                     title = stringResource(R.string.card_color_studio_title),
-                    subtitle = "Colores, opacidad, degradados y estilos de tarjetas",
+                    subtitle = uiText(R.string.ui_bilingual_a_71, "Colours, opacity, gradients and card styles"),
                     icon = Icons.Rounded.Palette,
                     iconColor = BadgeViolet,
                     statusText = stringResource(R.string.card_color_studio_status, (settings.opacity * 100).toInt()),
@@ -988,7 +990,7 @@ private fun SettingsOverviewSection(
                 CollapsibleCard(
                     title = stringResource(R.string.island_font_title),
                     stateKey = "settings_appearance_fonts",
-                    summary = "Tipografía y combinación de fuentes",
+                    summary = uiText(R.string.ui_bilingual_a_72, "Typography and font mixing"),
                     icon = Icons.Rounded.FontDownload,
                     initiallyExpanded = false
                 ) {
@@ -1003,7 +1005,7 @@ private fun SettingsOverviewSection(
             SettingsCategoryGroup(title = stringResource(R.string.category_behaviors_launcher)) {
                 FeatureStudioNavigationCard(
                     title = stringResource(R.string.card_notifications_privacy_title),
-                    subtitle = "Aplicaciones y eventos visibles, privacidad en pantalla de bloqueo",
+                    subtitle = uiText(R.string.ui_bilingual_a_73, "Which apps and events show, lock screen privacy"),
                     icon = Icons.Rounded.Notifications,
                     statusText = if (settings.showOnLockScreen) stringResource(R.string.card_notifications_privacy_status_lock) else null,
                     onClick = { onNavigateTo(FeatureDetailSection.NotificationRules) }
@@ -1011,7 +1013,7 @@ private fun SettingsOverviewSection(
 
                 FeatureStudioNavigationCard(
                     title = stringResource(R.string.card_notification_history_title),
-                    subtitle = "Consultar las notificaciones mostradas por la isla",
+                    subtitle = uiText(R.string.ui_bilingual_a_74, "Browse notifications the island has shown"),
                     icon = Icons.Rounded.History,
                     iconColor = BadgeIndigo,
                     statusText = if (settings.enableNotificationHistory) stringResource(R.string.card_notification_history_status_active) else null,
@@ -1021,7 +1023,7 @@ private fun SettingsOverviewSection(
 
                 FeatureStudioNavigationCard(
                     title = stringResource(R.string.card_app_shortcuts_title),
-                    subtitle = "Abrir aplicaciones favoritas desde la isla",
+                    subtitle = uiText(R.string.ui_bilingual_a_75, "Launch favourite apps from the island"),
                     icon = Icons.Rounded.Apps,
                     iconColor = BadgeTeal,
                     statusText = if (settings.enableAppShortcuts) {
@@ -1036,7 +1038,7 @@ private fun SettingsOverviewSection(
             SettingsCategoryGroup(title = stringResource(R.string.category_interaction)) {
                 FeatureStudioNavigationCard(
                     title = stringResource(R.string.card_gestures_guide_title),
-                    subtitle = "Deslizamientos, toques, pulsación prolongada, sensibilidad y vibración",
+                    subtitle = uiText(R.string.ui_bilingual_a_76, "Swipes, taps, long press, sensitivity and vibration"),
                     icon = Icons.Rounded.Gesture,
                     iconColor = BadgePink,
                     onClick = { onNavigateTo(FeatureDetailSection.GesturesGuide) }
@@ -1279,7 +1281,7 @@ private fun DetailScreenHost(
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                    contentDescription = "Volver",
+                    contentDescription = uiText(R.string.ui_bilingual_a_77, "Back"),
                     tint = MaterialTheme.colorScheme.onSurface
                 )
             }
@@ -1292,14 +1294,14 @@ private fun DetailScreenHost(
                 FeatureDetailSection.GesturesGuide -> stringResource(R.string.detail_title_gestures_guide)
                 FeatureDetailSection.PermissionsCenter -> stringResource(R.string.detail_title_permissions_center)
                 FeatureDetailSection.BackupRestore -> stringResource(R.string.detail_title_backup_restore)
-                FeatureDetailSection.Diagnostics -> "Registro de diagnóstico"
+                FeatureDetailSection.Diagnostics -> uiText(R.string.ui_bilingual_a_78, "Diagnostic log")
                 FeatureDetailSection.Timing -> stringResource(R.string.detail_title_timing)
                 FeatureDetailSection.IdleWidgets -> stringResource(R.string.idle_widgets_title)
                 FeatureDetailSection.About -> stringResource(R.string.detail_title_about)
                 FeatureDetailSection.UpdatesAndDownloads -> stringResource(R.string.detail_title_updates_downloads)
                 FeatureDetailSection.SupportCommunity -> stringResource(R.string.detail_title_support_community)
                 FeatureDetailSection.DeveloperOptions -> stringResource(R.string.detail_title_developer_options)
-                FeatureDetailSection.FaceIdSettings -> "Ajustes de desbloqueo facial"
+                FeatureDetailSection.FaceIdSettings -> uiText(R.string.ui_bilingual_a_79, "Face ID settings")
                 FeatureDetailSection.WeatherSettings -> stringResource(R.string.weather_cfg_title)
                 FeatureDetailSection.NetSpeedSettings -> stringResource(R.string.net_cfg_title)
                 FeatureDetailSection.CalendarSettings -> stringResource(R.string.cal_cfg_title)
@@ -1492,7 +1494,7 @@ private fun WelcomeDialog(
                 if (appIcon != null) {
                     Image(
                         bitmap = appIcon,
-                        contentDescription = "Logotipo de Nova Island",
+                        contentDescription = uiText(R.string.ui_bilingual_a_60, "Nova Island Logo"),
                         modifier = Modifier
                             .size(68.dp)
                             .clip(RoundedCornerShape(18.dp))
@@ -1572,7 +1574,7 @@ private fun WelcomeDialog(
                 }
 
                 TextButton(onClick = onTakeTour, modifier = Modifier.fillMaxWidth()) {
-                    Text("Explorar los gestos de la isla", fontWeight = FontWeight.SemiBold)
+                    Text(uiText(R.string.ui_bilingual_a_80, "Take a quick tour of the gestures"), fontWeight = FontWeight.SemiBold)
                 }
             }
         }

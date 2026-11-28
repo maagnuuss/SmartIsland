@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.ui.sections
 
+import com.agupta07505.smartisland.util.uiText
+
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.semantics.Role
@@ -178,14 +180,9 @@ fun EventTogglesSection(
 
             val onCount = events.count { isOn(it) }
             CollapsibleCard(
-                title = when (group) {
-                    "Power" -> "Energía"
-                    "Connectivity" -> "Conectividad"
-                    "Activities" -> "Actividades"
-                    else -> group
-                },
+                title = events.first().displayGroup,
                 stateKey = "events_${if (landscape) "land" else "port"}_$group",
-                summary = "$onCount de ${events.size} activos",
+                summary = uiText(R.string.ui_bilingual_a_125, "$onCount of ${events.size} on", onCount, events.size),
                 icon = iconFor(events.first()),
                 initiallyExpanded = groupIndex == 0,
                 searchKeyPrefix = "event.$group.",
@@ -264,17 +261,17 @@ fun EventTogglesSection(
                         val needsLocation = event == IslandEvent.WIFI && !locationGranted
                         val needsLocationSwitch = event == IslandEvent.WIFI && locationGranted && !locationOn
                         val note = when {
-                            needsLocation -> "Wi-Fi: concede el permiso de ubicación para mostrar el nombre de la red"
-                            needsLocationSwitch -> "Wi-Fi: activa la ubicación para mostrar el nombre de la red"
-                            event == IslandEvent.VPN && !settings.allowNetworkChecks -> "VPN: activa las consultas de red para mostrar la ubicación"
+                            needsLocation -> uiText(R.string.ui_bilingual_a_126, "Wi-Fi: grant location permission to show the network name")
+                            needsLocationSwitch -> uiText(R.string.ui_bilingual_a_127, "Wi-Fi: turn on location services to show the network name")
+                            event == IslandEvent.VPN && !settings.allowNetworkChecks -> uiText(R.string.ui_bilingual_a_128, "VPN: location needs network checks turned on")
                             else -> null
                         }
                         if (note != null) {
                             EventNote(
                                 text = note,
                                 actionLabel = when {
-                                    needsLocation -> "Conceder"
-                                    needsLocationSwitch -> "Activar"
+                                    needsLocation -> uiText(R.string.ui_bilingual_a_129, "Grant")
+                                    needsLocationSwitch -> uiText(R.string.ui_bilingual_a_130, "Turn on")
                                     else -> null
                                 },
                                 onAction = {
@@ -368,7 +365,7 @@ private fun EventTile(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Settings,
-                    contentDescription = "Ajustes de $title",
+                    contentDescription = uiText(R.string.ui_bilingual_a_131, "$title settings", title),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (checked) 0.85f else 0.55f),
                     modifier = Modifier.size(16.dp)
                 )

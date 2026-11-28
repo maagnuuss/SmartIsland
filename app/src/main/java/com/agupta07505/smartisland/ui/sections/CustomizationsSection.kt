@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.ui.sections
 
+import com.agupta07505.smartisland.util.uiText
+
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.AnimatedVisibility
@@ -82,33 +84,33 @@ import kotlin.math.abs
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 
-private val PRESET_COLORS = listOf(
-    0xFF10B981L to "Esmeralda",
-    0xFF38BDF8L to "Celeste",
-    0xFF6366F1L to "Índigo",
-    0xFFFF6B9AL to "Rosa",
+private val PRESET_COLORS get() = listOf(
+    0xFF10B981L to uiText(R.string.ui_bilingual_a_92, "Emerald"),
+    0xFF38BDF8L to uiText(R.string.ui_bilingual_a_93, "Sky"),
+    0xFF6366F1L to uiText(R.string.ui_bilingual_a_94, "Indigo"),
+    0xFFFF6B9AL to uiText(R.string.ui_bilingual_a_95, "Pink"),
     0xFFEF4444L to "Coral",
-    0xFFF59E0BL to "Ámbar",
-    0xFF8B5CF6L to "Morado"
+    0xFFF59E0BL to uiText(R.string.ui_bilingual_a_96, "Amber"),
+    0xFF8B5CF6L to uiText(R.string.ui_bilingual_a_97, "Purple")
 )
 
 internal val GRADIENT_PRESET_COLORS = listOf(
-    0xFF2563EBL to "Azul",
-    0xFF7C3AEDL to "Morado",
-    0xFFDB2777L to "Rosa",
-    0xFFEA580CL to "Naranja",
-    0xFF10B981L to "Esmeralda",
-    0xFF38BDF8L to "Celeste"
+    0xFF2563EBL to uiText(R.string.ui_bilingual_a_98, "Blue"),
+    0xFF7C3AEDL to uiText(R.string.ui_bilingual_a_97, "Purple"),
+    0xFFDB2777L to uiText(R.string.ui_bilingual_a_95, "Pink"),
+    0xFFEA580CL to uiText(R.string.ui_bilingual_a_99, "Orange"),
+    0xFF10B981L to uiText(R.string.ui_bilingual_a_92, "Emerald"),
+    0xFF38BDF8L to uiText(R.string.ui_bilingual_a_93, "Sky")
 )
 
 internal val PILL_PRESET_COLORS = listOf(
-    0xFF000000L to "Negro",
-    0xFF1C1C1EL to "Pizarra",
-    0xFF0A192FL to "Azul marino",
-    0xFF1E1B4BL to "Violeta",
-    0xFF18181BL to "Gris zinc",
-    0xFF10B981L to "Esmeralda",
-    0xFF38BDF8L to "Celeste"
+    0xFF000000L to uiText(R.string.ui_bilingual_a_100, "Black"),
+    0xFF1C1C1EL to uiText(R.string.ui_bilingual_a_101, "Slate"),
+    0xFF0A192FL to uiText(R.string.ui_bilingual_a_102, "Navy"),
+    0xFF1E1B4BL to uiText(R.string.ui_bilingual_a_103, "Violet"),
+    0xFF18181BL to uiText(R.string.ui_bilingual_a_104, "Zinc"),
+    0xFF10B981L to uiText(R.string.ui_bilingual_a_92, "Emerald"),
+    0xFF38BDF8L to uiText(R.string.ui_bilingual_a_93, "Sky")
 )
 
 private data class FeatureColorConfig(
@@ -577,7 +579,7 @@ internal fun ColorPresetRow(
                 if (isSelected) {
                     Icon(
                         imageVector = Icons.Rounded.Check,
-                        contentDescription = "Seleccionado",
+                        contentDescription = uiText(R.string.ui_bilingual_a_105, "Selected"),
                         tint = Color.White,
                         modifier = Modifier.size(12.dp)
                     )
@@ -610,7 +612,7 @@ internal fun ColorPresetRow(
             if (isCustom) {
                 Icon(
                     imageVector = Icons.Rounded.Check,
-                    contentDescription = "Personalizado",
+                    contentDescription = uiText(R.string.ui_bilingual_a_106, "Custom"),
                     tint = if (Color(selectedColor).red * 0.299 + Color(selectedColor).green * 0.587 + Color(selectedColor).blue * 0.114 > 0.5) Color.Black else Color.White,
                     modifier = Modifier.size(12.dp)
                 )

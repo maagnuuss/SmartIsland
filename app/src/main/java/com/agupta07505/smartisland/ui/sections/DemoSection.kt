@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.ui.sections
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -78,17 +81,17 @@ fun DemoSection(
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    text = "Tarjetas de prueba",
+                    text = uiText(R.string.ui_bilingual_a_107, "Sample cards"),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = when {
-                        notificationRepository == null -> "La isla aún no está lista. Vuelve a abrir la aplicación."
-                        !settings.enabled -> "La isla está desactivada. Actívala desde Inicio y toca un botón para ver la tarjeta."
-                        else -> "Toca Mostrar para probar una tarjeta en la isla. Los eventos breves desaparecen solos; " +
-                            "los demás permanecen hasta que los borres. Los eventos desactivados en Inicio no se muestran."
+                        notificationRepository == null -> uiText(R.string.ui_bilingual_a_108, "The island is not ready yet. Open the app again.")
+                        !settings.enabled -> uiText(R.string.ui_bilingual_a_109, "The island is off. Turn it on from the Home tab, then tap a button to see that card.")
+                        else -> uiText(R.string.ui_bilingual_a_110, "Tap Show to put a sample card on the island. Short events leave by themselves; ") +
+                            uiText(R.string.ui_bilingual_a_111, "the others stay until you clear them. Events switched off on the Home tab stay hidden.")
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -99,7 +102,7 @@ fun DemoSection(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Abrir la tarjeta expandida",
+                        text = uiText(R.string.ui_bilingual_a_112, "Open the card expanded"),
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -114,7 +117,7 @@ fun DemoSection(
                 ) {
                     Icon(Icons.Rounded.ClearAll, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text(if (showingKeys.isEmpty()) "No hay tarjetas de prueba visibles" else "Borrar todas las tarjetas de prueba (${showingKeys.size})")
+                    Text(if (showingKeys.isEmpty()) uiText(R.string.ui_bilingual_a_114, "No demo cards showing") else uiText(R.string.ui_bilingual_a_113, "Clear all demo cards (${showingKeys.size})", showingKeys.size))
                 }
             }
         }
@@ -123,14 +126,9 @@ fun DemoSection(
         DemoEvents.available.groupBy { it.group }.entries.forEachIndexed { index, (group, events) ->
             val showingCount = events.count { DemoEvents.keyFor(it) in showingKeys }
             CollapsibleCard(
-                title = when (group) {
-                    "Power" -> "Energía"
-                    "Connectivity" -> "Conectividad"
-                    "Activities" -> "Actividades"
-                    else -> group
-                },
+                title = events.first().displayGroup,
                 stateKey = "demo_group_$group",
-                summary = if (showingCount > 0) "$showingCount visibles" else "${events.size} pruebas",
+                summary = if (showingCount > 0) uiText(R.string.ui_bilingual_a_116, "$showingCount showing", showingCount) else uiText(R.string.ui_bilingual_a_115, "${events.size} samples", events.size),
                 icon = iconFor(events.first()),
                 initiallyExpanded = false
             ) {
@@ -141,8 +139,8 @@ fun DemoSection(
                     val showing = if (event == IslandEvent.FACE_UNLOCK) faceIdState.active else DemoEvents.keyFor(event) in showingKeys
                     val off = !settings.isEventEnabled(event.id)
                     DemoRow(
-                        title = if (event == IslandEvent.FACE_UNLOCK) "Desbloqueo facial expandido o mixto (sin rostro detectado)" else event.label,
-                        subtitle = if (off) "Desactivado en Inicio" else null,
+                        title = if (event == IslandEvent.FACE_UNLOCK) uiText(R.string.ui_bilingual_a_117, "Face ID expanded / mix (no face found)") else event.label,
+                        subtitle = if (off) uiText(R.string.ui_bilingual_a_118, "Switched off on the Home tab") else null,
                         event = event,
                         showing = showing,
                         enabled = notificationRepository != null || event == IslandEvent.FACE_UNLOCK,
@@ -164,8 +162,8 @@ fun DemoSection(
                     if (event == IslandEvent.FACE_UNLOCK) {
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
                         DemoRow(
-                            title = "Desbloqueo facial expandido (rostro reconocido)",
-                            subtitle = if (off) "Desactivado en Inicio" else null,
+                            title = uiText(R.string.ui_bilingual_a_119, "Face ID expanded (face accepted)"),
+                            subtitle = if (off) uiText(R.string.ui_bilingual_a_118, "Switched off on the Home tab") else null,
                             event = event,
                             showing = faceIdState.active,
                             enabled = true,
@@ -176,8 +174,8 @@ fun DemoSection(
                         )
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
                         DemoRow(
-                            title = "Desbloqueo facial mixto (rostro reconocido)",
-                            subtitle = if (off) "Desactivado en Inicio" else null,
+                            title = uiText(R.string.ui_bilingual_a_120, "Face ID mix (face accepted)"),
+                            subtitle = if (off) uiText(R.string.ui_bilingual_a_118, "Switched off on the Home tab") else null,
                             event = event,
                             showing = faceIdState.active,
                             enabled = true,
@@ -188,8 +186,8 @@ fun DemoSection(
                         )
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
                         DemoRow(
-                            title = "Desbloqueo facial en la cámara (sin rostro detectado)",
-                            subtitle = if (off) "Desactivado en Inicio" else null,
+                            title = uiText(R.string.ui_bilingual_a_121, "Face ID cutout mode (no face found)"),
+                            subtitle = if (off) uiText(R.string.ui_bilingual_a_118, "Switched off on the Home tab") else null,
                             event = event,
                             showing = faceIdState.active,
                             enabled = true,
@@ -200,8 +198,8 @@ fun DemoSection(
                         )
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
                         DemoRow(
-                            title = "Desbloqueo facial en la cámara (rostro reconocido)",
-                            subtitle = if (off) "Desactivado en Inicio" else null,
+                            title = uiText(R.string.ui_bilingual_a_122, "Face ID cutout mode (face accepted)"),
+                            subtitle = if (off) uiText(R.string.ui_bilingual_a_118, "Switched off on the Home tab") else null,
                             event = event,
                             showing = faceIdState.active,
                             enabled = true,
@@ -275,13 +273,13 @@ private fun DemoRow(
         }
         if (showing) {
             IconButton(onClick = onClear, enabled = enabled) {
-                Icon(Icons.Rounded.Close, contentDescription = "Borrar $title")
+                Icon(Icons.Rounded.Close, contentDescription = uiText(R.string.ui_bilingual_a_123, "Clear $title", title))
             }
         } else {
             FilledTonalButton(onClick = onShow, enabled = enabled) {
                 Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(4.dp))
-                Text("Mostrar")
+                Text(uiText(R.string.ui_bilingual_a_124, "Show"))
             }
         }
     }
