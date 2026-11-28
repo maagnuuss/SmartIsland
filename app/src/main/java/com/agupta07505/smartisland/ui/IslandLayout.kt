@@ -101,10 +101,10 @@ internal class IslandLayout(
         if (!cameraMorph) return originY()
         val centre = originY().value + heightState.value.value / 2f
         val destination = cameraCentreYDp - topShift.value.coerceAtLeast(0f)
-        return (com.agupta07505.smartisland.model.CameraMorph.lerp(destination, centre, cameraPresence) - safeHeight.value / 2f).dp
+        return (com.agupta07505.smartisland.model.CameraMorph.lerp(destination, centre, com.agupta07505.smartisland.model.CameraMorph.centreProgress(cameraPresence)) - safeHeight.value / 2f).dp
     }
     val topShift: Dp get() = topShiftState.value
-    val animatedXOffset: Dp get() = if (cameraMorph) com.agupta07505.smartisland.model.CameraMorph.lerp(cameraCentreXDp, originX().value, cameraPresence).dp else originX()
+    val animatedXOffset: Dp get() = if (cameraMorph) com.agupta07505.smartisland.model.CameraMorph.lerp(cameraCentreXDp, originX().value, com.agupta07505.smartisland.model.CameraMorph.centreProgress(cameraPresence)).dp else originX()
     val collapsedAlpha: Float get() = collapsedAlphaState.value
     val expandedAlpha: Float get() = expandedAlphaState.value
     val contentScale: Float get() = contentScaleState.value

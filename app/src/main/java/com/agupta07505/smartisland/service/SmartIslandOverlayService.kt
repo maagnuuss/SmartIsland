@@ -1010,7 +1010,15 @@ class SmartIslandOverlayService : AccessibilityService() {
                         return@collectLatest
                     }
                     updateWindowLayoutParams(isWindowExpanded, viewModel.displaySettings.value)
+                    islandView?.requestLayout()
                 }
+            }
+        }
+
+        // The stored-card flag can settle just after the visible list becomes empty. Recompute only on a flag change.
+        serviceScope.launch {
+            viewModel.hasIdleStoredCards.collectLatest {
+                if (!destroyed && viewModel.displaySettings.value.enabled) islandView?.requestLayout()
             }
         }
 

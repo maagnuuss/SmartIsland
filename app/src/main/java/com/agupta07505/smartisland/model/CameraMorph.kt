@@ -20,6 +20,8 @@ internal object CameraMorph {
         return lerp(height / 2f, full, (presence - ROUND_AT) / (1f - ROUND_AT)).coerceIn(0f, height / 2f)
     }
 
+    fun centreProgress(presence: Float): Float = ((presence - ROUND_AT) / (1f - ROUND_AT)).coerceIn(0f, 1f)
+
     fun shellAlpha(presence: Float): Float = (presence / 0.18f).coerceIn(0f, 1f)
     fun contentAlpha(presence: Float): Float = ((presence - 0.55f) / 0.45f).coerceIn(0f, 1f)
 

@@ -38,11 +38,13 @@ internal fun HiddenPillTouchTarget(
     if (layout.isHiding && !cb.currentExpanded) {
         val target = if (portraitCamera) com.agupta07505.smartisland.model.cutoutTouchTarget(cameraArea ?: com.agupta07505.smartisland.model.CutoutArea(settings.xOffset, settings.yOffset, settings.height, settings.height)) else null
         val reveal: () -> Unit = {
-            if (cb.currentSettings.autoHidePill && ui.isAutoHidden) {
+            if (cb.currentHasIdleStoredCards) {
                 ui.isAutoHidden = false
                 ui.touch()
-            } else if (cb.currentHasIdleStoredCards) {
                 cb.currentOnRevealIdleCards()
+            } else if (cb.currentSettings.autoHidePill && ui.isAutoHidden) {
+                ui.isAutoHidden = false
+                ui.touch()
             } else if (cb.currentNotifications.isNotEmpty()) {
                 cb.currentOnToggle()
             }
