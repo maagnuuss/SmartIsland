@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.ui
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -373,7 +376,7 @@ internal fun SecondaryBubbleContent(
             ) {
                 Icon(
                     Icons.Rounded.FlashlightOn,
-                    contentDescription = "Flashlight",
+                    contentDescription = uiText(R.string.ui_final_h_68, "Flashlight"),
                     tint = Color(0xFFFACC15),
                     modifier = Modifier.size(12.dp)
                 )

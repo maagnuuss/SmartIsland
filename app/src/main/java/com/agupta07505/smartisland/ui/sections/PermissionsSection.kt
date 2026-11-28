@@ -205,10 +205,10 @@ fun PermissionsSection(
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             val shizukuStateText = when {
-                                !ShizukuManager.isInstalled(context) -> "Not Installed"
-                                !ShizukuManager.isBinderAvailable() -> "Shizuku Not Running"
-                                !ShizukuManager.hasPermission() -> "Permission Required"
-                                else -> "Ready to Auto-Grant"
+                                !ShizukuManager.isInstalled(context) -> uiText(R.string.ui_final_h_60, "Not Installed")
+                                !ShizukuManager.isBinderAvailable() -> uiText(R.string.ui_final_h_61, "Shizuku Not Running")
+                                !ShizukuManager.hasPermission() -> uiText(R.string.ui_final_h_62, "Permission Required")
+                                else -> uiText(R.string.ui_final_h_63, "Ready to Auto-Grant")
                             }
                             Text(
                                 text = shizukuStateText,
@@ -270,14 +270,14 @@ fun PermissionsSection(
                                     result.onSuccess {
                                         Toast.makeText(
                                             context,
-                                            "Accessibility service repaired via Shizuku!",
+                                            uiText(R.string.ui_final_h_64, "Accessibility service repaired via Shizuku!"),
                                             Toast.LENGTH_SHORT
                                         ).show()
                                         onRefreshPermissions()
                                     }.onFailure { err ->
                                         Toast.makeText(
                                             context,
-                                            "Repair failed: ${err.localizedMessage ?: "Unknown error"}",
+                                            uiText(R.string.ui_final_h_65, "Repair failed: ${err.localizedMessage ?: "Unknown error"}", err.localizedMessage ?: "Unknown error"),
                                             Toast.LENGTH_LONG
                                         ).show()
                                     }
@@ -510,7 +510,7 @@ fun PermissionsSection(
                             }
                             context.safeStartActivity(
                                 intent,
-                                "Cannot open app notification settings on this device."
+                                uiText(R.string.ui_final_h_66, "Cannot open app notification settings on this device.")
                             )
                         },
                         shape = RoundedCornerShape(10.dp),
@@ -521,7 +521,7 @@ fun PermissionsSection(
                 }
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    text = "Opens Android system notification channels to hide the persistent \"Smart Island is displaying over other apps\" banner.",
+                    text = uiText(R.string.ui_final_h_67, "Opens Android system notification channels to hide the persistent \"Smart Island is displaying over other apps\" banner."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     lineHeight = 16.sp

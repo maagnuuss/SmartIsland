@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.ui
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.produceState
@@ -103,7 +106,7 @@ fun OverlayIsland(
                 if (notif.mode == com.agupta07505.smartisland.model.IslandMode.Notification) {
                     notif.copy(
                         title = notif.appName,
-                        text = "Contents hidden",
+                        text = uiText(R.string.ui_final_h_69, "Contents hidden"),
                         actionIntents = emptyList(),
                         media = emptyList()
                     )

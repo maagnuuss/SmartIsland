@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.ui.sections
 
+import com.agupta07505.smartisland.util.localizedUiLabel
+
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -123,8 +125,8 @@ internal fun IslandFontPicker(
         }
         IslandFontOptions.forEach { option ->
             FontRow(
-                label = option.label,
-                note = option.note,
+                label = localizedUiLabel(option.label),
+                note = localizedUiLabel(option.note),
                 family = option.family,
                 isSelected = selected.isNotEmpty() && option.id == selected,
                 onClick = { onSelected(option.id) }

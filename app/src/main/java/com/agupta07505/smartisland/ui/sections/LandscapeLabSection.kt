@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.ui.sections
 
+import com.agupta07505.smartisland.util.localizedUiLabel
+
 import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.util.uiText
 
@@ -96,11 +98,11 @@ fun LandscapeLabSection(notificationRepository: INotificationRepository?) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            ChipRow(uiText(R.string.ui_bilingual_b_7, "Rotation"), rotationName == "ALL", { rotationName = "ALL" }, LabRotation.entries.map { it.name to it.label },
+            ChipRow(uiText(R.string.ui_bilingual_b_7, "Rotation"), rotationName == "ALL", { rotationName = "ALL" }, LabRotation.entries.map { it.name to localizedUiLabel(it.label) },
                 rotationName) { rotationName = it }
-            ChipRow(uiText(R.string.ui_bilingual_b_8, "Idle circle"), idleName == "ALL", { idleName = "ALL" }, LabIdle.entries.map { it.name to it.label },
+            ChipRow(uiText(R.string.ui_bilingual_b_8, "Idle circle"), idleName == "ALL", { idleName = "ALL" }, LabIdle.entries.map { it.name to localizedUiLabel(it.label) },
                 idleName) { idleName = it }
-            ChipRow(uiText(R.string.ui_bilingual_b_9, "Pill with a card"), pillName == "ALL", { pillName = "ALL" }, LabPill.entries.map { it.name to it.label },
+            ChipRow(uiText(R.string.ui_bilingual_b_9, "Pill with a card"), pillName == "ALL", { pillName = "ALL" }, LabPill.entries.map { it.name to localizedUiLabel(it.label) },
                 pillName) { pillName = it }
 
             Row(
@@ -123,8 +125,8 @@ fun LandscapeLabSection(notificationRepository: INotificationRepository?) {
                 Text(
                     text = when {
                         progress.waitingForLandscape || !landscape -> uiText(R.string.ui_bilingual_b_11, "Waiting for landscape. Turn the phone.")
-                        shown != null -> "${progress.stageIndex + 1} / ${progress.stageCount}: ${shown.rotation.label}, " +
-                            "${shown.idle.label.lowercase()}, ${shown.pill.label.lowercase()}"
+                        shown != null -> "${progress.stageIndex + 1} / ${progress.stageCount}: ${localizedUiLabel(shown.rotation.label)}, " +
+                            "${localizedUiLabel(shown.idle.label).lowercase()}, ${localizedUiLabel(shown.pill.label).lowercase()}"
                         else -> uiText(R.string.ui_bilingual_b_12, "Starting")
                     },
                     style = MaterialTheme.typography.bodyMedium,
@@ -133,7 +135,7 @@ fun LandscapeLabSection(notificationRepository: INotificationRepository?) {
                 )
                 if (progress.stepTitle.isNotEmpty()) {
                     Text(
-                        text = progress.stepTitle,
+                        text = localizedUiLabel(progress.stepTitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

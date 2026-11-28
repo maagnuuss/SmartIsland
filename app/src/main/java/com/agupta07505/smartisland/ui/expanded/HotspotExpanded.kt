@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.ui.expanded
 
+import com.agupta07505.smartisland.util.localizedUiLabel
+
 import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.util.uiText
 
@@ -223,7 +225,7 @@ fun HotspotExpanded(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = action.title,
+                        text = localizedUiLabel(action.title),
                         color = LocalIslandPalette.current.text,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium

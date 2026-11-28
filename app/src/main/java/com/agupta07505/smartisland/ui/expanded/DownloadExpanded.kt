@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.ui.expanded
 
+import com.agupta07505.smartisland.util.localizedUiLabel
+
 import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.util.uiText
 
@@ -315,7 +317,7 @@ fun DownloadExpanded(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = action.title,
+                            text = localizedUiLabel(action.title),
                             color = Color(0xFF1F2937),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Medium

@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.ui.expanded
 
+import com.agupta07505.smartisland.util.localizedUiLabel
+
 import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.util.uiText
 
@@ -100,7 +102,7 @@ fun IncomingCallExpanded(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = notification?.title?.takeIf { it.isNotBlank() }
-                    ?: notification?.text?.takeIf { it.isNotBlank() }
+                    ?: notification?.text?.takeIf { it.isNotBlank() }?.let(::localizedUiLabel)
                     ?: if (isRinging) uiText(R.string.ui_cards_e_32, "Incoming call") else uiText(R.string.ui_cards_e_33, "Active call"),
                 color = LocalIslandPalette.current.text,
                 fontSize = 17.sp,
@@ -112,7 +114,7 @@ fun IncomingCallExpanded(
                 // Dialing: the other side has not picked up, so there is nothing to time yet.
                 // The app's own words are shown ("Calling...", "Ringing...", "Dialing").
                 Text(
-                    text = notification.callStatusText,
+                    text = localizedUiLabel(notification.callStatusText),
                     color = Color(settings.callColor),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold
@@ -149,7 +151,7 @@ private fun CallControlButton(
         color = background,
         tint = tint,
         icon = icon,
-        description = control.action.title,
+        description = localizedUiLabel(control.action.title),
         onClick = {
             if (isRinging) {
                 // The ringing card is island-only, so it is dropped here; the app will not post a removal for it.

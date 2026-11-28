@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.ui.expanded
 
+import com.agupta07505.smartisland.util.localizedUiLabel
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
@@ -56,7 +58,7 @@ fun ShadeActionChip(
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = action.title,
+            text = localizedUiLabel(action.title),
             color = accent,
             fontSize = 12.sp,
             fontWeight = FontWeight.Bold,
