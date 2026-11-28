@@ -137,6 +137,7 @@ internal fun CollapsedContentLayer(
     settings: SmartIslandSettings,
     ui: IslandInteractionState,
     animSpeed: com.agupta07505.smartisland.util.AnimationSpeed,
+    cameraArea: com.agupta07505.smartisland.model.CutoutArea? = null,
     /** The idle widgets are held off the pill (see [com.agupta07505.smartisland.model.IdleWidgetOff]). */
     idleSuppressed: Boolean = false,
     modifier: Modifier = Modifier
@@ -212,6 +213,7 @@ internal fun CollapsedContentLayer(
             notification = fade.notification,
             collapsedAlpha = layout.collapsedAlpha,
             settings = settings,
+            cameraArea = cameraArea,
             idleWidget = idleFrame
         )
     }
