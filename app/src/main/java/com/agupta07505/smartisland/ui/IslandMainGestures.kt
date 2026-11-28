@@ -225,17 +225,15 @@ internal fun Modifier.islandMainGestures(
                             pillGestureTriggered = true
                             openedApps = true
                             cb.currentOnOpenAppsLauncher()
-                        } else {
+                        } else if (longPress != SwipeAction.None) {
                             holdBuzz()
-                            if (longPress != SwipeAction.None) {
-                                // Blocks any swipe action for the rest of this touch.
-                                pillGestureTriggered = true
-                                runner.runLongPress(longPress)
-                            }
+                            // Only an explicitly configured long press reacts.
+                            pillGestureTriggered = true
+                            runner.runLongPress(longPress)
                         }
                     }
-                    // Any other hold (expanded island, a drag, a swipe already fired) keeps its buzz.
-                    if (!openedApps) holdBuzz()
+                    // A disabled long press must remain silent on the collapsed island.
+                    if (!openedApps && (wasExpandedAtStart || isDragging || pillGestureTriggered)) holdBuzz()
                 }
 
                 val pointerId = down.id
