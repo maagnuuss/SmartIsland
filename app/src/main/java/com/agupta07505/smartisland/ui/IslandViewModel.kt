@@ -1001,7 +1001,7 @@ class IslandViewModel(
             runSuspendCatchingLogged(TAG, "Auto-open clock timer collector failed") {
                 // The expanded-state observer can run before a notification marks its
                 // opening as automatic. Arm the timeout when the marker arrives.
-                autoExpanded.distinctUntilChanged().collect { automatic ->
+                autoExpanded.collect { automatic ->
                     if (automatic && expanded.value && !isInputActive.value) startAutoCollapseTimer()
                 }
             }
