@@ -56,6 +56,7 @@ try {
     Write-Host '1. Ocultar solo indicadores de alarma y VoLTE'
     Write-Host '2. Restaurar los iconos de la derecha como estaban'
     Write-Host '3. Salir sin modificar nada'
+    Write-Host '4. Ocultar SOLO el icono adicional VoLTE (mantener alarma)'
     Write-Host ''
     Write-Host 'Se conservan reloj, Wi-Fi, senal, bateria y porcentaje.'
     Write-Host 'Los iconos de NOTIFICACIONES de la IZQUIERDA no se tocan.'
@@ -63,9 +64,9 @@ try {
     Write-Host 'La compatibilidad depende del firmware de Motorola.'
     Write-Host ''
 
-    $choice = (Read-Host 'Elegir 1, 2 o 3').Trim()
+    $choice = (Read-Host 'Elegir 1, 2, 3 o 4').Trim()
     switch ($choice) {
-        '1' {
+        { $_ -eq '1' -or $_ -eq '4' } {
             $original = Read-Blacklist
             if (!(Test-Path -LiteralPath $backupPath)) {
                 New-Item -Path $backupDir -ItemType Directory -Force | Out-Null
@@ -81,7 +82,9 @@ try {
             }
             # 'alarm_clock' es estandar; las variantes IMS/VoLTE dependen del fabricante.
             # NO incluir slots de wifi, mobile, battery, battery_percentage ni clock.
-            foreach ($slot in @('alarm_clock','volte','ims_volte','ims_volte2','ims_indicator','ims')) {
+            $voLteSlots = @('volte','ims_volte','ims_volte2','ims_indicator','ims')
+            $slotsToHide = if ($choice -eq '1') { @('alarm_clock') + $voLteSlots } else { $voLteSlots }
+            foreach ($slot in $slotsToHide) {
                 if (!$entries.Contains($slot)) { $entries.Add($slot) }
             }
             $desired = $entries -join ','
@@ -93,7 +96,11 @@ try {
             if ($confirmed -ne $desired) {
                 Write-Warning 'Android no guardo exactamente la configuracion solicitada.'
             }
-            Write-Host 'Se solicito ocultar alarma y VoLTE. Mira la parte derecha del telefono.' -ForegroundColor Green
+            if ($choice -eq '4') {
+                Write-Host 'Se solicito ocultar SOLO VoLTE, sin cambiar el icono de alarma.' -ForegroundColor Green
+            } else {
+                Write-Host 'Se solicito ocultar alarma y VoLTE.' -ForegroundColor Green
+            }
             Write-Host 'Si algun icono persiste, tu firmware no permite ocultarlo con ese identificador.'
             Write-Host 'Para revertir, vuelve a ejecutar Barra-derecha.bat y elegi 2.'
         }
