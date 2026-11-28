@@ -20,8 +20,9 @@ class CollapseMotionTest {
     }
 
     @Test
-    fun widthBounceIsAboutFourPercent() {
-        assertEquals(0.038f, CollapseMotion.overshootFraction(CollapseMotion.WIDTH_DAMPING), 0.003f)
+    fun collapseWidthHasNoFinalRebound() {
+        assertEquals(1f, CollapseMotion.WIDTH_DAMPING, 0f)
+        assertEquals(0f, CollapseMotion.overshootFraction(CollapseMotion.WIDTH_DAMPING), 0f)
     }
 
     @Test
@@ -31,18 +32,16 @@ class CollapseMotionTest {
     }
 
     @Test
-    fun widthDipStaysSmallForTheBiggestCollapse() {
-        // Card 400 dp wide collapsing to a 120 dp pill: 280 dp of travel, about 11 dp below the pill at most.
-        val dip = CollapseMotion.widthDipDp(280f)
-        assertEquals(10.7f, dip, 1f)
-        assertTrue(dip < 15f)
+    fun widthNeverDipsBelowPillEvenOnBigCollapse() {
+        // The old 4% bounce made a 280dp collapse overshoot its target by 11dp.
+        assertEquals(0f, CollapseMotion.widthDipDp(280f), 0f)
         assertEquals(0f, CollapseMotion.widthDipDp(-5f), 0f)
     }
 
     @Test
     fun idleCirclePressCloseHasNoBounce() {
         assertEquals(0f, CollapseMotion.overshootFraction(CollapseMotion.closeWidthDamping(true)), 0f)
-        assertTrue(CollapseMotion.overshootFraction(CollapseMotion.closeWidthDamping(false)) > 0f)
+        assertEquals(0f, CollapseMotion.overshootFraction(CollapseMotion.closeWidthDamping(false)), 0f)
         assertEquals(CollapseMotion.WIDTH_DAMPING, CollapseMotion.closeWidthDamping(false), 0f)
     }
 
@@ -59,11 +58,11 @@ class CollapseMotionTest {
 
     @Test
     fun pillContentWaitsForTheWidthAndFinishesAboutWhenItSettles() {
-        // Landscape base fade 280 ms: the shared collapse spring is 95 % home after about 170 ms.
+        // Landscape base fade 280 ms: show content at 85% of the monotonic width contraction.
         val delay = CollapseMotion.pillContentDelayMs(CollapseMotion.STIFFNESS, CollapseMotion.WIDTH_DAMPING)
-        assertTrue("delay was $delay ms", delay in 155..190)
+        assertTrue("delay was $delay ms", delay in 180..205)
         val end = delay + CollapseMotion.pillContentInMs(280)
-        assertTrue("end was $end ms", end in 300..380)
+        assertTrue("end was $end ms", end in 335..375)
         // Portrait base fade 220 ms: finishes a little earlier, never later than the landscape one.
         assertTrue(delay + CollapseMotion.pillContentInMs(220) < end)
     }
@@ -87,7 +86,7 @@ class CollapseMotionTest {
     // The pill content's wait follows how far open the island was
 
     @Test
-    fun fromFullSizeTheWaitIsTheOldOne() {
+    fun fromFullSizeTheWaitMatchesTheNewSmoothSpring() {
         val stiffness = CollapseMotion.STIFFNESS
         val damping = CollapseMotion.WIDTH_DAMPING
         assertEquals(
@@ -98,9 +97,9 @@ class CollapseMotionTest {
 
     @Test
     fun anIslandThatWasBarelyOpenDoesNotWait() {
-        // Within 5 % of the full travel the width is already home.
+        // With 15% of the width travel left the incoming text can appear immediately.
         assertEquals(0, CollapseMotion.pillContentDelayFromMs(0f, CollapseMotion.STIFFNESS, CollapseMotion.WIDTH_DAMPING))
-        assertEquals(0, CollapseMotion.pillContentDelayFromMs(0.05f, CollapseMotion.STIFFNESS, CollapseMotion.WIDTH_DAMPING))
+        assertEquals(0, CollapseMotion.pillContentDelayFromMs(0.15f, CollapseMotion.STIFFNESS, CollapseMotion.WIDTH_DAMPING))
     }
 
     @Test
