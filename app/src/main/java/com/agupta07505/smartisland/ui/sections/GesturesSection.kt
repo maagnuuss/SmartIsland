@@ -41,7 +41,6 @@ import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.data.SmartIslandSettings
 import com.agupta07505.smartisland.data.SmartIslandSettingsRepository
 import com.agupta07505.smartisland.model.FIXED_EXPANDED_SWIPE_DOWN_ACTION
-import com.agupta07505.smartisland.model.FIXED_PILL_SWIPE_DOWN_ACTION
 import com.agupta07505.smartisland.model.SwipeAction
 import kotlinx.coroutines.launch
 
@@ -385,7 +384,7 @@ fun GesturesSection(
                     color = MaterialTheme.colorScheme.onSurface
                 )
 
-                val pillGestures = ConfigurableGesture.entries.filter { it.isPillGesture && !it.isLongPress && it != ConfigurableGesture.PillSwipeDown }
+                val pillGestures = ConfigurableGesture.entries.filter { it.isPillGesture && !it.isLongPress }
                 pillGestures.forEachIndexed { index, gesture ->
                     val currentAction = getActionForGesture(gesture, settings)
                     val isActionDisabled = !settings.enablePillSwipeActions || currentAction == SwipeAction.None
@@ -816,7 +815,7 @@ private fun getActionForGesture(gesture: ConfigurableGesture, settings: SmartIsl
     ConfigurableGesture.PillSwipeLeft -> SwipeAction.fromId(settings.pillSwipeLeftAction, SwipeAction.PreviousNotification)
     ConfigurableGesture.PillSwipeRight -> SwipeAction.fromId(settings.pillSwipeRightAction, SwipeAction.NextNotification)
     ConfigurableGesture.PillSwipeUp -> SwipeAction.fromId(settings.pillSwipeUpAction, SwipeAction.DismissCurrent)
-    ConfigurableGesture.PillSwipeDown -> FIXED_PILL_SWIPE_DOWN_ACTION
+    ConfigurableGesture.PillSwipeDown -> SwipeAction.fromId(settings.pillSwipeDownAction, SwipeAction.NotificationShade)
     ConfigurableGesture.ExpandedSwipeUp -> SwipeAction.fromId(settings.swipeUpAction, SwipeAction.DismissCurrent)
     ConfigurableGesture.ExpandedSwipeHoldUp -> SwipeAction.fromId(settings.swipeHoldUpAction, SwipeAction.DismissAll)
     ConfigurableGesture.ExpandedSwipeDown -> FIXED_EXPANDED_SWIPE_DOWN_ACTION
