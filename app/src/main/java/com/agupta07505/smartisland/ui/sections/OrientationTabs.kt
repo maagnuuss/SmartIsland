@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.ui.sections
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -58,7 +61,7 @@ fun OrientationTabs(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = if (tab == OrientationTab.Portrait) "Vertical" else "Horizontal",
+                    text = if (tab == OrientationTab.Portrait) uiText(R.string.ui_bilingual_b_54, "Portrait") else uiText(R.string.ui_bilingual_b_55, "Landscape"),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                     color = if (isSelected) MaterialTheme.colorScheme.onSurface

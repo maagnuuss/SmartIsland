@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.ui.sections
 
+import com.agupta07505.smartisland.util.uiText
+
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -1108,7 +1110,7 @@ fun NotificationsAndPrivacySection(
                                 color = MaterialTheme.colorScheme.primary
                             )
                             Text(
-                                text = "Activas",
+                                text = uiText(R.string.ui_bilingual_b_44, "Active"),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer
                             )
@@ -1132,7 +1134,7 @@ fun NotificationsAndPrivacySection(
                                 color = if (excludedCount > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text(
-                                text = "Excluidas",
+                                text = uiText(R.string.ui_bilingual_b_45, "Excluded"),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (excludedCount > 0) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -1156,7 +1158,7 @@ fun NotificationsAndPrivacySection(
                                 color = if (mutedCount > 0) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text(
-                                text = "Silenciadas",
+                                text = uiText(R.string.ui_bilingual_b_46, "Muted"),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (mutedCount > 0) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -1257,7 +1259,7 @@ fun NotificationsAndPrivacySection(
 
                                 Icon(
                                     imageVector = Icons.Rounded.Tune,
-                                    contentDescription = "Configurar",
+                                    contentDescription = uiText(R.string.ui_bilingual_b_47, "Configure"),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(18.dp)
                                 )
@@ -1266,7 +1268,7 @@ fun NotificationsAndPrivacySection(
 
                         if (customizedApps.size > 4) {
                             Text(
-                                text = "+${customizedApps.size - 4} aplicaciones personalizadas más",
+                                text = uiText(R.string.ui_bilingual_b_48, "+${customizedApps.size - 4} more customized apps", customizedApps.size - 4),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier
@@ -1381,7 +1383,7 @@ fun NotificationsAndPrivacySection(
                             trailingIcon = {
                                 if (query.isNotEmpty()) {
                                     IconButton(onClick = { query = "" }) {
-                                        Icon(Icons.Rounded.Close, contentDescription = "Borrar búsqueda", modifier = Modifier.size(18.dp))
+                                        Icon(Icons.Rounded.Close, contentDescription = uiText(R.string.ui_bilingual_b_49, "Clear search"), modifier = Modifier.size(18.dp))
                                     }
                                 }
                             },
@@ -1433,7 +1435,7 @@ fun NotificationsAndPrivacySection(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "${filteredApps.size} aplicaciones",
+                                text = uiText(R.string.ui_bilingual_b_50, "${filteredApps.size} apps", filteredApps.size),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -1556,7 +1558,7 @@ fun NotificationsAndPrivacySection(
                                                         )
                                                     } else {
                                                         Text(
-                                                            text = if (isSoundMuted) "Activa • Silenciada" else "Activas",
+                                                            text = if (isSoundMuted) uiText(R.string.ui_bilingual_b_51, "Active • Muted") else uiText(R.string.ui_bilingual_b_44, "Active"),
                                                             style = MaterialTheme.typography.labelSmall,
                                                             color = if (isSoundMuted) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant
                                                         )
@@ -1587,7 +1589,7 @@ fun NotificationsAndPrivacySection(
                                             ) {
                                                 Icon(
                                                     imageVector = Icons.Rounded.Tune,
-                                                    contentDescription = "Opciones",
+                                                    contentDescription = uiText(R.string.ui_bilingual_b_52, "Options"),
                                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                                     modifier = Modifier.size(18.dp)
                                                 )
@@ -1601,7 +1603,7 @@ fun NotificationsAndPrivacySection(
                 },
                 confirmButton = {
                     TextButton(onClick = { showAppManagerDialog = false }) {
-                        Text("Listo", fontWeight = FontWeight.Bold)
+                        Text(uiText(R.string.ui_bilingual_b_53, "Done"), fontWeight = FontWeight.Bold)
                     }
                 }
             )
@@ -1814,7 +1816,7 @@ fun NotificationsAndPrivacySection(
                 },
                 confirmButton = {
                     TextButton(onClick = { selectedAppForOptions = null }) {
-                        Text("Listo", fontWeight = FontWeight.Bold)
+                        Text(uiText(R.string.ui_bilingual_b_53, "Done"), fontWeight = FontWeight.Bold)
                     }
                 },
                 dismissButton = {

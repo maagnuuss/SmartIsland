@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.ui.sections
 
+import com.agupta07505.smartisland.util.uiText
+
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -129,35 +131,35 @@ fun LandscapeSection(
         }
 
         CollapsibleCard(
-            title = "Burbuja en reposo",
+            title = uiText(R.string.ui_bilingual_b_20, "Idle cutout"),
             stateKey = "land_idle",
-            summary = "Círculo pequeño visible cuando no hay actividad",
+            summary = uiText(R.string.ui_bilingual_b_21, "The small circle shown when nothing is on the island"),
             initiallyExpanded = false
         ) {
             GroupLabel("Position")
             ChoiceRow(
                 options = listOf(
-                    SmartIslandSettings.LANDSCAPE_POSITION_AUTO to "Cámara",
-                    SmartIslandSettings.LANDSCAPE_POSITION_LEFT to "Izquierda",
-                    SmartIslandSettings.LANDSCAPE_POSITION_MIDDLE to "Centro",
-                    SmartIslandSettings.LANDSCAPE_POSITION_RIGHT to "Derecha"
+                    SmartIslandSettings.LANDSCAPE_POSITION_AUTO to uiText(R.string.ui_bilingual_b_22, "Camera"),
+                    SmartIslandSettings.LANDSCAPE_POSITION_LEFT to uiText(R.string.ui_bilingual_b_23, "Left"),
+                    SmartIslandSettings.LANDSCAPE_POSITION_MIDDLE to uiText(R.string.ui_bilingual_b_24, "Middle"),
+                    SmartIslandSettings.LANDSCAPE_POSITION_RIGHT to uiText(R.string.ui_bilingual_b_25, "Right")
                 ),
                 selected = settings.landscapeCirclePosition,
                 onSelect = { scope.launch { repository.setLandscapeCirclePosition(it) } }
             )
-            HintText("La opción Cámara se sitúa sobre la cámara frontal o en la esquina superior de su lado si no se detecta.")
+            HintText(uiText(R.string.ui_bilingual_b_26, "Camera sits on the camera cutout, or the top corner on the camera's side if none is reported."))
 
             GroupDivider()
             GroupLabel("Size and look")
             SliderSettingItem(
-                label = "Tamaño",
+                label = uiText(R.string.ui_bilingual_b_27, "Size"),
                 value = circleSize,
                 range = SmartIslandSettings.MIN_CIRCLE_SIZE..SmartIslandSettings.MAX_CIRCLE_SIZE,
                 onValueChange = { circleSize = it },
                 onValueChangeFinished = { scope.launch { repository.setLandscapeCircleSize(circleSize) } }
             )
             SliderSettingItem(
-                label = "Opacidad",
+                label = uiText(R.string.ui_bilingual_b_28, "Opacity"),
                 value = circleOpacity * 100f,
                 range = (SmartIslandSettings.MIN_CIRCLE_OPACITY * 100f)..(SmartIslandSettings.MAX_OPACITY * 100f),
                 suffix = "%",
@@ -171,7 +173,7 @@ fun LandscapeSection(
             GroupDivider()
             GroupLabel("Fine tuning")
             SliderSettingItem(
-                label = "Desplazamiento horizontal",
+                label = uiText(R.string.ui_bilingual_b_29, "Horizontal offset"),
                 value = circleXAdjust.coerceIn(-landscapeHalfWidthDp, landscapeHalfWidthDp),
                 range = -landscapeHalfWidthDp..landscapeHalfWidthDp,
                 onValueChange = { circleXAdjust = it },
@@ -180,7 +182,7 @@ fun LandscapeSection(
             if (settings.landscapeCirclePosition == SmartIslandSettings.LANDSCAPE_POSITION_AUTO) {
                 // On the camera the height comes from the cutout itself; this only nudges it.
                 SliderSettingItem(
-                    label = "Ajuste vertical desde la cámara",
+                    label = uiText(R.string.ui_bilingual_b_30, "Vertical fine-tune (from camera)"),
                     value = circleYAdjust,
                     range = -VERTICAL_TUNE_RANGE_DP..VERTICAL_TUNE_RANGE_DP,
                     onValueChange = { circleYAdjust = it },
@@ -188,7 +190,7 @@ fun LandscapeSection(
                 )
             } else {
                 SliderSettingItem(
-                    label = "Desplazamiento vertical",
+                    label = uiText(R.string.ui_bilingual_b_31, "Vertical offset"),
                     value = circleY,
                     range = SmartIslandSettings.MIN_Y_OFFSET..SmartIslandSettings.MAX_LANDSCAPE_Y_OFFSET,
                     onValueChange = { circleY = it },
@@ -202,22 +204,22 @@ fun LandscapeSection(
                     circleY = (landscapeHeightDp / 2f - circleSize / 2f)
                         .coerceIn(SmartIslandSettings.MIN_Y_OFFSET, SmartIslandSettings.MAX_LANDSCAPE_Y_OFFSET)
                     scope.launch { repository.setLandscapeCircleYOffset(circleY) }
-                }) { Text("Centrar en el borde lateral") }
+                }) { Text(uiText(R.string.ui_bilingual_b_32, "Centre on the side edge")) }
             }
         }
 
         CollapsibleCard(
-            title = "Cápsula con contenido",
+            title = uiText(R.string.ui_bilingual_b_33, "Cutout with content"),
             stateKey = "land_content",
-            summary = "Barra visible mientras hay una notificación o un evento",
+            summary = uiText(R.string.ui_bilingual_b_34, "The bar shown while a notification or event is on the island"),
             initiallyExpanded = false
         ) {
             GroupLabel("Position")
             ChoiceRow(
                 options = listOf(
-                    SmartIslandSettings.LANDSCAPE_POSITION_LEFT to "Izquierda",
-                    SmartIslandSettings.LANDSCAPE_POSITION_MIDDLE to "Centro superior",
-                    SmartIslandSettings.LANDSCAPE_POSITION_RIGHT to "Derecha"
+                    SmartIslandSettings.LANDSCAPE_POSITION_LEFT to uiText(R.string.ui_bilingual_b_23, "Left"),
+                    SmartIslandSettings.LANDSCAPE_POSITION_MIDDLE to uiText(R.string.ui_bilingual_b_35, "Top middle"),
+                    SmartIslandSettings.LANDSCAPE_POSITION_RIGHT to uiText(R.string.ui_bilingual_b_25, "Right")
                 ),
                 // An older "camera" choice behaves as top middle.
                 selected = settings.landscapePillPosition.takeIf {
@@ -225,19 +227,19 @@ fun LandscapeSection(
                 } ?: SmartIslandSettings.LANDSCAPE_POSITION_MIDDLE,
                 onSelect = { scope.launch { repository.setLandscapePillPosition(it) } }
             )
-            HintText("En una esquina, la tarjeta se acerca al borde superior; en el centro, se abre debajo de la barra.")
+            HintText(uiText(R.string.ui_bilingual_b_36, "In a corner the opened card moves up near the screen edge; in the middle it drops just below the bar."))
 
             GroupDivider()
-            GroupLabel("Tamaño")
+            GroupLabel(uiText(R.string.ui_bilingual_b_27, "Size"))
             SliderSettingItem(
-                label = "Ancho",
+                label = uiText(R.string.ui_bilingual_b_37, "Width"),
                 value = pillWidth,
                 range = SmartIslandSettings.MIN_WIDTH..SmartIslandSettings.MAX_WIDTH,
                 onValueChange = { pillWidth = it },
                 onValueChangeFinished = { scope.launch { repository.setLandscapePillGeometry(pillWidth, settings.landscapeHeight, settings.landscapeXOffset, settings.landscapeYOffset) } }
             )
             SliderSettingItem(
-                label = "Alto",
+                label = uiText(R.string.ui_bilingual_b_38, "Height"),
                 value = pillHeight,
                 range = SmartIslandSettings.MIN_HEIGHT..SmartIslandSettings.MAX_HEIGHT,
                 onValueChange = { pillHeight = it },
@@ -246,13 +248,13 @@ fun LandscapeSection(
 
             GroupDivider()
             GroupLabel("Size with a card")
-            HintText("La cápsula de widgets en reposo tiene el ancho anterior. Con una tarjeta puede ampliarse y vuelve a su tamaño al cerrarla.")
+            HintText(uiText(R.string.ui_bilingual_b_39, "The pill that only carries the idle widgets has the width above. With a card on it, it can stretch wider and shrinks back when the card is put away."))
             Row(
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Text("Mismo tamaño que en reposo", modifier = Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
+                Text(uiText(R.string.ui_bilingual_b_40, "Same size as idle cutout"), modifier = Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
                 Switch(
                     checked = settings.contentPillSameAsIdleLandscape,
                     onCheckedChange = { scope.launch { repository.setContentPillSameAsIdle(true, it) } }
@@ -260,7 +262,7 @@ fun LandscapeSection(
             }
             if (!settings.contentPillSameAsIdleLandscape) {
                 SliderSettingItem(
-                    label = "Ancho de la cápsula con contenido",
+                    label = uiText(R.string.ui_bilingual_b_41, "Cutout width with content"),
                     value = contentPercent,
                     range = SmartIslandSettings.MIN_CONTENT_PILL_PERCENT..SmartIslandSettings.MAX_CONTENT_PILL_PERCENT,
                     suffix = "%",
@@ -273,14 +275,14 @@ fun LandscapeSection(
             GroupDivider()
             GroupLabel("Fine tuning")
             SliderSettingItem(
-                label = "Desplazamiento horizontal",
+                label = uiText(R.string.ui_bilingual_b_29, "Horizontal offset"),
                 value = pillX.coerceIn(-landscapeHalfWidthDp, landscapeHalfWidthDp),
                 range = -landscapeHalfWidthDp..landscapeHalfWidthDp,
                 onValueChange = { pillX = it },
                 onValueChangeFinished = { scope.launch { repository.setLandscapePillGeometry(settings.landscapeWidth, settings.landscapeHeight, pillX, settings.landscapeYOffset) } }
             )
             SliderSettingItem(
-                label = "Desplazamiento vertical",
+                label = uiText(R.string.ui_bilingual_b_31, "Vertical offset"),
                 value = pillY,
                 range = SmartIslandSettings.MIN_Y_OFFSET..SmartIslandSettings.MAX_LANDSCAPE_Y_OFFSET,
                 onValueChange = { pillY = it },
@@ -293,13 +295,13 @@ fun LandscapeSection(
                     pillY = (landscapeHeightDp / 2f - settings.landscapeHeight / 2f)
                         .coerceIn(SmartIslandSettings.MIN_Y_OFFSET, SmartIslandSettings.MAX_LANDSCAPE_Y_OFFSET)
                     scope.launch { repository.setLandscapePillGeometry(settings.landscapeWidth, settings.landscapeHeight, settings.landscapeXOffset, pillY) }
-                }) { Text("Centrar en el borde lateral") }
+                }) { Text(uiText(R.string.ui_bilingual_b_32, "Centre on the side edge")) }
             }
 
             GroupDivider()
             GroupLabel("Look")
             SliderSettingItem(
-                label = "Opacidad",
+                label = uiText(R.string.ui_bilingual_b_28, "Opacity"),
                 value = pillOpacity * 100f,
                 range = (SmartIslandSettings.MIN_OPACITY * 100f)..(SmartIslandSettings.MAX_OPACITY * 100f),
                 suffix = "%",
@@ -312,9 +314,9 @@ fun LandscapeSection(
         }
 
         CollapsibleCard(
-            title = "Aplicaciones excluidas",
+            title = uiText(R.string.ui_bilingual_b_42, "Exempt apps"),
             stateKey = "land_exempt_apps",
-            summary = "Aplicaciones que ocultan la isla en horizontal",
+            summary = uiText(R.string.ui_bilingual_b_43, "Apps that switch the island totally off in landscape"),
             initiallyExpanded = false
         ) {
             ExemptAppsCard(settings = settings, repository = repository, landscape = true)

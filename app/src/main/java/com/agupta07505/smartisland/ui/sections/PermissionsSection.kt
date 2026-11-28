@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.ui.sections
 
+import com.agupta07505.smartisland.util.uiText
+
 import android.content.Intent
 import android.provider.Settings
 import android.widget.Toast
@@ -287,7 +289,7 @@ fun PermissionsSection(
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                 ) {
                     Text(
-                        text = if (isRepairingAccessibility) "Reparando accesibilidad…" else "Reparar accesibilidad (Shizuku)",
+                        text = if (isRepairingAccessibility) uiText(R.string.ui_bilingual_b_57, "Repairing Accessibility...") else uiText(R.string.ui_bilingual_b_56, "Repair Accessibility (Shizuku)"),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -477,7 +479,7 @@ fun PermissionsSection(
                         }
                         Column {
                             Text(
-                                text = "Ocultar aviso de superposición",
+                                text = uiText(R.string.ui_bilingual_b_58, "Suppress System Overlay Warning"),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -490,7 +492,7 @@ fun PermissionsSection(
                                         .padding(horizontal = 8.dp, vertical = 2.dp)
                                 ) {
                                     Text(
-                                        text = "Configurado",
+                                        text = uiText(R.string.ui_bilingual_b_59, "Configured"),
                                         color = Color(0xFF0F9F6E),
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold
@@ -514,7 +516,7 @@ fun PermissionsSection(
                         shape = RoundedCornerShape(10.dp),
                         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
                     ) {
-                        Text(if (isOverlayWarningDisabled) "Abrir" else "Ocultar aviso", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        Text(if (isOverlayWarningDisabled) uiText(R.string.ui_bilingual_b_61, "Open") else uiText(R.string.ui_bilingual_b_60, "Hide Alert"), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
                 Spacer(Modifier.height(10.dp))
@@ -566,7 +568,7 @@ fun PermissionsSection(
                         }
                         Column {
                             Text(
-                                text = "Inicio automático y protección del servicio",
+                                text = uiText(R.string.ui_bilingual_b_62, "OEM Autostart & Kill Protection"),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -579,7 +581,7 @@ fun PermissionsSection(
                                         .padding(horizontal = 8.dp, vertical = 2.dp)
                                 ) {
                                     Text(
-                                        text = "Configurado",
+                                        text = uiText(R.string.ui_bilingual_b_59, "Configured"),
                                         color = Color(0xFF0F9F6E),
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold
@@ -597,7 +599,7 @@ fun PermissionsSection(
                                         val result = ShizukuManager.grantOemAutostartAndKillProtection(context)
                                         result.onSuccess {
                                             isOemAutostartEnabled = true
-                                            Toast.makeText(context, "Inicio automático concedido mediante Shizuku", Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, uiText(R.string.ui_bilingual_b_63, "OEM autostart granted via Shizuku!"), Toast.LENGTH_SHORT).show()
                                         }.onFailure { err ->
                                             Toast.makeText(context, "Error: ${err.localizedMessage}", Toast.LENGTH_SHORT).show()
                                         }
@@ -617,13 +619,13 @@ fun PermissionsSection(
                             shape = RoundedCornerShape(10.dp),
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
                         ) {
-                            Text("Evitar cierres", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                            Text(uiText(R.string.ui_bilingual_b_64, "Fix Kills"), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    text = "En Xiaomi/HyperOS, Samsung One UI, OPPO ColorOS y Vivo OriginOS, activa el inicio automático para evitar que el sistema detenga Nova Island.",
+                    text = uiText(R.string.ui_bilingual_b_65, "On Xiaomi/HyperOS, Samsung OneUI, OPPO ColorOS, and Vivo OriginOS, enable Autostart to prevent custom OEM task killers from terminating Nova Island."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     lineHeight = 16.sp

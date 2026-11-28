@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.ui.sections
 
+import com.agupta07505.smartisland.util.uiText
+
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -199,9 +201,9 @@ fun PositionsSection(
         }
 
         CollapsibleCard(
-            title = "Diseños preestablecidos",
+            title = uiText(R.string.ui_bilingual_b_66, "Quick presets"),
             stateKey = "pos_presets_${if (settings.enableNotchMode) "notch" else "pill"}",
-            summary = "Diseños rápidos para distintos tipos de cámara",
+            summary = uiText(R.string.ui_bilingual_b_67, "One-tap layouts for common camera cutouts"),
             initiallyExpanded = false,
             framed = false
         ) {
@@ -402,18 +404,18 @@ fun PositionsSection(
         }
 
         CollapsibleCard(
-            title = "Aplicaciones excluidas",
+            title = uiText(R.string.ui_bilingual_b_42, "Exempt apps"),
             stateKey = "pos_exempt_apps",
-            summary = "Aplicaciones que ocultan la isla por completo en vertical",
+            summary = uiText(R.string.ui_bilingual_b_68, "Apps that switch the island totally off in portrait"),
             initiallyExpanded = false
         ) {
             ExemptAppsCard(settings = settings, repository = repository, landscape = false)
         }
 
         CollapsibleCard(
-            title = "Tamaño y posición",
+            title = uiText(R.string.ui_bilingual_b_69, "Size and position"),
             stateKey = "pos_tuning_${if (settings.enableNotchMode) "notch" else "pill"}",
-            summary = "Ancho, alto, desplazamiento y radio de las esquinas",
+            summary = uiText(R.string.ui_bilingual_b_70, "Width, height, offsets and corner radius"),
             initiallyExpanded = false,
             framed = false
         ) {
@@ -641,9 +643,9 @@ fun PositionsSection(
         }
 
         CollapsibleCard(
-            title = "Sombra",
+            title = uiText(R.string.ui_bilingual_b_71, "Shadow"),
             stateKey = "pos_look_${if (settings.enableNotchMode) "notch" else "pill"}",
-            summary = "Sombra de la isla (opacidad y color en Colores)",
+            summary = uiText(R.string.ui_bilingual_b_72, "Drop shadow under the island (opacity and colour are in Colors)"),
             initiallyExpanded = false,
             framed = false
         ) {
@@ -807,7 +809,7 @@ internal fun PresetChipItem(
             if (isSelected) {
                 Icon(
                     imageVector = Icons.Rounded.CheckCircle,
-                    contentDescription = "Activo",
+                    contentDescription = uiText(R.string.ui_bilingual_b_73, "Active"),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(16.dp)
                 )
