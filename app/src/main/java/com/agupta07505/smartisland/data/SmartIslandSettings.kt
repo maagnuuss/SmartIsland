@@ -63,7 +63,7 @@ data class SmartIslandSettings(
     val disabledNotificationPackages: Set<String> = emptySet(),
     val disabledSoundPackages: Set<String> = emptySet(),
     val disabledEvents: Set<String> = emptySet(),
-    val hideWhenIdle: Boolean = false,
+    val hideWhenIdle: Boolean = true,
     val autoHidePill: Boolean = false,
     val autoHideTimeoutSeconds: Int = 5,
     val showInLandscape: Boolean = true,

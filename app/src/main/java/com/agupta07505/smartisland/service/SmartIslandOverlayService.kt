@@ -1326,10 +1326,23 @@ class SmartIslandOverlayService : AccessibilityService() {
                     val settingsVal = viewModel.displaySettings.value
                     val notificationsCount = viewModel.visibleNotifications.value.size
                     val isIdleHidden = settingsVal.hideWhenIdle && notificationsCount == 0 && !settingsVal.enableAppShortcuts
-                    if (isGone || isIdleHidden) {
+                    val portraitRecovery = !isExpanded && notificationsCount == 0 && settingsVal.hideWhenIdle &&
+                        viewModel.hasIdleStoredCards.value && !settingsVal.enableNotchMode &&
+                        resources.configuration.orientation != android.content.res.Configuration.ORIENTATION_LANDSCAPE
+                    if (isGone || (isIdleHidden && !portraitRecovery)) {
                         setTouchableInsetsMethod.invoke(insets, TOUCHABLE_INSETS_REGION)
                         val region = touchableRegionField.get(insets) as android.graphics.Region
                         region.setEmpty()
+                    } else if (portraitRecovery) {
+                        setTouchableInsetsMethod.invoke(insets, TOUCHABLE_INSETS_REGION)
+                        val region = touchableRegionField.get(insets) as android.graphics.Region
+                        val camera = cutoutTouchRect(settingsVal, false, view.height, force = true)
+                        if (camera != null) region.set(camera) else {
+                            val density = resources.displayMetrics.density
+                            val centre = resources.displayMetrics.widthPixels / 2f + settingsVal.xOffset * density
+                            val halfWidth = 20f * density
+                            region.set((centre - halfWidth).toInt(), 0, (centre + halfWidth).toInt(), minOf(view.height, (maxOf(28f, settingsVal.height) * density).toInt()))
+                        }
                     } else if (isExpanded) {
                         val surface = viewModel.expandedSurfaceBounds.value
                         if (viewModel.autoExpanded.value && surface != null && !viewModel.isInputActive.value) {
@@ -1439,7 +1452,7 @@ class SmartIslandOverlayService : AccessibilityService() {
         }
     }
 
-    private fun cutoutTouchRect(settingsVal: SmartIslandSettings, isLandscapeNow: Boolean, windowHeightPx: Int): android.graphics.Rect? {
+    private fun cutoutTouchRect(settingsVal: SmartIslandSettings, isLandscapeNow: Boolean, windowHeightPx: Int, force: Boolean = false): android.graphics.Rect? {
         if (!isTouchableRegionSupported.value) return null
         val area = com.agupta07505.smartisland.util.CameraCutoutDetector.areaFor(settingsVal, detectedCutout(), isLandscapeNow) ?: return null
         val overlaps = com.agupta07505.smartisland.model.centreBandOverlapsCutout(
@@ -1452,7 +1465,7 @@ class SmartIslandOverlayService : AccessibilityService() {
             cutoutTopDp = area.topDp,
             cutoutHeightDp = area.heightDp
         )
-        if (overlaps) return null
+        if (overlaps && !force) return null
         val target = com.agupta07505.smartisland.model.cutoutTouchTarget(area)
         val density = resources.displayMetrics.density
         val screenWidth = resources.displayMetrics.widthPixels

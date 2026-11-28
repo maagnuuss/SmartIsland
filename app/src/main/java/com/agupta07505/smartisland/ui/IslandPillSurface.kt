@@ -146,7 +146,7 @@ internal fun Modifier.islandPillSurface(
             // Keep the top edge in place: the stretch reaches down only.
             translationY += com.agupta07505.smartisland.util.SwipeDownPull.topAnchorShiftPx(pullScaleY, size.height)
             // Only the pill exit fades the layer.
-            alpha = if (shellHidden()) 0f else (pillExit.shellAlpha() * layout.hidingAlpha)
+            alpha = if (shellHidden()) 0f else (pillExit.shellAlpha() * layout.shellHidingAlpha)
         }
         .then(
             if (settings.enableShadow && settings.shadowElevation > 0f && !layout.isHiding && !twoIslandsDrawn) {

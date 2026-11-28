@@ -81,25 +81,39 @@ internal class IslandLayout(
     private val originX: () -> Dp,
     private val originY: () -> Dp,
     private val expandProgressState: State<Float>,
-    private val hidingAlphaState: State<Float>
+    private val hidingAlphaState: State<Float>,
+    private val cameraMorph: Boolean,
+    private val cameraDiameterDp: Float,
+    private val cameraCentreXDp: Float,
+    private val cameraCentreYDp: Float
 ) {
     val expandProgress: Float get() = expandProgressState.value
     val singleSurfaceAlpha: Float get() = singleSurfaceAlphaState.value
     /** The single island's shadow: it still fades in (the card island's shadow is off by then), the surface does not. */
     val singleShadowAlpha: Float get() = singleShadowAlphaState.value
     val hidingAlpha: Float get() = hidingAlphaState.value
+    private val cameraPresence: Float get() = if (cameraMorph) hidingAlphaState.value.coerceIn(0f, 1f) else 1f
+    val shellHidingAlpha: Float get() = if (cameraMorph) com.agupta07505.smartisland.model.CameraMorph.shellAlpha(cameraPresence) else hidingAlpha
+    val cameraContentAlpha: Float get() = if (cameraMorph) com.agupta07505.smartisland.model.CameraMorph.contentAlpha(cameraPresence) else 1f
     val width: Dp get() = widthState.value
     val height: Dp get() = heightState.value
-    val yOffset: Dp get() = originY()
+    val yOffset: Dp get() {
+        if (!cameraMorph) return originY()
+        val centre = originY().value + heightState.value.value / 2f
+        val destination = cameraCentreYDp - topShift.value.coerceAtLeast(0f)
+        return (com.agupta07505.smartisland.model.CameraMorph.lerp(destination, centre, cameraPresence) - safeHeight.value / 2f).dp
+    }
     val topShift: Dp get() = topShiftState.value
-    val animatedXOffset: Dp get() = originX()
+    val animatedXOffset: Dp get() = if (cameraMorph) com.agupta07505.smartisland.model.CameraMorph.lerp(cameraCentreXDp, originX().value, cameraPresence).dp else originX()
     val collapsedAlpha: Float get() = collapsedAlphaState.value
     val expandedAlpha: Float get() = expandedAlphaState.value
     val contentScale: Float get() = contentScaleState.value
     val contentSlideY: Dp get() = contentSlideYState.value
-    val safeWidth: Dp get() = (if (isHiding && hidingAlphaState.value <= 0.01f) 0.dp else widthState.value).coerceAtLeast(0.dp)
-    val safeHeight: Dp get() = (if (isHiding && hidingAlphaState.value <= 0.01f) 0.dp else heightState.value).coerceAtLeast(0.dp)
-    val safeRadius: Dp get() = radiusState.value.coerceAtLeast(0.dp)
+    val safeWidth: Dp get() = if (cameraMorph) com.agupta07505.smartisland.model.CameraMorph.dimension(widthState.value.value, cameraDiameterDp, cameraPresence).dp else (if (isHiding && hidingAlphaState.value <= 0.01f) 0.dp else widthState.value).coerceAtLeast(0.dp)
+    val safeHeight: Dp get() = if (cameraMorph) com.agupta07505.smartisland.model.CameraMorph.dimension(heightState.value.value, cameraDiameterDp, cameraPresence).dp else (if (isHiding && hidingAlphaState.value <= 0.01f) 0.dp else heightState.value).coerceAtLeast(0.dp)
+    val safeRadius: Dp get() = if (cameraMorph) {
+        com.agupta07505.smartisland.model.CameraMorph.radius(radiusState.value.value, safeHeight.value, cameraPresence).dp
+    } else radiusState.value.coerceAtLeast(0.dp)
     /**
      * The pill's own content layer is composed (its fade is above 0). Only changes when that flips, so reading it in
      * composition is cheap.
@@ -190,7 +204,7 @@ internal fun CollapsedContentLayer(
                 val enterShare = if (maxSlidePx > 0f) {
                     (kotlin.math.abs(ui.pillEnter.value) / (maxSlidePx * PILL_ENTER_DISTANCE_FRACTION)).coerceIn(0f, 1f)
                 } else 0f
-                alpha = layout.collapsedAlpha * fade.factor * (1f - PILL_ENTER_FADE * enterShare) * (1f - ui.chimeShow.value)
+                alpha = layout.cameraContentAlpha * layout.collapsedAlpha * fade.factor * (1f - PILL_ENTER_FADE * enterShare) * (1f - ui.chimeShow.value)
             }
     ) {
         IslandCollapsedContent(
@@ -395,12 +409,15 @@ internal fun rememberIslandLayout(
         if (isLandscape && !settings.enableNotchMode) LANDSCAPE_LAUNCHER_TOP_GAP_DP.dp
         else (expandedTopOffsetBase - LAUNCHER_EXPANDED_LIFT_DP.dp).coerceAtLeast(0.dp)
     } else expandedTopOffsetBase
-    val isIdleHiding = settings.hideWhenIdle && notifications.isEmpty()
-    val isHiding = (isIdleHiding || (settings.autoHidePill && isAutoHidden))
+    val cameraMorph = !isLandscape && !settings.enableNotchMode
+    val cameraArea = rememberCameraCutoutArea(settings, isLandscape)
+    val cameraDiameterDp = minOf(cameraArea?.widthDp ?: 12f, cameraArea?.heightDp ?: 12f).coerceIn(4f, 32f)
+    val isIdleHiding = settings.hideWhenIdle && notifications.isEmpty() && !expanded
+    val isHiding = (isIdleHiding || (settings.autoHidePill && isAutoHidden && !expanded))
     val hidingAlphaState = animateFloatAsState(
         targetValue = if (isHiding) 0f else 1f,
         animationSpec = tween(
-            durationMillis = animSpeed.durationMs(alphaMs),
+            durationMillis = if (cameraMorph) animSpeed.durationMs(320) else animSpeed.durationMs(alphaMs),
             easing = FastOutSlowInEasing
         ),
         label = "hidingAlpha"
@@ -670,7 +687,11 @@ internal fun rememberIslandLayout(
         originX = originX,
         originY = originY,
         expandProgressState = expandProgressState,
-        hidingAlphaState = hidingAlphaState
+        hidingAlphaState = hidingAlphaState,
+        cameraMorph = cameraMorph,
+        cameraDiameterDp = cameraDiameterDp,
+        cameraCentreXDp = cameraArea?.centreXDp ?: settings.xOffset,
+        cameraCentreYDp = cameraArea?.let { it.topDp + it.heightDp / 2f - settings.yOffset } ?: settings.height / 2f
     )
 }
 

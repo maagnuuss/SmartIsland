@@ -7,7 +7,11 @@
 
 package com.agupta07505.smartisland.ui
 
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
+import kotlin.math.abs
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
@@ -27,25 +31,58 @@ internal fun HiddenPillTouchTarget(
     settings: SmartIslandSettings,
     layout: IslandLayout,
     cb: IslandCallbacks,
-    ui: IslandInteractionState
+    ui: IslandInteractionState,
+    cameraArea: com.agupta07505.smartisland.model.CutoutArea? = null,
+    portraitCamera: Boolean = false
 ) {
     if (layout.isHiding && !cb.currentExpanded) {
+        val target = if (portraitCamera) com.agupta07505.smartisland.model.cutoutTouchTarget(cameraArea ?: com.agupta07505.smartisland.model.CutoutArea(settings.xOffset, settings.yOffset, settings.height, settings.height)) else null
+        val reveal: () -> Unit = {
+            if (cb.currentSettings.autoHidePill && ui.isAutoHidden) {
+                ui.isAutoHidden = false
+                ui.touch()
+            } else if (cb.currentHasIdleStoredCards) {
+                cb.currentOnRevealIdleCards()
+            } else if (cb.currentNotifications.isNotEmpty()) {
+                cb.currentOnToggle()
+            }
+        }
+        val currentReveal = androidx.compose.runtime.rememberUpdatedState(reveal)
         Box(
             modifier = Modifier
-                .width(settings.width.dp)
-                .height(settings.height.dp)
+                .width((target?.widthDp ?: settings.width).dp)
+                .height((target?.heightDp ?: settings.height).dp)
                 .graphicsLayer {
-                    translationX = layout.collapsedMainOffset.toPx()
+                    translationX = (target?.centreXDp?.dp ?: layout.collapsedMainOffset).toPx()
+                    translationY = ((target?.topDp ?: settings.yOffset) - settings.yOffset).coerceAtLeast(0f).dp.toPx()
                 }
-                .pointerInput(Unit) {
-                    detectTapGestures {
-                        if (settings.autoHidePill && ui.isAutoHidden) {
-                            ui.isAutoHidden = false
-                            ui.touch()
-                        } else if (cb.currentNotifications.isEmpty() && cb.currentHasIdleStoredCards) {
-                            cb.currentOnRevealIdleCards()
-                        } else if (cb.currentNotifications.isNotEmpty()) {
-                            cb.currentOnToggle()
+                .pointerInput(portraitCamera) {
+                    if (!portraitCamera) {
+                        detectTapGestures { currentReveal.value() }
+                    } else {
+                        awaitEachGesture {
+                            val down = awaitFirstDown(requireUnconsumed = false)
+                            val threshold = 18.dp.toPx()
+                            var maxDistance = 0f
+                            var deltaX = 0f
+                            var deltaY = 0f
+                            while (true) {
+                                val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
+                                deltaX = change.position.x - down.position.x
+                                deltaY = change.position.y - down.position.y
+                                maxDistance = maxOf(maxDistance, abs(deltaX), abs(deltaY))
+                                if (change.changedToUpIgnoreConsumed()) {
+                                    val tap = maxDistance < viewConfiguration.touchSlop
+                                    val sideways = abs(deltaX) >= threshold && abs(deltaX) > abs(deltaY)
+                                    if (tap || sideways) {
+                                        change.consume()
+                                        currentReveal.value()
+                                    }
+                                    break
+                                }
+                                if (!change.pressed) break
+                                if (abs(deltaX) > viewConfiguration.touchSlop && abs(deltaX) > abs(deltaY)) change.consume()
+                            }
                         }
                     }
                 }

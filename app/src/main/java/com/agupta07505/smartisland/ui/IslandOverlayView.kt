@@ -370,7 +370,6 @@ fun IslandOverlayView(
             .islandTopInset { layout.topShift.coerceAtLeast(0.dp).roundToPx() },
         contentAlignment = Alignment.TopCenter
     ) {
-        HiddenPillTouchTarget(settings, layout, cb, ui)
 
         // Notch mode, collapsed: square top corners. The radius itself is read in the draw phase (IslandShellModifiers.kt).
         val squareTop = settings.enableNotchMode && !expanded
@@ -555,7 +554,7 @@ fun IslandOverlayView(
         // is the pill's row, so the target sits at the cutout's spot inside it (the service adds the same rectangle to the touchable region).
         val cutoutTarget = cutoutArea?.let { com.agupta07505.smartisland.model.cutoutTouchTarget(it) }
         CutoutLongPressTarget(
-            enabled = !expanded && !isLandscape && !settings.enableNotchMode && cutoutTarget != null && !centreOverlapsCutout,
+            enabled = !layout.isHiding && !expanded && !isLandscape && !settings.enableNotchMode && cutoutTarget != null && !centreOverlapsCutout,
             width = (cutoutTarget?.widthDp ?: 0f).dp,
             height = (cutoutTarget?.heightDp ?: 0f).dp,
             modifier = Modifier
@@ -573,6 +572,7 @@ fun IslandOverlayView(
                 }
             }
         )
+        HiddenPillTouchTarget(settings, layout, cb, ui, cameraArea = cutoutArea, portraitCamera = !isLandscape && !settings.enableNotchMode)
         PortraitPillCenterTarget(
             enabled = expanded && com.agupta07505.smartisland.model.portraitCenterTapIsIdleControl(
                 isLandscape = isLandscape,

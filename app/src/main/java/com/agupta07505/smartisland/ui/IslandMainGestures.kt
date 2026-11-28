@@ -366,7 +366,7 @@ internal fun Modifier.islandMainGestures(
 
                                 if (fireDirection != null) {
                                     pillGestureTriggered = true
-                                    commitPillSwipe(fireDirection, dragAccumulatorX, cb, runner, ui, scope, maxSlidePx)
+                                    commitPillSwipe(fireDirection, dragAccumulatorX, cb, runner, ui, scope, maxSlidePx, isLandscape)
                                 } else if ((isPillSwipeEnabled && crossedOnce) || tapGuard.exceeded) {
                                     // Pulled back towards the start, too diagonal, or simply moved too far for a tap: no gesture,
                                     // and not a tap either (the dead zone: a drag under the swipe threshold does not expand the pill).
@@ -733,7 +733,8 @@ private fun commitPillSwipe(
     runner: IslandActionRunner,
     ui: IslandInteractionState,
     scope: CoroutineScope,
-    maxSlidePx: Float
+    maxSlidePx: Float,
+    isLandscape: Boolean
 ) {
     val settings = cb.currentSettings
     // Every swipe that fires restarts the secondary cutout's auto-merge timer (and the auto-hide timer) from now.
@@ -764,6 +765,21 @@ private fun commitPillSwipe(
     // Up and down (and a sideways swipe on a pill that has cards) keep the pill swipe actions, which are off when
     // only the widgets asked for the swipe.
     if (!settings.enablePillSwipeActions) return
+    val cameraCarousel = !isLandscape && !settings.enableNotchMode && sideways &&
+        action in setOf(SwipeAction.NextEvent, SwipeAction.PreviousEvent, SwipeAction.NextNotification, SwipeAction.PreviousNotification, SwipeAction.NextPrevious) &&
+        cb.currentNotifications.isNotEmpty()
+    val forward = when (action) {
+        SwipeAction.NextEvent, SwipeAction.NextNotification -> true
+        SwipeAction.PreviousEvent, SwipeAction.PreviousNotification -> false
+        else -> direction == PillSwipeDirection.Left
+    }
+    val target = if (cameraCarousel) com.agupta07505.smartisland.model.CameraMorph.carouselTarget(cb.currentSelectedIndex, cb.currentNotifications.size, forward) else -1
+    if (cameraCarousel && target < 0) {
+        // Hide the island, not the activities. The camera gesture can bring the same cards back.
+        ui.pendingEnterSign = 0
+        cb.currentOnIdleDotTap()
+        return
+    }
     if (sideways && swipeChangesCard(action)) {
         ui.lastCardSwipeMs = System.currentTimeMillis()
         // Swiped left: the old card left to the left, the new one comes from the right (and the other way round).
@@ -779,7 +795,8 @@ private fun commitPillSwipe(
             }
         }
     }
-    runner.run(action, cb.currentNotifications.getOrNull(cb.currentSelectedIndex))
+    if (cameraCarousel) cb.currentOnPageSelected(target)
+    else runner.run(action, cb.currentNotifications.getOrNull(cb.currentSelectedIndex))
 }
 
 /**
