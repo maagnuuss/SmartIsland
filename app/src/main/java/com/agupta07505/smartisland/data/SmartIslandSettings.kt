@@ -780,7 +780,7 @@ data class SmartIslandSettings(
 
         const val MIN_CONTENT_PILL_PERCENT = 100f
         const val MAX_CONTENT_PILL_PERCENT = 500f
-        const val DEFAULT_CONTENT_PILL_PERCENT = 410f
+        const val DEFAULT_CONTENT_PILL_PERCENT = 325f
         const val MIN_WIDTH = 32f
         const val MAX_WIDTH = 180f
         const val MIN_HEIGHT = 24f
