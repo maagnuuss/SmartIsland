@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.util
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import android.app.ActivityOptions
 import android.app.PendingIntent
 import android.content.ComponentName
@@ -113,6 +116,6 @@ object HotspotUtil {
             if (launched) return
         }
 
-        Toast.makeText(context, "Opening Hotspot settings...", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, uiText(R.string.ui_system_f_88, "Opening Hotspot settings..."), Toast.LENGTH_SHORT).show()
     }
 }

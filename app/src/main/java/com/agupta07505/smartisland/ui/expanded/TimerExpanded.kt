@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.ui.expanded
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -223,7 +226,7 @@ private fun TimerExpandedMiui(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.HourglassBottom,
-                    contentDescription = "Timer",
+                    contentDescription = uiText(R.string.ui_system_f_10, "Timer"),
                     tint = timerColor,
                     modifier = Modifier
                         .size(22.dp)
@@ -246,9 +249,9 @@ private fun TimerExpandedMiui(
                 )
                 Spacer(Modifier.height(2.dp))
                 val timerSubtitle = if (remainingSec == 0L && !isPaused) {
-                    "Time's up!"
+                    uiText(R.string.ui_system_f_1, "Time's up!")
                 } else if (isPaused) {
-                    "Paused"
+                    uiText(R.string.ui_system_f_3, "Paused")
                 } else {
                     val notifTitle = notification?.title.orEmpty()
                     val notifText = notification?.text.orEmpty()
@@ -257,11 +260,15 @@ private fun TimerExpandedMiui(
                     } else if (notifText.isNotBlank() && !notifText.equals("Timer", ignoreCase = true) && !notifText.matches(ClockOnlyRegex)) {
                         notifText
                     } else {
-                        "Timer Active"
+                        uiText(R.string.ui_system_f_5, "Timer Active")
                     }
                 }
                 Text(
-                    text = timerSubtitle,
+                    text = when (timerSubtitle) {
+                        "Running" -> uiText(R.string.ui_system_f_11, "Running")
+                        "Time's up" -> uiText(R.string.ui_system_f_12, "Time's up")
+                        else -> timerSubtitle
+                    },
                     color = if (remainingSec == 0L && !isPaused) Color(0xFFEF4444) else timerColor,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold
@@ -312,7 +319,7 @@ private fun TimerExpandedMiui(
 
                             Toast.makeText(
                                 context,
-                                "Clock Pause/Resume action unavailable",
+                                uiText(R.string.ui_system_f_7, "Clock Pause/Resume action unavailable"),
                                 Toast.LENGTH_SHORT
                             ).show()
                         } else {
@@ -338,7 +345,7 @@ private fun TimerExpandedMiui(
                     } else {
                         Icons.Rounded.Pause
                     },
-                    contentDescription = if (isPaused) "Resume" else "Pause",
+                    contentDescription = if (isPaused) uiText(R.string.ui_system_f_8, "Resume") else "Pause",
                     tint = Color.Black,
                     modifier = Modifier.size(20.dp)
                 )
@@ -365,7 +372,7 @@ private fun TimerExpandedMiui(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Stop,
-                    contentDescription = "Stop",
+                    contentDescription = uiText(R.string.ui_system_f_9, "Stop"),
                     tint = Color(0xFFEF4444),
                     modifier = Modifier.size(18.dp)
                 )
@@ -515,7 +522,7 @@ private fun TimerExpandedCurrent(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.HourglassBottom,
-                    contentDescription = "Timer",
+                    contentDescription = uiText(R.string.ui_system_f_10, "Timer"),
                     tint = timerColor,
                     modifier = Modifier
                         .size(22.dp)
@@ -538,9 +545,9 @@ private fun TimerExpandedCurrent(
                 )
                 Spacer(Modifier.height(2.dp))
                 val timerSubtitle = if (finished && !isPaused) {
-                    "Time's up!"
+                    uiText(R.string.ui_system_f_2, "Time's up!")
                 } else if (isPaused) {
-                    "Paused"
+                    uiText(R.string.ui_system_f_4, "Paused")
                 } else {
                     val notifTitle = notification?.title.orEmpty()
                     val notifText = notification?.text.orEmpty()
@@ -549,11 +556,15 @@ private fun TimerExpandedCurrent(
                     } else if (notifText.isNotBlank() && !notifText.equals("Timer", ignoreCase = true) && !notifText.matches(ClockOnlyRegex)) {
                         notifText
                     } else {
-                        "Timer Active"
+                        uiText(R.string.ui_system_f_6, "Timer Active")
                     }
                 }
                 Text(
-                    text = timerSubtitle,
+                    text = when (timerSubtitle) {
+                        "Running" -> uiText(R.string.ui_system_f_11, "Running")
+                        "Time's up" -> uiText(R.string.ui_system_f_12, "Time's up")
+                        else -> timerSubtitle
+                    },
                     color = if (finished && !isPaused) LocalIslandPalette.current.danger else timerColor,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold

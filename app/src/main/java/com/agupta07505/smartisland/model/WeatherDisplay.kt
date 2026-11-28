@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.model
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import java.util.Locale
 import org.json.JSONArray
 import org.json.JSONObject
@@ -234,13 +237,13 @@ object WeatherDisplay {
 
     /** At most five letters: the pill's value slot is narrow. */
     fun shortName(look: WeatherLook, isDay: Boolean): String = when (look) {
-        WeatherLook.Clear -> if (isDay) "Sunny" else "Clear"
-        WeatherLook.PartlyCloudy -> "Fair"
-        WeatherLook.Cloudy -> "Cloud"
-        WeatherLook.Fog -> "Fog"
-        WeatherLook.Rain -> "Rain"
-        WeatherLook.Snow -> "Snow"
-        WeatherLook.Storm -> "Storm"
+        WeatherLook.Clear -> if (isDay) uiText(R.string.ui_system_f_62, "Sunny") else "Clear"
+        WeatherLook.PartlyCloudy -> uiText(R.string.ui_system_f_63, "Fair")
+        WeatherLook.Cloudy -> uiText(R.string.ui_system_f_64, "Cloud")
+        WeatherLook.Fog -> uiText(R.string.ui_system_f_65, "Fog")
+        WeatherLook.Rain -> uiText(R.string.ui_system_f_66, "Rain")
+        WeatherLook.Snow -> uiText(R.string.ui_system_f_67, "Snow")
+        WeatherLook.Storm -> uiText(R.string.ui_system_f_68, "Storm")
     }
 
     /** True when the lookup has to ask again to get what the choices need. */
@@ -285,31 +288,31 @@ object WeatherDisplay {
 
     fun stat(id: String, x: WeatherExtras, fahrenheit: Boolean, is24: Boolean): WeatherStat? = when (id) {
         WeatherReadouts.HIGH_LOW ->
-            WeatherStat("High / Low", IdleWidgets.displayTemp(x.highC, fahrenheit) + " / " + IdleWidgets.displayTemp(x.lowC, fahrenheit))
-        WeatherReadouts.RAIN -> WeatherStat("Rain chance", "${x.rainChancePct}%")
-        WeatherReadouts.HUMIDITY -> WeatherStat("Humidity", "${x.humidityPct}%")
-        WeatherReadouts.UV -> WeatherStat("UV index", "${Math.round(x.uvIndex)} ${uvLabel(x.uvIndex)}")
+            WeatherStat(uiText(R.string.ui_system_f_69, "High / Low"), IdleWidgets.displayTemp(x.highC, fahrenheit) + " / " + IdleWidgets.displayTemp(x.lowC, fahrenheit))
+        WeatherReadouts.RAIN -> WeatherStat(uiText(R.string.ui_system_f_70, "Rain chance"), "${x.rainChancePct}%")
+        WeatherReadouts.HUMIDITY -> WeatherStat(uiText(R.string.ui_system_f_71, "Humidity"), "${x.humidityPct}%")
+        WeatherReadouts.UV -> WeatherStat(uiText(R.string.ui_system_f_72, "UV index"), "${Math.round(x.uvIndex)} ${uvLabel(x.uvIndex)}")
         WeatherReadouts.SUN ->
-            WeatherStat("Sun", "\u2191" + clockText(x.sunriseSec, x.utcOffsetSec, is24) + " \u2193" + clockText(x.sunsetSec, x.utcOffsetSec, is24))
-        WeatherReadouts.AQI -> WeatherStat("Air quality", "${x.aqi} ${aqiLabel(x.aqi)}")
+            WeatherStat(uiText(R.string.ui_system_f_73, "Sun"), "\u2191" + clockText(x.sunriseSec, x.utcOffsetSec, is24) + " \u2193" + clockText(x.sunsetSec, x.utcOffsetSec, is24))
+        WeatherReadouts.AQI -> WeatherStat(uiText(R.string.ui_system_f_74, "Air quality"), "${x.aqi} ${aqiLabel(x.aqi)}")
         else -> null
     }
 
     fun uvLabel(uv: Float): String = when (Math.round(uv)) {
-        in Int.MIN_VALUE..2 -> "Low"
-        in 3..5 -> "Moderate"
-        in 6..7 -> "High"
-        in 8..10 -> "Very high"
-        else -> "Extreme"
+        in Int.MIN_VALUE..2 -> uiText(R.string.ui_system_f_75, "Low")
+        in 3..5 -> uiText(R.string.ui_system_f_76, "Moderate")
+        in 6..7 -> uiText(R.string.ui_system_f_78, "High")
+        in 8..10 -> uiText(R.string.ui_system_f_79, "Very high")
+        else -> uiText(R.string.ui_system_f_80, "Extreme")
     }
 
     fun aqiLabel(aqi: Int): String = when {
-        aqi <= 50 -> "Good"
-        aqi <= 100 -> "Moderate"
-        aqi <= 150 -> "Poor"
-        aqi <= 200 -> "Unhealthy"
-        aqi <= 300 -> "Very bad"
-        else -> "Hazardous"
+        aqi <= 50 -> uiText(R.string.ui_system_f_81, "Good")
+        aqi <= 100 -> uiText(R.string.ui_system_f_77, "Moderate")
+        aqi <= 150 -> uiText(R.string.ui_system_f_82, "Poor")
+        aqi <= 200 -> uiText(R.string.ui_system_f_83, "Unhealthy")
+        aqi <= 300 -> uiText(R.string.ui_system_f_84, "Very bad")
+        else -> uiText(R.string.ui_system_f_85, "Hazardous")
     }
 
     fun upcomingHours(x: WeatherExtras, nowMs: Long, count: Int = HOURLY_SHOWN): List<HourPoint> =

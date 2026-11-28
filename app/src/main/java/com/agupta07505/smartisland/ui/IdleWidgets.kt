@@ -365,7 +365,7 @@ private fun DateIslandBody(frame: IdleWidgetFrame) {
                     )
                 }
                 Text(
-                    text = "in " + WidgetIslandContent.durationText(at - frame.data.nowMs),
+                    text = uiText(R.string.ui_system_f_96, "in ${WidgetIslandContent.durationText(at - frame.data.nowMs)}", WidgetIslandContent.durationText(at - frame.data.nowMs)),
                     color = SOFT_WHITE,
                     fontSize = 10.sp,
                     maxLines = 1,
@@ -562,7 +562,7 @@ private fun AlarmIslandBody(frame: IdleWidgetFrame) {
                 softWrap = false
             )
             Text(
-                text = "in " + WidgetIslandContent.durationText(at - data.nowMs),
+                text = uiText(R.string.ui_system_f_97, "in ${WidgetIslandContent.durationText(at - data.nowMs)}", WidgetIslandContent.durationText(at - data.nowMs)),
                 color = SOFT_WHITE,
                 fontSize = 11.sp,
                 maxLines = 1,
@@ -661,7 +661,7 @@ private fun NotificationsIslandBody(frame: IdleWidgetFrame) {
         }
         if (rows.moreApps > 0) {
             Text(
-                text = "+${rows.moreNotifications} more",
+                text = uiText(R.string.ui_system_f_95, "+${rows.moreNotifications} more", rows.moreNotifications),
                 color = SOFT_WHITE,
                 fontSize = 10.sp,
                 maxLines = 1,

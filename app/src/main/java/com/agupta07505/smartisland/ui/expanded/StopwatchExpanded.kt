@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.ui.expanded
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -221,7 +224,7 @@ private fun StopwatchExpandedMiui(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.AvTimer,
-                    contentDescription = "Stopwatch",
+                    contentDescription = uiText(R.string.ui_system_f_21, "Stopwatch"),
                     tint = stopwatchColor,
                     modifier = Modifier
                         .size(22.dp)
@@ -241,18 +244,22 @@ private fun StopwatchExpandedMiui(
                 val notifText = notification?.text.orEmpty()
                 val notifTitle = notification?.title.orEmpty()
                 val subtitle = if (isPaused) {
-                    "Paused"
+                    uiText(R.string.ui_system_f_13, "Paused")
                 } else if (lapCount > 1) {
-                    "Lap $lapCount"
+                    uiText(R.string.ui_system_f_15, "Lap $lapCount", lapCount)
                 } else if (notifText.isNotBlank() && !notifText.equals("Stopwatch", ignoreCase = true) && !notifText.contains("00:")) {
                     notifText
                 } else if (notifTitle.isNotBlank() && !notifTitle.equals("Stopwatch", ignoreCase = true) && !notifTitle.contains("00:")) {
                     notifTitle
                 } else {
-                    "Stopwatch Active"
+                    uiText(R.string.ui_system_f_16, "Stopwatch Active")
                 }
                 Text(
-                    text = subtitle,
+                    text = when (subtitle) {
+                        "Running" -> uiText(R.string.ui_system_f_22, "Running")
+                        "Time's up" -> uiText(R.string.ui_system_f_23, "Time's up")
+                        else -> subtitle
+                    },
                     color = stopwatchColor,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold
@@ -292,7 +299,7 @@ private fun StopwatchExpandedMiui(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Flag,
-                    contentDescription = "Lap",
+                    contentDescription = uiText(R.string.ui_system_f_18, "Lap"),
                     tint = Color(0xFFE4E4E7),
                     modifier = Modifier.size(16.dp)
                 )
@@ -337,7 +344,7 @@ private fun StopwatchExpandedMiui(
             ) {
                 Icon(
                     imageVector = if (isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause,
-                    contentDescription = if (isPaused) "Resume" else "Pause",
+                    contentDescription = if (isPaused) uiText(R.string.ui_system_f_19, "Resume") else "Pause",
                     tint = Color.Black,
                     modifier = Modifier.size(18.dp)
                 )
@@ -364,7 +371,7 @@ private fun StopwatchExpandedMiui(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Refresh,
-                    contentDescription = "Reset",
+                    contentDescription = uiText(R.string.ui_system_f_20, "Reset"),
                     tint = Color(0xFFE4E4E7),
                     modifier = Modifier.size(16.dp)
                 )
@@ -435,7 +442,7 @@ private fun StopwatchExpandedCurrent(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.AvTimer,
-                    contentDescription = "Stopwatch",
+                    contentDescription = uiText(R.string.ui_system_f_21, "Stopwatch"),
                     tint = stopwatchColor,
                     modifier = Modifier
                         .size(22.dp)
@@ -455,16 +462,20 @@ private fun StopwatchExpandedCurrent(
                 val notifText = notification?.text.orEmpty()
                 val notifTitle = notification?.title.orEmpty()
                 val subtitle = if (isPaused) {
-                    "Paused"
+                    uiText(R.string.ui_system_f_14, "Paused")
                 } else if (notifText.isNotBlank() && !notifText.equals("Stopwatch", ignoreCase = true) && !notifText.contains("00:")) {
                     notifText
                 } else if (notifTitle.isNotBlank() && !notifTitle.equals("Stopwatch", ignoreCase = true) && !notifTitle.contains("00:")) {
                     notifTitle
                 } else {
-                    "Stopwatch Active"
+                    uiText(R.string.ui_system_f_17, "Stopwatch Active")
                 }
                 Text(
-                    text = subtitle,
+                    text = when (subtitle) {
+                        "Running" -> uiText(R.string.ui_system_f_22, "Running")
+                        "Time's up" -> uiText(R.string.ui_system_f_23, "Time's up")
+                        else -> subtitle
+                    },
                     color = stopwatchColor,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold

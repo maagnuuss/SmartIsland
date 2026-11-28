@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.model
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 /**
  * Do Not Disturb / mode idle widget: the pill's left slot shows the active mode's glyph, the island its glyph and
  * name. Pure rules; reading the system is util/DndModeReader.kt.
@@ -51,16 +54,16 @@ object DndModes {
     }
 
     fun defaultName(kind: ModeKind): String = when (kind) {
-        ModeKind.Dnd -> "Do Not Disturb"
-        ModeKind.TotalSilence -> "Total silence"
-        ModeKind.AlarmsOnly -> "Alarms only"
-        ModeKind.Bedtime -> "Bedtime"
-        ModeKind.Driving -> "Driving"
-        ModeKind.Theater -> "Theater"
-        ModeKind.Gaming -> "Gaming"
-        ModeKind.Work -> "Work"
-        ModeKind.Schedule -> "Schedule"
-        ModeKind.Custom -> "Mode"
+        ModeKind.Dnd -> uiText(R.string.ui_system_f_26, "Do Not Disturb")
+        ModeKind.TotalSilence -> uiText(R.string.ui_system_f_27, "Total silence")
+        ModeKind.AlarmsOnly -> uiText(R.string.ui_system_f_28, "Alarms only")
+        ModeKind.Bedtime -> uiText(R.string.ui_system_f_29, "Bedtime")
+        ModeKind.Driving -> uiText(R.string.ui_system_f_30, "Driving")
+        ModeKind.Theater -> uiText(R.string.ui_system_f_31, "Theater")
+        ModeKind.Gaming -> uiText(R.string.ui_system_f_32, "Gaming")
+        ModeKind.Work -> uiText(R.string.ui_system_f_33, "Work")
+        ModeKind.Schedule -> uiText(R.string.ui_system_f_34, "Schedule")
+        ModeKind.Custom -> uiText(R.string.ui_system_f_35, "Mode")
     }
 
     /**
@@ -100,9 +103,9 @@ object DndModes {
     fun withName(kind: ModeKind, name: String?): String = name?.trim().takeUnless { it.isNullOrEmpty() } ?: defaultName(kind)
 
     fun detail(status: ModeStatus): String = when {
-        status.fromRule -> "Mode is on"
-        status.filter == FILTER_NONE -> "Nothing can interrupt"
-        status.filter == FILTER_ALARMS -> "Only alarms can interrupt"
-        else -> "Only priority interruptions"
+        status.fromRule -> uiText(R.string.ui_system_f_36, "Mode is on")
+        status.filter == FILTER_NONE -> uiText(R.string.ui_system_f_37, "Nothing can interrupt")
+        status.filter == FILTER_ALARMS -> uiText(R.string.ui_system_f_38, "Only alarms can interrupt")
+        else -> uiText(R.string.ui_system_f_39, "Only priority interruptions")
     }
 }

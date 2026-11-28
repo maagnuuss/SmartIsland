@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.model
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 data class NextEvent(val title: String, val beginMs: Long, val endMs: Long)
 
 /**
@@ -22,10 +25,10 @@ object CalendarRules {
 
     fun pickNext(events: List<NextEvent>, nowMs: Long): NextEvent? = events.filter { it.beginMs > nowMs }.minByOrNull { it.beginMs }
 
-    /** Title cut to [max] chars with an ellipsis; an empty title becomes "Event". */
+    /** Title cut to [max] chars with an ellipsis; an empty title becomes uiText(R.string.ui_system_f_86, "Event"). */
     fun shortTitle(title: String, max: Int): String {
         val clean = title.trim().replace(Regex("\\s+"), " ")
-        if (clean.isEmpty()) return "Event"
+        if (clean.isEmpty()) return uiText(R.string.ui_system_f_87, "Event")
         return if (clean.length <= max) clean else clean.take((max - 1).coerceAtLeast(1)).trimEnd() + "\u2026"
     }
 }

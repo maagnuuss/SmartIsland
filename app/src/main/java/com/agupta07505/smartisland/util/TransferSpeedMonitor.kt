@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.util
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import android.content.Context
 import android.media.AudioManager
 import android.net.ConnectivityManager
@@ -201,9 +204,9 @@ class TransferSpeedMonitor(
             IslandNotification(
                 key = key,
                 packageName = "com.android.systemui",
-                appName = "Network",
-                title = if (upload) "Uploading" else "Downloading",
-                text = "Network activity",
+                appName = uiText(R.string.ui_system_f_89, "Network"),
+                title = if (upload) uiText(R.string.ui_system_f_90, "Uploading") else "Downloading",
+                text = uiText(R.string.ui_system_f_91, "Network activity"),
                 timeMillis = cardStartedAt,
                 category = "progress",
                 mode = IslandMode.DownloadUpload,

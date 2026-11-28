@@ -297,7 +297,7 @@ fun IslandCollapsedContent(
                 }
                 IslandMode.Flashlight -> {
                     Text(
-                        text = "ON",
+                        text = uiText(R.string.ui_system_f_25, "ON"),
                         color = Color(0xFFFACC15),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold

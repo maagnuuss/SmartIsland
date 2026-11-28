@@ -7,6 +7,9 @@
 
 package com.agupta07505.smartisland.model
 
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.util.uiText
+
 import java.util.Locale
 
 /**
@@ -132,27 +135,27 @@ object WidgetIslandContent {
 
     /** Name of a WMO weather code. Open-Meteo reports only the code, so these are the standard WMO names. */
     fun weatherName(code: Int, isDay: Boolean): String = when (code) {
-        0 -> if (isDay) "Sunny" else "Clear"
-        1 -> if (isDay) "Mostly sunny" else "Mostly clear"
-        2 -> "Partly cloudy"
-        3 -> "Overcast"
-        45, 48 -> "Foggy"
-        51, 53, 55 -> "Drizzle"
-        56, 57 -> "Freezing drizzle"
-        61 -> "Light rain"
-        63 -> "Rainy"
-        65 -> "Heavy rain"
-        66, 67 -> "Freezing rain"
-        71 -> "Light snow"
-        73 -> "Snowy"
-        75 -> "Heavy snow"
-        77 -> "Snow grains"
-        80 -> "Light showers"
-        81 -> "Showers"
-        82 -> "Heavy showers"
-        85, 86 -> "Snow showers"
-        95 -> "Thunderstorm"
-        96, 99 -> "Thunderstorm, hail"
-        else -> "Cloudy"
+        0 -> if (isDay) uiText(R.string.ui_system_f_40, "Sunny") else "Clear"
+        1 -> if (isDay) uiText(R.string.ui_system_f_41, "Mostly sunny") else "Mostly clear"
+        2 -> uiText(R.string.ui_system_f_42, "Partly cloudy")
+        3 -> uiText(R.string.ui_system_f_43, "Overcast")
+        45, 48 -> uiText(R.string.ui_system_f_44, "Foggy")
+        51, 53, 55 -> uiText(R.string.ui_system_f_45, "Drizzle")
+        56, 57 -> uiText(R.string.ui_system_f_46, "Freezing drizzle")
+        61 -> uiText(R.string.ui_system_f_47, "Light rain")
+        63 -> uiText(R.string.ui_system_f_48, "Rainy")
+        65 -> uiText(R.string.ui_system_f_49, "Heavy rain")
+        66, 67 -> uiText(R.string.ui_system_f_50, "Freezing rain")
+        71 -> uiText(R.string.ui_system_f_51, "Light snow")
+        73 -> uiText(R.string.ui_system_f_52, "Snowy")
+        75 -> uiText(R.string.ui_system_f_53, "Heavy snow")
+        77 -> uiText(R.string.ui_system_f_54, "Snow grains")
+        80 -> uiText(R.string.ui_system_f_55, "Light showers")
+        81 -> uiText(R.string.ui_system_f_56, "Showers")
+        82 -> uiText(R.string.ui_system_f_57, "Heavy showers")
+        85, 86 -> uiText(R.string.ui_system_f_58, "Snow showers")
+        95 -> uiText(R.string.ui_system_f_59, "Thunderstorm")
+        96, 99 -> uiText(R.string.ui_system_f_60, "Thunderstorm, hail")
+        else -> uiText(R.string.ui_system_f_61, "Cloudy")
     }
 }
